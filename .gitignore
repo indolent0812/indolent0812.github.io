@@ -1,0 +1,8 @@
+# 原始游標包（只在本機使用，網站用的是 assets/cursors/ 轉出的圖）
+莉莉丝-解压压缩包之后打开文件找到install右键安装/
+
+# 系統與編輯器產生的檔案
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/

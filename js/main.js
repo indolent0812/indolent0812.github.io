@@ -1,0 +1,351 @@
+/* H.H. — 主題切換、導覽列、星空大圖 */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  var finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+  /* iOS Safari：加一個空的 touchstart 監聽，:active 按下效果才會出現 */
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
+  /* ---------------- 深/淺色 ---------------- */
+  var themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('hh-theme', next); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('hh:theme'));
+  });
+  // 沒有手動選過時，跟著系統設定變
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (e) {
+    var saved = null;
+    try { saved = localStorage.getItem('hh-theme'); } catch (err) {}
+    if (saved) return;
+    root.setAttribute('data-theme', e.matches ? 'light' : 'dark');
+    document.dispatchEvent(new CustomEvent('hh:theme'));
+  });
+
+  /* ---------------- 導覽列 ---------------- */
+  var nav = document.getElementById('siteNav');
+  var burger = document.getElementById('navBurger');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+
+  function setOpen(item, open) {
+    item.classList.toggle('open', open);
+    item.querySelector('.nav-link').setAttribute('aria-expanded', String(open));
+  }
+  function closeAll(except) {
+    items.forEach(function (it) { if (it !== except) setOpen(it, false); });
+  }
+  function setMenu(open) {
+    nav.classList.toggle('nav-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+    if (!open) closeAll();
+  }
+
+  items.forEach(function (item) {
+    var btn = item.querySelector('.nav-link');
+    btn.addEventListener('click', function () {
+      var open = !item.classList.contains('open');
+      closeAll(item);
+      setOpen(item, open);
+    });
+    // 桌機滑鼠離開時收起（由點擊打開的也一起收）
+    item.addEventListener('mouseleave', function () {
+      if (finePointer.matches && !nav.classList.contains('nav-open')) setOpen(item, false);
+    });
+    // 鍵盤：焦點離開整個項目就收起
+    item.addEventListener('focusout', function (e) {
+      if (!item.contains(e.relatedTarget)) setOpen(item, false);
+    });
+  });
+
+  burger.addEventListener('click', function () {
+    setMenu(!nav.classList.contains('nav-open'));
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var openItem = items.filter(function (it) { return it.classList.contains('open'); })[0];
+    if (openItem) {
+      setOpen(openItem, false);
+      openItem.querySelector('.nav-link').focus();
+    } else if (nav.classList.contains('nav-open')) {
+      setMenu(false);
+      burger.focus();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!nav.contains(e.target)) setMenu(false);
+  });
+
+  // 佔位連結先不跳頁
+  document.querySelectorAll('a[href="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); });
+  });
+
+  /* ---------------- 右下角儀表：座標與時間 ---------------- */
+  var hudX = document.getElementById('hudX');
+  var hudY = document.getElementById('hudY');
+  var hudTime = document.getElementById('hudTime');
+  function pad(n, len) { n = String(Math.max(0, Math.round(n))); while (n.length < len) n = '0' + n; return n; }
+  function tick() {
+    var d = new Date();
+    hudTime.textContent = pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2) + ':' + pad(d.getSeconds(), 2);
+  }
+  if (hudTime) {
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ---------------- 星空大圖（只有首頁有） ---------------- */
+  var hero = document.getElementById('hero');
+  var canvas = document.getElementById('heroCanvas');
+  if (!hero || !canvas) return;
+
+  // 換成照片：在 <section id="hero" data-bg="..."> 填入路徑
+  var bg = hero.getAttribute('data-bg');
+  if (bg) {
+    hero.classList.add('has-photo');
+    hero.querySelector('.hero-photo').style.backgroundImage = 'url("' + bg.replace(/"/g, '\\"') + '")';
+    return;
+  }
+
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  var stars = [];
+  var colors = {};
+  var mouse = { x: 0, y: 0, active: false };
+  var running = false;
+  var visible = true;
+  var rafId = 0;
+
+  var GRID = 80;            // 格線間距
+  var LINK_DIST = 110;      // 星星之間連線距離
+  var MOUSE_DIST = 150;     // 游標連線距離
+
+  function readColors() {
+    var cs = getComputedStyle(root);
+    colors.star = cs.getPropertyValue('--star-rgb').trim();
+    colors.grid = cs.getPropertyValue('--grid-rgb').trim();
+    colors.link = cs.getPropertyValue('--link-rgb').trim();
+    colors.light = root.getAttribute('data-theme') === 'light';
+  }
+
+  function makeStars() {
+    var count = Math.round(Math.min(260, Math.max(70, (W * H) / 7000)));
+    stars = [];
+    for (var i = 0; i < count; i++) {
+      var big = Math.random() < 0.08;
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: big ? 1.4 + Math.random() * 1.1 : 0.4 + Math.random() * 0.9,
+        a: 0.35 + Math.random() * 0.6,
+        vx: (Math.random() - 0.5) * 0.12,
+        vy: (Math.random() - 0.5) * 0.12,
+        tw: Math.random() * Math.PI * 2,
+        ts: 0.6 + Math.random() * 1.6,
+        big: big
+      });
+    }
+  }
+
+  function resize() {
+    var rect = hero.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = rect.width;
+    H = rect.height;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    makeStars();
+    if (!running) draw(0);
+  }
+
+  function drawGrid() {
+    var g = colors.grid;
+    var base = colors.light ? 0.07 : 0.06;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(' + g + ',' + base + ')';
+    ctx.beginPath();
+    for (var x = GRID; x < W; x += GRID) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
+    for (var y = GRID; y < H; y += GRID) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
+    ctx.stroke();
+
+    // 刻度標籤
+    ctx.fillStyle = 'rgba(' + g + ',' + (base * 3) + ')';
+    ctx.font = '10px "JetBrains Mono", monospace';
+    ctx.textBaseline = 'top';
+    for (var lx = GRID * 2; lx < W; lx += GRID * 2) ctx.fillText(String(lx).padStart(4, '0'), lx + 4, 72);
+    for (var ly = GRID * 2; ly < H; ly += GRID * 2) ctx.fillText(String(ly).padStart(4, '0'), 6, ly + 4);
+
+    // 右上方的軌道圓
+    var cx = W * 0.76, cy = H * 0.34;
+    var maxR = Math.max(W, H) * 0.42;
+    ctx.strokeStyle = 'rgba(' + colors.link + ',' + (colors.light ? 0.16 : 0.13) + ')';
+    ctx.setLineDash([2, 6]);
+    for (var r = maxR * 0.33; r <= maxR; r += maxR * 0.33) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // 十字準線
+    ctx.beginPath();
+    ctx.moveTo(cx - 10, cy); ctx.lineTo(cx + 10, cy);
+    ctx.moveTo(cx, cy - 10); ctx.lineTo(cx, cy + 10);
+    ctx.stroke();
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    drawGrid();
+
+    var i, j, s, o, dx, dy, d2, alpha;
+    var linkD2 = LINK_DIST * LINK_DIST;
+    var mouseD2 = MOUSE_DIST * MOUSE_DIST;
+    var lc = colors.link;
+
+    // 星星之間的淡連線
+    ctx.lineWidth = 0.6;
+    for (i = 0; i < stars.length; i++) {
+      s = stars[i];
+      for (j = i + 1; j < stars.length; j++) {
+        o = stars[j];
+        dx = s.x - o.x; dy = s.y - o.y;
+        d2 = dx * dx + dy * dy;
+        if (d2 < linkD2) {
+          alpha = (1 - d2 / linkD2) * (colors.light ? 0.22 : 0.18);
+          ctx.strokeStyle = 'rgba(' + lc + ',' + alpha.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(o.x, o.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // 游標連線：像在畫星座
+    if (mouse.active) {
+      ctx.lineWidth = 1;
+      for (i = 0; i < stars.length; i++) {
+        s = stars[i];
+        dx = s.x - mouse.x; dy = s.y - mouse.y;
+        d2 = dx * dx + dy * dy;
+        if (d2 < mouseD2) {
+          alpha = (1 - d2 / mouseD2) * 0.85;
+          ctx.strokeStyle = 'rgba(' + lc + ',' + alpha.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.moveTo(mouse.x, mouse.y);
+          ctx.lineTo(s.x, s.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // 星星
+    var sc = colors.star;
+    for (i = 0; i < stars.length; i++) {
+      s = stars[i];
+      var tw = running ? 0.65 + 0.35 * Math.sin(t * 0.001 * s.ts + s.tw) : 0.85;
+      var a = s.a * tw;
+      if (mouse.active) {
+        dx = s.x - mouse.x; dy = s.y - mouse.y;
+        d2 = dx * dx + dy * dy;
+        if (d2 < mouseD2) a = Math.min(1, a + (1 - d2 / mouseD2) * 0.6);
+      }
+      ctx.fillStyle = 'rgba(' + sc + ',' + a.toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (s.big) { // 亮星的十字光芒
+        ctx.strokeStyle = 'rgba(' + sc + ',' + (a * 0.45).toFixed(3) + ')';
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        ctx.moveTo(s.x - s.r * 3.5, s.y); ctx.lineTo(s.x + s.r * 3.5, s.y);
+        ctx.moveTo(s.x, s.y - s.r * 3.5); ctx.lineTo(s.x, s.y + s.r * 3.5);
+        ctx.stroke();
+      }
+    }
+
+    // 游標準星圈
+    if (mouse.active) {
+      ctx.strokeStyle = 'rgba(' + lc + ',0.5)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(mouse.x, mouse.y, 4, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  function step(t) {
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      s.x += s.vx; s.y += s.vy;
+      if (s.x < -10) s.x = W + 10; else if (s.x > W + 10) s.x = -10;
+      if (s.y < -10) s.y = H + 10; else if (s.y > H + 10) s.y = -10;
+    }
+    draw(t);
+    rafId = requestAnimationFrame(step);
+  }
+
+  function start() {
+    if (running || reduceMotion.matches || !visible || document.hidden) return;
+    running = true;
+    rafId = requestAnimationFrame(step);
+  }
+  function stop() {
+    running = false;
+    cancelAnimationFrame(rafId);
+    draw(0);
+  }
+
+  // 只接受滑鼠：手機、平板不畫游標連線
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var rect = hero.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+    mouse.active = true;
+    if (hudX) hudX.textContent = pad(mouse.x, 4);
+    if (hudY) hudY.textContent = pad(mouse.y, 4);
+    if (!running) draw(0);
+  });
+  hero.addEventListener('pointerleave', function () {
+    mouse.active = false;
+    if (!running) draw(0);
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) start(); else if (running) stop();
+    }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (running) stop(); } else start();
+  });
+  reduceMotion.addEventListener('change', function () {
+    if (reduceMotion.matches) stop(); else start();
+  });
+  document.addEventListener('hh:theme', function () {
+    readColors();
+    if (!running) draw(0);
+  });
+
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  });
+
+  readColors();
+  resize();
+  start();
+  // 字型載入後重畫一次，讓刻度用上等寬字
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!running) draw(0); });
+})();

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>筆記 · H.H.</title>
+  <meta name="description" content="H.H. 的學習筆記：物理系講義系列與量子力學板書筆記。">
+
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('hh-theme'); } catch (e) {}
+      var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-sub">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ───────── 導覽列（與首頁相同，路徑加 ../） ───────── -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="H.H. 首頁">
+        <span class="brand-star" aria-hidden="true">✦</span>H.H.
+      </a>
+
+      <button class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="navMenu" aria-label="開啟選單">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主要選單">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-courses">
+              <span class="nav-en">01</span>講義課程<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-courses">
+              <li><a href="#"><span class="dd-en">COURSE</span>Raspberry Pi Pico 入門<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>ESP32 物聯網<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">ALL</span>全部課程 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-works">
+              <span class="nav-en">02</span>作品<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-works">
+              <li><a href="#"><span class="dd-en">HARDWARE</span>電子作品<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">SOFTWARE</span>程式作品<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">ALL</span>全部作品 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-notes" aria-current="page">
+              <span class="nav-en">03</span>筆記<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-notes">
+              <li><a href="#physics"><span class="dd-en">PHYSICS</span>物理系講義系列<span class="dd-tag">12</span></a></li>
+              <li><a href="#quantum-lin"><span class="dd-en">QM</span>新量子力學板書筆記<span class="dd-tag">3</span></a></li>
+              <li><a href="index.html"><span class="dd-en">ALL</span>全部筆記 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-lab">
+              <span class="nav-en">04</span>小工具<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-lab">
+              <li><a href="../lab/fresnel_sign_convention_r_perp_r_parallel.html"><span class="dd-en">OPTICS</span>菲涅耳反射：r⊥ 與 r∥ 的正負號</a></li>
+              <li><a href="#"><span class="dd-en">TOOL</span>計算小工具<span class="dd-tag">SOON</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-links">
+              <span class="nav-en">05</span>其他網站<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown dropdown-right" id="dd-links">
+              <li><a href="https://teyvat-archive-dj8.pages.dev/" target="_blank" rel="noopener"><span class="dd-en">ARCHIVE</span>提瓦特典藏<span class="dd-ext" aria-label="另開新視窗">↗</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="切換深淺色">
+        <span class="icon-moon" aria-hidden="true">☾</span>
+        <span class="icon-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="page-head">
+      <p class="hero-kicker">// 03 · NOTES</p>
+      <h1 class="page-title">筆記</h1>
+      <p class="page-lead">學過的東西整理成講義與筆記，點卡片就會在新分頁打開 PDF。</p>
+    </header>
+
+    <!-- ───── 物理系講義系列 ───── -->
+    <section class="note-section" id="physics" aria-labelledby="physics-title">
+      <div class="section-head">
+        <h2 id="physics-title"><span class="section-en">PHYSICS SERIES</span>物理系大學部講義系列</h2>
+        <p>從微積分到固態物理，每章依「概念與直覺 → 嚴格推導 → 例題詳解 → 常見誤區」的順序寫成。編號是建議的閱讀順序。</p>
+      </div>
+      <ul class="note-grid">
+        <li><a class="note-card" href="physics/01-calculus.pdf" target="_blank" rel="noopener">
+          <span class="note-no">01</span><span class="note-zh">微積分</span><span class="note-en">Calculus</span><span class="note-meta">PDF · 1.5 MB</span></a></li>
+        <li><a class="note-card" href="physics/02-general-physics.pdf" target="_blank" rel="noopener">
+          <span class="note-no">02</span><span class="note-zh">普通物理</span><span class="note-en">General Physics</span><span class="note-meta">PDF · 1.9 MB</span></a></li>
+        <li><a class="note-card" href="physics/04-mathematical-physics.pdf" target="_blank" rel="noopener">
+          <span class="note-no">04</span><span class="note-zh">物理數學</span><span class="note-en">Mathematical Physics</span><span class="note-meta">PDF · 1.6 MB</span></a></li>
+        <li><a class="note-card" href="physics/05-classical-mechanics.pdf" target="_blank" rel="noopener">
+          <span class="note-no">05</span><span class="note-zh">理論力學</span><span class="note-en">Classical Mechanics</span><span class="note-meta">PDF · 6.4 MB</span></a></li>
+        <li><a class="note-card" href="physics/06-electromagnetism.pdf" target="_blank" rel="noopener">
+          <span class="note-no">06</span><span class="note-zh">電磁學</span><span class="note-en">Electromagnetism</span><span class="note-meta">PDF · 1.7 MB</span></a></li>
+        <li><a class="note-card" href="physics/07-modern-physics.pdf" target="_blank" rel="noopener">
+          <span class="note-no">07</span><span class="note-zh">近代物理</span><span class="note-en">Modern Physics</span><span class="note-meta">PDF · 2.1 MB</span></a></li>
+        <li><a class="note-card" href="physics/08-circuit-theory.pdf" target="_blank" rel="noopener">
+          <span class="note-no">08</span><span class="note-zh">電路學</span><span class="note-en">Circuit Theory</span><span class="note-meta">PDF · 1.5 MB</span></a></li>
+        <li><a class="note-card" href="physics/09-electronics.pdf" target="_blank" rel="noopener">
+          <span class="note-no">09</span><span class="note-zh">電子學</span><span class="note-en">Electronics</span><span class="note-meta">PDF · 1.5 MB</span></a></li>
+        <li><a class="note-card" href="physics/10-quantum-mechanics.pdf" target="_blank" rel="noopener">
+          <span class="note-no">10</span><span class="note-zh">量子力學</span><span class="note-en">Quantum Mechanics</span><span class="note-meta">PDF · 2.6 MB</span></a></li>
+        <li><a class="note-card" href="physics/11-thermal-statistical-physics.pdf" target="_blank" rel="noopener">
+          <span class="note-no">11</span><span class="note-zh">熱統計物理</span><span class="note-en">Thermal &amp; Statistical Physics</span><span class="note-meta">PDF · 1.8 MB</span></a></li>
+        <li><a class="note-card" href="physics/12-modern-optics.pdf" target="_blank" rel="noopener">
+          <span class="note-no">12</span><span class="note-zh">近代光學</span><span class="note-en">Modern Optics</span><span class="note-meta">PDF · 4.1 MB</span></a></li>
+        <li><a class="note-card" href="physics/13-solid-state-physics.pdf" target="_blank" rel="noopener">
+          <span class="note-no">13</span><span class="note-zh">固態物理</span><span class="note-en">Solid State Physics</span><span class="note-meta">PDF · 2.1 MB</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ───── 林立 新量子力學 板書筆記 ───── -->
+    <section class="note-section" id="quantum-lin" aria-labelledby="qm-title">
+      <div class="section-head">
+        <h2 id="qm-title"><span class="section-en">LECTURE NOTES</span>新量子力學 板書筆記</h2>
+        <p>整理自林立老師《新量子力學》影片課程的板書。</p>
+      </div>
+      <ul class="note-grid">
+        <li><a class="note-card" href="quantum-lin/qm1.pdf" target="_blank" rel="noopener">
+          <span class="note-no">QM·1</span><span class="note-zh">新量子力學（一）</span><span class="note-en">Lecture Notes Part 1</span><span class="note-meta">PDF · 1.4 MB</span></a></li>
+        <li><a class="note-card" href="quantum-lin/qm2.pdf" target="_blank" rel="noopener">
+          <span class="note-no">QM·2</span><span class="note-zh">新量子力學（二）</span><span class="note-en">Lecture Notes Part 2</span><span class="note-meta">PDF · 1.3 MB</span></a></li>
+        <li><a class="note-card" href="quantum-lin/qm4.pdf" target="_blank" rel="noopener">
+          <span class="note-no">QM·4</span><span class="note-zh">新量子力學（四）</span><span class="note-en">Lecture Notes Part 4</span><span class="note-meta">PDF · 0.6 MB</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 H.H.</span>
+    <span class="footer-mono">BUILT WITH CURIOSITY ✦</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cursor.js"></script>
+</body>
+</html>
