@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>近代光學 Ch5 幾何光學 · 張韓的天地</title>
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <meta name="description" content="近代光學第五章互動課程：球面折射、薄透鏡、光闌、面鏡、稜鏡、光纖、眼睛與光學儀器，含公式推導、可拖曳的光線圖與 Hecht 例題計算器。">
+
+  <!-- 先決定深/淺色，避免載入時閃一下 -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('hh-theme'); } catch (e) {}
+      var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/course.css">
+</head>
+<body class="page-sub">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ───────── 導覽列 ───────── -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html" aria-label="H.H. 首頁">
+        <span class="brand-star" aria-hidden="true">✦</span>H.H.
+      </a>
+
+      <button class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="navMenu" aria-label="開啟選單">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主要選單">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-courses" aria-current="page">
+              <span class="nav-en">01</span>講義課程<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-courses">
+              <li><a href="../../courses/optics/ch4.html"><span class="dd-en">OPTICS</span>近代光學 Ch4 光的傳播</a></li>
+              <li><a href="../../courses/optics/ch5.html"><span class="dd-en">OPTICS</span>近代光學 Ch5 幾何光學</a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>Raspberry Pi Pico 入門<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>ESP32 物聯網<span class="dd-tag">SOON</span></a></li>
+              <li><a href="../../courses/index.html"><span class="dd-en">ALL</span>全部課程 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-works">
+              <span class="nav-en">02</span>作品<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-works">
+              <li><a href="#"><span class="dd-en">HARDWARE</span>電子作品<span class="dd-tag">SOON</span></a></li>
+              <li><a href="../../works/index.html#software"><span class="dd-en">SOFTWARE</span>程式作品<span class="dd-tag">6</span></a></li>
+              <li><a href="../../works/index.html"><span class="dd-en">ALL</span>全部作品 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-notes">
+              <span class="nav-en">03</span>筆記<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-notes">
+              <li><a href="../../notes/index.html#physics"><span class="dd-en">PHYSICS</span>物理系講義系列<span class="dd-tag">12</span></a></li>
+              <li><a href="../../notes/index.html#optics-2"><span class="dd-en">OPTICS</span>近代光學（二）複習手冊<span class="dd-tag">6</span></a></li>
+              <li><a href="../../notes/index.html#quantum-lin"><span class="dd-en">QM</span>新量子力學板書筆記<span class="dd-tag">3</span></a></li>
+              <li><a href="../../notes/index.html#quantum-intro"><span class="dd-en">QM</span>量子力學課堂筆記與專題<span class="dd-tag">3</span></a></li>
+              <li><a href="../../notes/index.html"><span class="dd-en">ALL</span>全部筆記 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-lab">
+              <span class="nav-en">04</span>小工具<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-lab">
+              <li><a href="../../lab/fresnel_sign_convention_r_perp_r_parallel.html"><span class="dd-en">OPTICS</span>菲涅耳反射：r⊥ 與 r∥ 的正負號</a></li>
+              <li><a href="../../lab/hydrogen-orbital.html"><span class="dd-en">QM</span>氫原子軌域 3D 等值面</a></li>
+              <li><a href="../../lab/implicit-surface.html"><span class="dd-en">MATH</span>隱函數曲面 3D</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-links">
+              <span class="nav-en">05</span>其他網站<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown dropdown-right" id="dd-links">
+              <li><a href="https://teyvat-archive-dj8.pages.dev/" target="_blank" rel="noopener"><span class="dd-en">ARCHIVE</span>提瓦特典藏<span class="dd-ext" aria-label="另開新視窗">↗</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="切換深淺色">
+        <span class="icon-moon" aria-hidden="true">☾</span>
+        <span class="icon-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page course-page">
+    <header class="page-head">
+      <p class="hero-kicker">// 01 · COURSE · MODERN OPTICS · CH.5</p>
+      <h1 class="page-title">幾何光學</h1>
+      <p class="page-lead">Geometrical Optics。把第四章「一個界面」上的規則，用到有限大小的透鏡、面鏡、稜鏡、光纖，再組成眼睛、放大鏡、顯微鏡、相機和望遠鏡。每一節都有公式、符號說明、推導、可以拖拉的光線圖，以及課本的例題。</p>
+    </header>
+
+    <div class="course">
+      <nav class="toc" aria-label="本章目錄">
+        <p class="toc-title">CONTENTS · CH.5</p>
+        <button class="toc-toggle" type="button" aria-expanded="false"><span class="lbl">目錄</span><span class="cur">學習地圖</span><span class="caret" aria-hidden="true"></span></button>
+        <ol></ol>
+      </nav>
+
+      <article class="lesson">
+
+<!-- ======================= 學習地圖 ======================= -->
+<section>
+  <h2 id="map" data-toc="學習地圖"><span class="sec-no">ROADMAP</span>學習地圖</h2>
+  <p>當元件尺寸遠大於波長（\(D\gg\lambda\)），繞射可以忽略，光可以看成沿直線前進、在界面上依 Snell 定律轉彎的<strong>光線</strong>。整章有三條主線，複習時把每個公式放回其中一條：</p>
+  <div class="box">
+    <p class="box-title">全章三條主線</p>
+    <ol>
+      <li><strong>像在哪裡？</strong>單一球面 → 薄透鏡 → 透鏡組合 → 球面鏡，全都是「\(\dfrac{1}{s_o}+\dfrac{1}{s_i}=\) 常數」這個家族。</li>
+      <li><strong>像多大、正立還是倒立？</strong>橫向放大率 \(M_T=-s_i/s_o\)；儀器改用角放大率 \(M_A\) 或放大本領 \(MP\)。</li>
+      <li><strong>有多少光進來、像清不清楚？</strong>光闌、入射／出射光瞳、f 數；球面像差與非球面；光纖的接收角與色散；自適應光學。</li>
+    </ol>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>節</th><th>主題</th><th>核心公式／概念</th></tr></thead>
+    <tbody>
+      <tr><td>5.1</td><td>導論</td><td>光線、共軛點、近軸近似 \(\sin\varphi\approx\varphi\)</td></tr>
+      <tr><td>5.2</td><td>透鏡</td><td>非球面；\(\dfrac{n_1}{s_o}+\dfrac{n_2}{s_i}=\dfrac{n_2-n_1}{R}\)；造鏡者公式；高斯與牛頓公式；透鏡組合</td></tr>
+      <tr><td>5.3</td><td>光闌</td><td>孔徑光闌、入射／出射光瞳、主光線、\(f/\#=f/D\)</td></tr>
+      <tr><td>5.4</td><td>面鏡</td><td>平面鏡；拋物面鏡；\(\dfrac{1}{s_o}+\dfrac{1}{s_i}=-\dfrac{2}{R}\)</td></tr>
+      <tr><td>5.5</td><td>稜鏡</td><td>偏向角 \(\delta\)、最小偏向角量 \(n\)；反射稜鏡</td></tr>
+      <tr><td>5.6</td><td>光纖</td><td>\(NA=\sqrt{n_f^2-n_c^2}\)；模態色散；dB 衰減；V 數</td></tr>
+      <tr><td>5.7</td><td>光學系統</td><td>眼睛、眼鏡（屈光度）、放大鏡、目鏡、顯微鏡、相機、望遠鏡</td></tr>
+      <tr><td>5.8–5.9</td><td>延伸</td><td>自適應光學、相位共軛；重力透鏡 \(\Delta\theta=4GM/(c^2b)\)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">內容依 Hecht《Optics》第 5 版第 5 章整理；例題由課本例題改寫，解答與所有圖皆為本站自製。搭配 PDF：<a href="../../notes/read.html?f=optics2-ch5">第五章學生複習手冊</a>。</p>
+</section>
+
+<!-- ======================= 5.1 ======================= -->
+<section>
+  <h2 id="s51" data-no="5.1" data-toc="導論：光線與成像"><span class="sec-no">5.1 · INTRODUCTORY REMARKS</span>導論：光線、共軛點、近軸近似</h2>
+  <ul class="points">
+    <li>幾何光學的適用條件：元件與孔徑 \(\gg\lambda\)。能量沿<strong>光線</strong>（波前的法線方向）傳遞。</li>
+    <li>從物點 \(S\) 發出的發散球面波，經過系統後若變成會聚到 \(P\) 的球面波，\(P\) 是<strong>實像</strong>；若出射光看起來是從某點發散出來，那一點是<strong>虛像</strong>。</li>
+    <li><strong>共軛點</strong>：\(S\) 和 \(P\) 互為共軛。光路可逆，把物放在 \(P\) 就會成像在 \(S\)。</li>
+    <li><strong>完美成像</strong>：從 \(S\) 出發的每一條光線都通過 \(P\)。依 Fermat 原理，這時每一條 \(S\to P\) 光路的光程都相等。</li>
+    <li>球面元件一般不能完美成像；只有靠近光軸、夾角很小的<strong>近軸光線</strong>才近似交在一點。所以本章公式大多是一階（高斯）光學。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>單位／備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(S,\ P\)</td><td>物點、像點</td><td>互為共軛點</td></tr>
+      <tr><td>\(n_k,\ \ell_k\)</td><td>第 \(k\) 段介質的折射率、幾何路徑長</td><td>光程 \(=\sum n_k\ell_k\)</td></tr>
+      <tr><td>\(\varphi\)</td><td>光線與光軸（或法線）的夾角</td><td>弧度</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">完美成像條件<span class="en">Stigmatic Imaging</span></p>
+    \[ \mathrm{OPL}(S\to P)=\sum_k n_k\ell_k=\text{常數（對所有光線）} \]
+    <p class="law-cond">近軸近似：\(\sin\varphi\approx\varphi\)，\(\cos\varphi\approx1\)，\(\tan\varphi\approx\varphi\)。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>為什麼光程要相等？近軸近似從哪來？</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>Fermat 原理：真實光路的光程取極值。<span class="why">第四章 4.5 節。</span></li>
+      <li>若有許多條光路都連接 \(S\) 與 \(P\)，而且它們全是真實光路，那它們的光程必須相等；否則只有極值那條會被選中。<span class="why">所以完美成像 ⇔ 等光程。</span></li>
+      <li>\(\sin\varphi=\varphi-\dfrac{\varphi^3}{3!}+\cdots\)。只留第一項就是一階理論；留下 \(\varphi^3\) 項是三階理論（第六章的 Seidel 像差）。<span class="why">本章所有成像公式都只在 \(\varphi\) 小時成立。</span></li>
+    </ol></div>
+  </details>
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul>
+      <li>把「虛像」當成「看不到的像」。鏡中的自己就是虛像，看得到，只是不能投影在屏幕上。</li>
+      <li>以為球面透鏡本來就能完美成像。所有本章的成像公式在大角度光線下都會失準（見 5.2.2 的互動圖）。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= 5.2 ======================= -->
+<section>
+  <h2 id="s52" data-no="5.2" data-toc="透鏡"><span class="sec-no">5.2 · LENSES</span>透鏡</h2>
+  <p>透鏡由兩個折射面組成。先問「怎樣的界面能完美成像」（非球面），再退一步用好加工的球面，最後把兩個球面合成薄透鏡。</p>
+
+  <h3 id="s521" data-no="5.2.1" data-toc="非球面">5.2.1 非球面</h3>
+  <ul class="points">
+    <li>要讓一束光完美會聚，界面的形狀由等光程條件決定，這類界面叫 <strong>Cartesian oval</strong>。</li>
+    <li>兩個重要特例（\(n_2\gt n_1\)）：平面波 → 點：界面是<strong>橢球面</strong>，離心率 \(e=n_1/n_2\lt1\)。點 → 平面波：界面是<strong>雙曲面</strong>，\(e=n_2/n_1\gt1\)。</li>
+    <li>非球面沒有球面像差，但比較難加工。現在模造玻璃與塑膠讓非球面大量出現在手機鏡頭與光碟讀取頭裡。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(\ell_o,\ \ell_i\)</td><td>物點到界面上某點 \(A\)、\(A\) 到像點的距離</td><td></td></tr>
+      <tr><td>\(e\)</td><td>圓錐曲線的離心率</td><td>到焦點距離 ÷ 到準線距離</td></tr>
+      <tr><td>\(F_1,\ F_2\)</td><td>橢圓（雙曲線）的兩個焦點</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">Cartesian oval<span class="en">Perfect-Imaging Surface</span></p>
+    \[ n_1\ell_o+n_2\ell_i=\text{常數},\qquad \text{橢球面 } e=\frac{n_1}{n_2}\ (\lt 1),\qquad \text{雙曲面 } e=\frac{n_2}{n_1}\ (\gt 1) \]
+    <p class="law-cond">橢球面：左方平行光在玻璃內精確交於遠焦點 \(F_2\)。雙曲面：左方焦點的點光源經界面後變成平行光。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：為什麼是 \(e=n_1/n_2\) 的橢圓</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>平行光沿 \(+x\) 前進，取一個垂直光軸的平面當參考波前。從這個平面到界面點 \(A\) 的光程是 \(n_1(x_A-x_0)\)。<span class="why">平面波前上各點同相。</span></li>
+      <li>從 \(A\) 到焦點 \(F_2\) 的光程是 \(n_2\,\overline{AF_2}\)。所有光線總光程相等：\(n_1x_A+n_2\overline{AF_2}=\) 常數。<span class="why">完美成像條件。</span></li>
+      <li>整理成 \(\overline{AF_2}=\dfrac{n_1}{n_2}\left(\dfrac{\text{常數}}{n_1}-x_A\right)\)。括號內正是 \(A\) 到某條直線（準線）的距離。<span class="why">「到焦點距離 = \(e\) × 到準線距離」就是圓錐曲線的定義。</span></li>
+      <li>\(e=n_1/n_2\lt1\)，所以是橢圓。雙曲面的推導相同，只是從點光源出發、以平面波結束，得到 \(e=n_2/n_1\gt1\)。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="aspheric">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>橢球面、球面與 Example 5.1 的透鏡</b></figcaption>
+    <p class="fig-cap">真實的 Snell 定律光線追跡。切到「球面」：球面的頂點曲率和橢球相同，近軸焦點也一樣，但把光束調寬，邊緣光線就交在比較靠近界面的地方（球面像差）。切到「Ex 5.1 透鏡」：第二面是以 \(F_2\) 為球心的球面，光線垂直穿過，不再偏折。</p>
+  </figure>
+
+  <!-- 例題 5.1 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.1</span><span class="ex-title">橢球面＋球面的透鏡怎麼運作</span><span class="ex-src">改寫自 Hecht Example 5.1</span></div>
+    <div class="ex-body">
+      <p>一片放在空氣中的玻璃透鏡，剖面如上圖「Ex 5.1 透鏡」模式：左邊是一段橢球面，右邊是一段球面，兩個焦點 \(F_1\)、\(F_2\) 已標出。說明這片透鏡如何把平行光聚到一點。</p>
+    </div>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p><strong>第一面</strong>是橢球面，離心率剛好是 \(e=n_{\text{空氣}}/n_{\text{玻璃}}\)。由 5.2.1 的結論，平行光進入玻璃後全部直接朝遠焦點 \(F_2\) 折射，沒有像差。</p>
+        <p><strong>第二面</strong>是以 \(F_2\) 為球心的球面。在玻璃內朝 \(F_2\) 前進的光線，都沿著這個球面的半徑方向，也就是垂直入射，所以穿出時不偏折，繼續直線走到 \(F_2\)。</p>
+        <p class="answer">橢球面負責把光全部折向 \(F_2\)，球心在 \(F_2\) 的第二面讓光「不受干擾」地出來；整片透鏡把平行光完美聚焦在 \(F_2\)。</p>
+      </div>
+    </details>
+  </div>
+
+  <h3 id="s522" data-no="5.2.2" data-toc="球面折射">5.2.2 球面折射</h3>
+  <ul class="points">
+    <li>球面最容易研磨，但它不是 Cartesian oval，所以只有近軸光線近似會聚於一點。</li>
+    <li>近軸下單一球面的物像關係是本章所有成像公式的<strong>母公式</strong>。</li>
+    <li>單一球面有兩個焦距：物方焦距 \(f_o\)（物放這裡，像在無窮遠）與像方焦距 \(f_i\)（平行光會聚在這裡），\(f_i/f_o=n_2/n_1\)。</li>
+    <li>正負號用課本的約定，光由左往右走（下表）。口訣：<strong>物在左為正、像在右為正、曲率中心在右為正</strong>。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>正負號</th></tr></thead>
+    <tbody>
+      <tr><td>\(n_1,\ n_2\)</td><td>入射側、透射側折射率</td><td></td></tr>
+      <tr><td>\(s_o\)</td><td>物距：物點 \(S\) 到頂點 \(V\)</td><td>物在 \(V\) 左方為正</td></tr>
+      <tr><td>\(s_i\)</td><td>像距：\(V\) 到像點 \(P\)</td><td>像在 \(V\) 右方為正</td></tr>
+      <tr><td>\(R\)</td><td>曲率半徑</td><td>曲率中心 \(C\) 在 \(V\) 右方為正</td></tr>
+      <tr><td>\(f_o,\ f_i\)</td><td>物方、像方焦距</td><td></td></tr>
+      <tr><td>\(y_o,\ y_i\)</td><td>物高、像高</td><td>在光軸上方為正</td></tr>
+      <tr><td>\(M_T\)</td><td>橫向放大率 \(y_i/y_o\)</td><td>正：正立；負：倒立</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">單一球面折射<span class="en">Refraction at a Spherical Surface</span></p>
+    \[ \frac{n_1}{s_o}+\frac{n_2}{s_i}=\frac{n_2-n_1}{R},\qquad f_o=\frac{n_1}{n_2-n_1}R,\quad f_i=\frac{n_2}{n_2-n_1}R,\qquad M_T=-\frac{n_1s_i}{n_2s_o} \]
+    <p class="law-cond">近軸近似（\(\ell_o\approx s_o,\ \ell_i\approx s_i\)）。\(R\to\infty\) 就是平面界面。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：由 Fermat 原理到母公式</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>光線 \(S\to A\to P\) 的光程 \(\mathrm{OPL}=n_1\ell_o+n_2\ell_i\)，\(A\) 是球面上的點，\(\varphi=\angle ACV\)。</li>
+      <li>用餘弦定律寫出 \(\ell_o=[R^2+(s_o+R)^2-2R(s_o+R)\cos\varphi]^{1/2}\)，\(\ell_i=[R^2+(s_i-R)^2+2R(s_i-R)\cos\varphi]^{1/2}\)。<span class="why">兩個三角形 \(SAC\)、\(ACP\)。</span></li>
+      <li>令 \(d(\mathrm{OPL})/d\varphi=0\)，整理得 \(\dfrac{n_1}{\ell_o}+\dfrac{n_2}{\ell_i}=\dfrac{1}{R}\left(\dfrac{n_2s_i}{\ell_i}-\dfrac{n_1s_o}{\ell_o}\right)\)。<span class="why">這是精確式；\(\ell_o,\ell_i\) 隨 \(A\) 改變，所以不同高度的光線交軸點不同（球面像差）。</span></li>
+      <li>近軸時 \(\cos\varphi\approx1\)，\(\ell_o\approx s_o\)、\(\ell_i\approx s_i\)，代回化簡得母公式。</li>
+      <li>焦距：令 \(s_i\to\infty\) 得 \(s_o=f_o\)；令 \(s_o\to\infty\) 得 \(s_i=f_i\)。</li>
+      <li>放大率：從物頂端經頂點 \(V\) 的光線，入射角 \(\approx y_o/s_o\)、折射角 \(\approx -y_i/s_i\)；近軸 Snell 定律 \(n_1\theta_i=n_2\theta_t\) 給出 \(M_T=-n_1s_i/(n_2s_o)\)。</li>
+    </ol></div>
+  </details>
+  <p>極限檢查：\(R\to\infty\)（平面界面）時 \(s_i=-\dfrac{n_2}{n_1}s_o\)。從空氣看水中的物體（\(n_1=1.33,\ n_2=1\)），物體看起來在實際深度的約 3/4 處（虛像）。</p>
+  <figure class="fig" data-fig="sphere-refract">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>單一球面：近軸公式 vs 真實光線</b></figcaption>
+    <p class="fig-cap">拖曳物點 \(S\)。紅線是入射光，藍線是真實折射光（Snell 定律逐條追跡）；橘色是張角最大的幾條光線。粉紫色短線是近軸公式算出的像點 \(P\)。把「光線張角」調大，邊緣光線的交軸點就偏離 \(P\)，這就是球面像差。虛像時紫色點線是折射光的反向延長。</p>
+  </figure>
+
+  <!-- 例題 5.2 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.2</span><span class="ex-title">泡在酒精裡的玻璃棒</span><span class="ex-src">改寫自 Hecht Example 5.2</span></div>
+    <div class="ex-body">
+      <p>一根很長的水平火石玻璃圓柱（\(n_g=1.800\)），直徑 20.0 cm，左端磨成凸出的半球面。整根泡在乙醇（\(n_a=1.361\)）中，一顆小 LED 放在光軸上、半球頂點左方 80.0 cm 處。求 LED 的像在哪裡。如果把乙醇換成空氣，像會怎樣？</p>
+      <div class="calc" data-calc="ex52" data-target="fig-ex52">
+        <p class="calc-title">CALCULATOR · 改數字試試</p>
+        <div class="calc-in">
+          <label>\(n_1\) <input name="n1" type="number" value="1.361" step="0.001" min="1"></label>
+          <label>\(n_2\) <input name="n2" type="number" value="1.800" step="0.001" min="1"></label>
+          <label>\(R\)（cm） <input name="R" type="number" value="10" step="0.5"></label>
+          <label>\(s_o\)（cm） <input name="so" type="number" value="80" step="1" min="1"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex52" data-fig="sphere-refract" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>半球的半徑是直徑的一半，\(R=+10.0\) cm（曲率中心在頂點右方，取正）。代入母公式，全部用公分：</p>
+        \[ \frac{1.361}{80.0}+\frac{1.800}{s_i}=\frac{1.800-1.361}{10.0}=0.0439 \]
+        \[ \frac{1.800}{s_i}=0.0439-0.01701=0.02689\quad\Rightarrow\quad s_i\approx66.9\ \text{cm} \]
+        <p>\(s_i\gt0\)：像是實像，在玻璃內、頂點右方 66.9 cm。</p>
+        <p>換成空氣，\(n_1=1\)：</p>
+        \[ \frac{1}{80.0}+\frac{1.800}{s_i}=\frac{0.800}{10.0}\quad\Rightarrow\quad s_i\approx26.7\ \text{cm} \]
+        <p>兩側折射率差 \(n_2-n_1\) 變大，界面的會聚能力變強，像就靠近界面。</p>
+        <p class="answer">在乙醇中 \(s_i\approx66.9\) cm（玻璃內實像）；換成空氣 \(s_i\approx26.7\) cm。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul>
+      <li>忘記 \(R\) 有正負號：面向左凸出（\(C\) 在右）時 \(R\gt0\)；面向左凹入（\(C\) 在左）時 \(R\lt0\)。</li>
+      <li>以為 \(f_o=f_i\)。單一球面兩側介質不同，\(f_i/f_o=n_2/n_1\)。</li>
+      <li>單一球面的放大率漏掉折射率比：是 \(-n_1s_i/(n_2s_o)\)，不是 \(-s_i/s_o\)。</li>
+    </ul>
+  </div>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>1. 長玻璃棒（\(n=1.5\)）左端磨成 \(R=+3.0\) cm 的凸面，空氣中物體在端面左方 10 cm。求 \(f_o\)、\(f_i\)、像距與放大率。</p>
+    <details><summary>看答案</summary><p>\(f_o=\dfrac{1.0}{0.5}(3)=6.0\) cm，\(f_i=\dfrac{1.5}{0.5}(3)=9.0\) cm。\(\dfrac{1}{10}+\dfrac{1.5}{s_i}=\dfrac{0.5}{3}\Rightarrow s_i=22.5\) cm。\(M_T=-\dfrac{1.0\times22.5}{1.5\times10}=-1.5\)：玻璃內倒立、放大 1.5 倍的實像（上面互動圖的預設值）。</p></details>
+    <p>2. 一條魚在平靜水面（\(n=1.33\)）下方 1.0 m，從正上方看，牠看起來在多深？</p>
+    <details><summary>看答案</summary><p>\(R\to\infty\)，\(n_1=1.33\)、\(n_2=1\)：\(s_i=-\dfrac{1}{1.33}(1.0)=-0.75\) m，看起來在水面下約 0.75 m（虛像）。</p></details>
+  </div>
+
+  <h3 id="s523" data-no="5.2.3" data-toc="薄透鏡">5.2.3 薄透鏡</h3>
+  <ul class="points">
+    <li>透鏡＝兩個折射面。厚度 \(d\) 遠小於 \(s_o,s_i,R_1,R_2\) 時令 \(d\to0\)，稱為薄透鏡。</li>
+    <li>方法：<strong>第一面的像就是第二面的物</strong>（逐面成像）。這個思路適用於任何多元件系統。</li>
+    <li>兩側介質相同時只有一個焦距 \(f\)，由造鏡者公式決定；物像關係是高斯公式。中央較厚的透鏡在空氣中 \(f\gt0\)（會聚），中央較薄的 \(f\lt0\)（發散）。</li>
+    <li>以焦點為原點量距離（\(x_o,x_i\)），得到形式最簡單的牛頓公式。</li>
+    <li>縱向放大率 \(M_L=-M_T^2\lt0\)：立體物沿光軸方向的像總是前後顛倒。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(n_l\)</td><td>透鏡材料折射率</td><td>放在介質 \(n_m\) 中時用 \((n_l-n_m)/n_m\) 取代 \(n_l-1\)</td></tr>
+      <tr><td>\(R_1,\ R_2\)</td><td>光依序遇到的第一、第二面曲率半徑</td><td>正負號依上表；雙凸透鏡 \(R_1\gt0,\ R_2\lt0\)</td></tr>
+      <tr><td>\(f\)</td><td>焦距</td><td>會聚為正、發散為負</td></tr>
+      <tr><td>\(F_o,\ F_i\)</td><td>物方、像方焦點</td><td>凸透鏡 \(F_o\) 在左、\(F_i\) 在右</td></tr>
+      <tr><td>\(x_o,\ x_i\)</td><td>物到 \(F_o\)、\(F_i\) 到像的距離</td><td>\(x_o=s_o-f,\ x_i=s_i-f\)</td></tr>
+      <tr><td>\(M_L\)</td><td>縱向放大率 \(dx_i/dx_o\)</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">造鏡者公式<span class="en">Lensmaker's Formula</span></p>
+    \[ \frac{1}{f}=(n_l-1)\left(\frac{1}{R_1}-\frac{1}{R_2}\right) \]
+    <p class="law-cond">薄透鏡、在空氣中。在介質 \(n_m\) 中：\(\dfrac1f=\dfrac{n_l-n_m}{n_m}\left(\dfrac1{R_1}-\dfrac1{R_2}\right)\)。</p>
+  </div>
+  <div class="law">
+    <p class="law-name">高斯透鏡公式與牛頓公式<span class="en">Gaussian &amp; Newtonian Lens Equations</span></p>
+    \[ \frac{1}{s_o}+\frac{1}{s_i}=\frac{1}{f},\qquad x_ox_i=f^2,\qquad M_T=\frac{y_i}{y_o}=-\frac{s_i}{s_o}=-\frac{x_i}{f}=-\frac{f}{x_o},\qquad M_L=-M_T^2 \]
+    <p class="law-cond">對透鏡與面鏡（用面鏡的正負號約定）都適用。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：逐面成像得到造鏡者公式</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>第一面（空氣 → 玻璃）：\(\dfrac{1}{s_{o1}}+\dfrac{n_l}{s_{i1}}=\dfrac{n_l-1}{R_1}\)。<span class="why">母公式，\(n_1=1,\ n_2=n_l\)。</span></li>
+      <li>第一面的像就是第二面的物。像在第一面右方 \(s_{i1}\)，第二面在右方 \(d\) 處，所以對第二面而言物在它右側：\(s_{o2}=-s_{i1}+d\)（虛物，取負）。</li>
+      <li>第二面（玻璃 → 空氣）：\(\dfrac{n_l}{s_{o2}}+\dfrac{1}{s_{i2}}=\dfrac{1-n_l}{R_2}\)。</li>
+      <li>代入 \(s_{o2}=-s_{i1}+d\)，令 \(d\to0\)，兩式相加，\(n_l/s_{i1}\) 項正好消去：\(\dfrac{1}{s_{o1}}+\dfrac{1}{s_{i2}}=(n_l-1)\left(\dfrac{1}{R_1}-\dfrac{1}{R_2}\right)\)。</li>
+      <li>令 \(s_o\to\infty\) 讀出 \(1/f\)，得造鏡者公式；再代回就是高斯公式。</li>
+      <li>牛頓形式：把 \(s_o=x_o+f\)、\(s_i=x_i+f\) 代入高斯公式，通分化簡得 \(x_ox_i=f^2\)。</li>
+      <li>放大率：通過透鏡中心的光線不偏折，相似三角形給出 \(y_i/y_o=-s_i/s_o\)。</li>
+    </ol></div>
+  </details>
+  <div class="box">
+    <p class="box-title">三條特徵光線作圖法</p>
+    <ol>
+      <li><span style="color:var(--f-red)">平行光軸入射</span> → 出射後通過（或反向延長通過）像方焦點 \(F_i\)。</li>
+      <li><span style="color:var(--f-green)">通過透鏡中心</span> → 不偏折，直線前進。</li>
+      <li><span style="color:var(--f-violet)">通過（或指向）物方焦點 \(F_o\)</span> → 出射後平行光軸。</li>
+    </ol>
+    <p>任兩條就能定出像頂端。實線真的交會 → 實像；要反向延長（點線）才交會 → 虛像。</p>
+  </div>
+  <figure class="fig" data-fig="lens">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>薄透鏡光線圖</b></figcaption>
+    <p class="fig-cap">拖曳藍色物體（左右改物距、上下改物高），或按 \(s_o=3|f|,\ 2|f|,\dots\)。切換凸／凹透鏡看所有情況。勾選牛頓形式時，下方會標出 \(x_o\)、\(x_i\)，可以驗算 \(x_ox_i=f^2\)。</p>
+  </figure>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>薄透鏡對實物所成的像（對應課本 Table 5.3）</caption>
+    <thead><tr><th>透鏡</th><th>物的位置</th><th>像的位置</th><th>像的性質</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="6">凸（\(f\gt0\)）</td><td>\(s_o=\infty\)</td><td>\(s_i=f\)</td><td>一點（平行光會聚）</td></tr>
+      <tr><td>\(\infty\gt s_o\gt2f\)</td><td>\(f\lt s_i\lt2f\)</td><td>實、倒立、縮小（相機）</td></tr>
+      <tr><td>\(s_o=2f\)</td><td>\(s_i=2f\)</td><td>實、倒立、等大</td></tr>
+      <tr><td>\(f\lt s_o\lt2f\)</td><td>\(\infty\gt s_i\gt2f\)</td><td>實、倒立、放大（投影機）</td></tr>
+      <tr><td>\(s_o=f\)</td><td>\(\pm\infty\)</td><td>不成像（出射平行光）</td></tr>
+      <tr><td>\(s_o\lt f\)</td><td>\(|s_i|\gt s_o\)，同側</td><td>虛、正立、放大（放大鏡）</td></tr>
+      <tr><td>凹（\(f\lt0\)）</td><td>任何位置</td><td>\(|s_i|\lt|f|\)，\(s_o\gt|s_i|\)</td><td>虛、正立、縮小</td></tr>
+    </tbody>
+  </table></div>
+  <p>讀表重點：\(2f\) 是「放大／縮小」的分界，\(f\) 是「實／虛」的分界；凹透鏡只要是實物，結果永遠一樣。</p>
+  <figure class="fig" data-fig="lens-curve">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>高斯公式的圖形（凸透鏡，以 f 為單位）</b></figcaption>
+    <p class="fig-cap">\(s_i/f\) 對 \(s_o/f\) 是一條雙曲線，漸近線是 \(s_o=f\) 與 \(s_i=f\)。紅點 \(s_o=s_i=2f\) 是物像距離和最小（\(=4f\)）的位置。切到 \(M_T\) 可以直接讀出上表的每一列。</p>
+  </figure>
+
+  <!-- 例題 5.3 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.3</span><span class="ex-title">雙凸透鏡：焦距、像、放大率</span><span class="ex-src">改寫自 Hecht Example 5.3</span></div>
+    <div class="ex-body">
+      <p>一片雙凸薄球面透鏡，兩面半徑分別是 100 cm 和 20.0 cm，玻璃折射率 1.54，放在空氣中。(a) 物放在 100 cm 那一面前方 70.0 cm，求像的位置並描述它。(b) 求橫向放大率。(c) 畫光線圖。</p>
+      <div class="calc" data-calc="ex53" data-target="fig-ex53">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>\(n_l\) <input name="n" type="number" value="1.54" step="0.01" min="1"></label>
+          <label>\(R_1\)（cm） <input name="R1" type="number" value="100" step="1"></label>
+          <label>\(R_2\)（cm） <input name="R2" type="number" value="-20" step="1"></label>
+          <label>\(s_o\)（cm） <input name="so" type="number" value="70" step="1" min="1"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex53" data-fig="lens" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>(a) 光先遇到 100 cm 那面：\(R_1=+100\) cm（曲率中心在右）；第二面曲率中心在左，\(R_2=-20.0\) cm。造鏡者公式：</p>
+        \[ \frac1f=(1.54-1)\left(\frac{1}{100}-\frac{1}{-20.0}\right)=0.54\times\frac{6}{100}\quad\Rightarrow\quad f\approx30.9\ \text{cm} \]
+        <p>\(s_o=70.0\) cm \(\gt2f\)，還沒算就知道像是實的、倒立、縮小，在 \(f\) 與 \(2f\) 之間。高斯公式：</p>
+        \[ \frac1{s_i}=\frac1{30.86}-\frac1{70.0}=0.01812\quad\Rightarrow\quad s_i\approx55.2\ \text{cm} \]
+        <p>(b) \(M_T=-\dfrac{s_i}{s_o}=-\dfrac{55.19}{70.0}=-0.788\)：倒立（負號）、縮小（\(|M_T|\lt1\)）。</p>
+        <p>(c) 見上圖：物在 \(2f\) 之外，紅、綠、紫三條特徵光線在透鏡右方交於一點。</p>
+        <p class="answer">\(f\approx30.9\) cm；\(s_i\approx55.2\) cm（透鏡右方的實像，倒立、縮小）；\(M_T\approx-0.788\)。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 例題 5.4 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.4</span><span class="ex-title">由像的大小反推曲率半徑</span><span class="ex-src">改寫自 Hecht Example 5.4</span></div>
+    <div class="ex-body">
+      <p>一片等凸薄透鏡（兩面曲率相同），玻璃折射率 1.50。一隻 2.0 cm 高的蟲在光軸上、透鏡前方 100 cm 處，它投在牆上的像高 4.0 cm。求兩面的曲率半徑。</p>
+      <div class="calc" data-calc="ex54" data-target="fig-ex54">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>\(y_o\)（cm） <input name="yo" type="number" value="2" step="0.1"></label>
+          <label>\(y_i\)（cm） <input name="yi" type="number" value="-4" step="0.1"></label>
+          <label>\(s_o\)（cm） <input name="so" type="number" value="100" step="1" min="1"></label>
+          <label>\(n_l\) <input name="n" type="number" value="1.50" step="0.01" min="1"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex54" data-fig="lens" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>關鍵：像投在牆上，所以是<strong>實像</strong>，實像一定倒立，\(y_i=-4.0\) cm（不是 +4.0）。</p>
+        \[ M_T=\frac{y_i}{y_o}=\frac{-4.0}{2.0}=-2.0=-\frac{s_i}{s_o}\quad\Rightarrow\quad s_i=2.0\,s_o=200\ \text{cm} \]
+        \[ \frac1f=\frac1{100}+\frac1{200}\quad\Rightarrow\quad f=\frac{200}{3}\approx66.7\ \text{cm} \]
+        <p>等凸：\(R_1=R\)、\(R_2=-R\)，造鏡者公式：</p>
+        \[ \frac1f=(1.50-1)\left(\frac1R+\frac1R\right)=\frac{1}{R}\quad\Rightarrow\quad R=f\approx66.7\ \text{cm} \]
+        <p class="answer">\(R_1=+66.7\) cm、\(R_2=-66.7\) cm（兩面半徑大小都是 66.7 cm）。</p>
+      </div>
+    </details>
+  </div>
+
+  <h3 id="s523b" data-no="5.2.3" data-toc="薄透鏡組合">薄透鏡組合</h3>
+  <ul class="points">
+    <li>兩片薄透鏡相距 \(d\)：先用 \(L_1\) 求 \(s_{i1}\)，再以 \(s_{o2}=d-s_{i1}\) 當 \(L_2\) 的物距（負的就是虛物）。</li>
+    <li>總放大率是各級的<strong>乘積</strong>：\(M_T=M_{T1}M_{T2}\)。</li>
+    <li>後焦距 b.f.l.：最後一面到系統像方焦點；前焦距 f.f.l.：系統物方焦點到第一面。兩者一般不相等。</li>
+    <li>兩片緊貼（\(d\to0\)）時屈光度直接相加。</li>
+  </ul>
+  <div class="law formula-card">
+    <p class="law-name">兩薄透鏡系統<span class="en">Thin-Lens Combinations</span></p>
+    \[ s_{o2}=d-s_{i1},\qquad M_T=M_{T1}M_{T2},\qquad \text{b.f.l.}=\frac{f_2(d-f_1)}{d-(f_1+f_2)},\qquad \text{f.f.l.}=\frac{f_1(d-f_2)}{d-(f_1+f_2)} \]
+    \[ \frac1f=\frac1{f_1}+\frac1{f_2}\quad(d\to0,\ \text{緊貼}) \]
+    <p class="law-cond">b.f.l.：在 \(s_{i2}\) 公式中令 \(s_{o1}\to\infty\)；f.f.l.：令 \(s_{i2}\to\infty\)，或把 b.f.l. 的 \(f_1\leftrightarrow f_2\) 互換（光路可逆）。</p>
+  </div>
+  <figure class="fig" data-fig="two-lens">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>兩薄透鏡組合</b></figcaption>
+    <p class="fig-cap">近軸光線逐片追跡。灰色虛線箭頭是 \(L_1\) 的中間像，橘色是最終像。中間像如果落在 \(L_2\) 右邊，光還沒會聚就被 \(L_2\) 攔住，對 \(L_2\) 來說是虛物（點線畫出原本要會聚的方向）。</p>
+  </figure>
+
+  <!-- 例題 5.5 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.5</span><span class="ex-title">凸透鏡＋凹透鏡</span><span class="ex-src">改寫自 Hecht Example 5.5</span></div>
+    <div class="ex-body">
+      <p>焦距 +40.0 cm 的雙凸薄透鏡，放在焦距 −40.0 cm 的雙凹薄透鏡左方 30.0 cm 處。小物體在凸透鏡左方 120 cm。(a) 求最終像的位置；(b) 描述這個像；(c) 求總橫向放大率。</p>
+      <div class="calc" data-calc="ex55" data-target="fig-ex55">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>\(f_1\) <input name="f1" type="number" value="40" step="1"></label>
+          <label>\(f_2\) <input name="f2" type="number" value="-40" step="1"></label>
+          <label>\(d\) <input name="d" type="number" value="30" step="1" min="0.5"></label>
+          <label>\(s_{o1}\) <input name="so" type="number" value="120" step="1" min="1"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex55" data-fig="two-lens" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>(a) 先算 \(L_1\)：\(\dfrac1{s_{i1}}=\dfrac1{40.0}-\dfrac1{120}\Rightarrow s_{i1}=60.0\) cm。這個像在 \(L_2\) 右方 30 cm，光還沒會聚就被 \(L_2\) 攔住：</p>
+        \[ s_{o2}=d-s_{i1}=30.0-60.0=-30.0\ \text{cm（虛物）} \]
+        \[ \frac1{s_{i2}}=\frac1{-40.0}-\frac1{-30.0}=\frac{1}{120}\quad\Rightarrow\quad s_{i2}=+120\ \text{cm} \]
+        <p>(c) \(M_{T1}=-\dfrac{60.0}{120}=-0.50\)，\(M_{T2}=-\dfrac{120}{-30.0}=+4.0\)，</p>
+        \[ M_T=M_{T1}M_{T2}=(-0.50)(4.0)=-2.0 \]
+        <p>(b) \(s_{i2}\gt0\)：實像；\(M_T\lt0\)：倒立；\(|M_T|=2\)：放大。</p>
+        <p class="answer">最終像在凹透鏡右方 120 cm，是倒立、放大兩倍的實像；\(M_T=-2.0\)。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul>
+      <li>\(R_2\) 的符號：雙凸透鏡第二面曲率中心在左，\(R_2\lt0\)，所以 \(\dfrac1{R_1}-\dfrac1{R_2}=\dfrac1{|R_1|}+\dfrac1{|R_2|}\)。直接代 \(|R_2|\) 會得到錯誤的小焦度。</li>
+      <li>透鏡組合中第二片的物距要從第二片量起：\(s_{o2}=d-s_{i1}\)，不是 \(s_{i1}\)。</li>
+      <li>把總放大率寫成相加；應該相乘。</li>
+      <li>以為透鏡放進水裡焦距不變。焦距與 \(n_l-n_m\) 成反比，在水中會變長很多。</li>
+    </ul>
+  </div>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>1. 雙凸透鏡 \(n_l=1.50\)，\(|R_1|=|R_2|=20\) cm。(a) 空氣中焦距？(b) 物在前方 30 cm，像距、放大率，並用牛頓公式驗算。(c) 放進水中（\(n_m=1.33\)）焦距多少？</p>
+    <details><summary>看答案</summary><p>(a) \(\dfrac1f=0.5\left(\dfrac1{20}+\dfrac1{20}\right)\Rightarrow f=20\) cm。(b) \(\dfrac1{s_i}=\dfrac1{20}-\dfrac1{30}\Rightarrow s_i=60\) cm，\(M_T=-2\)；\(x_o=10,\ x_i=40\)，\(x_ox_i=400=f^2\) ✓。(c) \(\dfrac1f=\dfrac{1.50-1.33}{1.33}\cdot\dfrac1{10}\Rightarrow f\approx78\) cm。</p></details>
+    <p>2. 兩片 \(f=10\) cm 的凸透鏡相距 5 cm，b.f.l. 是多少？緊貼時組合焦距？</p>
+    <details><summary>看答案</summary><p>b.f.l. \(=\dfrac{10(5-10)}{5-20}=3.3\) cm（對稱系統，f.f.l. 相同）。緊貼時 \(f=5\) cm。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 5.3 ======================= -->
+<section>
+  <h2 id="s53" data-no="5.3" data-toc="光闌"><span class="sec-no">5.3 · STOPS</span>光闌</h2>
+  <ul class="points">
+    <li>實際系統裡每個鏡框、隔板、光圈都會擋光。決定<strong>軸上物點</strong>能有多少光進入系統的元件叫<strong>孔徑光闌</strong>（aperture stop, A.S.），它決定像的亮度。決定能看多大範圍的叫<strong>視場光闌</strong>（field stop）。</li>
+    <li><strong>入射光瞳</strong>（EnP）：從物方看過去，孔徑光闌經它前面所有元件所成的像。<strong>出射光瞳</strong>（ExP）：從像方看過去，孔徑光闌經它後面元件所成的像。光闌在最前（後）面時，它自己就是入射（出射）光瞳。</li>
+    <li><strong>主光線</strong>（chief ray）：從離軸物點出發、通過孔徑光闌中心的光線（因此也通過兩個光瞳的中心）。<strong>邊緣光線</strong>（marginal ray）：從軸上物點出發、擦過孔徑光闌邊緣的光線。</li>
+    <li><strong>f 數</strong>描述集光能力。像面照度 \(\propto(D/f)^2\)，f 數越小像越亮（俗稱光圈越大）。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>A.S.</td><td>孔徑光闌</td><td>不一定是最小的那個開孔</td></tr>
+      <tr><td>EnP、ExP</td><td>入射光瞳、出射光瞳</td><td>都是孔徑光闌的像</td></tr>
+      <tr><td>\(D\)</td><td>入射光瞳直徑</td><td></td></tr>
+      <tr><td>\(f/\#\)</td><td>f 數 \(=f/D\)</td><td>標準序列 1, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">f 數與照度<span class="en">f-Number</span></p>
+    \[ f/\#\equiv\frac{f}{D},\qquad \text{像面照度}\propto\left(\frac{D}{f}\right)^2=\frac{1}{(f/\#)^2},\qquad \text{所需曝光時間}\propto(f/\#)^2 \]
+    <p class="law-cond">相鄰兩檔差 \(\sqrt2\) 倍，照度差 2 倍（「一檔」）。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>為什麼照度 \(\propto(D/f)^2\)？怎麼找入射光瞳？</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>收集到的功率 \(\propto\) 入射光瞳面積 \(\propto D^2\)。<span class="why">口徑越大，接收到的光越多。</span></li>
+      <li>遠方物體的像，線尺寸 \(\propto f\)，面積 \(\propto f^2\)。<span class="why">\(s_i\approx f\)，\(M_T\approx -f/s_o\)。</span></li>
+      <li>照度 = 功率 / 面積 \(\propto D^2/f^2\)。</li>
+      <li>找入射光瞳：把每個可能擋光的元件，經它前方所有透鏡成像到物空間；從軸上物點看過去，<strong>張角最小</strong>的那個像就是入射光瞳，對應的實體元件就是孔徑光闌。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="stops">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>孔徑光闌、入射光瞳、主光線與邊緣光線</b></figcaption>
+    <p class="fig-cap">光闌在透鏡與焦點之間時，從左邊看過去它被透鏡放大成一個在透鏡右方的虛像（藍色虛線）：這就是入射光瞳。綠色邊緣光線從軸上物點瞄準入射光瞳邊緣，折射後剛好擦過真實光闌的邊緣；紅色主光線瞄準入射光瞳中心，折射後剛好通過光闌中心。把光闌開大或把透鏡縮小，孔徑光闌就換成透鏡。</p>
+  </figure>
+
+  <!-- 例題 5.6 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.6</span><span class="ex-title">誰是孔徑光闌？</span><span class="ex-src">改寫自 Hecht Example 5.6</span></div>
+    <div class="ex-body">
+      <p>一片直徑 140 mm、焦距 0.10 m 的凸透鏡，後方 8.0 cm 有一片不透光的屏，中央開一個直徑 40 mm 的孔。軸上物點 \(S\) 在透鏡前方 20 cm。把每個元件經它左邊的元件成像，看哪個對 \(S\) 張的角最小：那就是入射光瞳，求它的位置與大小；它所對應的元件就是孔徑光闌。</p>
+      <div class="calc" data-calc="ex56" data-target="fig-ex56">
+        <p class="calc-title">CALCULATOR（單位 cm）</p>
+        <div class="calc-in">
+          <label>\(f\) <input name="f" type="number" value="10" step="0.5" min="0.5"></label>
+          <label>透鏡直徑 <input name="DL" type="number" value="14" step="0.5" min="0.5"></label>
+          <label>孔距 \(a\) <input name="a" type="number" value="8" step="0.5" min="0.1"></label>
+          <label>孔徑 <input name="Dh" type="number" value="4" step="0.5" min="0.1"></label>
+          <label>\(s_o\) <input name="so" type="number" value="20" step="1" min="1"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex56" data-fig="stops" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>透鏡左邊沒有其他元件，所以透鏡本身就是它自己的「像」。從 \(S\) 看透鏡邊緣的張角：\(\tan\alpha=\dfrac{7.0}{20}\Rightarrow\alpha\approx19.3^\circ\)。</p>
+        <p>孔要從左邊「隔著透鏡」看。把孔當物（光從右往左穿過透鏡），物距 8.0 cm，比焦距小：</p>
+        \[ \frac1{s_i}=\frac1{10}-\frac1{8.0}\quad\Rightarrow\quad s_i=-40\ \text{cm} \]
+        <p>虛像，在透鏡右方 40 cm（和孔同側），放大 \(40/8=5\) 倍，直徑 \(5\times40=200\) mm。它離 \(S\) 有 \(20+40=60\) cm，張角 \(\tan\beta=\dfrac{10}{60}\Rightarrow\beta\approx9.5^\circ\)。</p>
+        <p>\(\beta\lt\alpha\)：孔的像張角比較小，它才是真正限制光錐的元件。順帶一提，\(S\) 的像在 \(\dfrac1{s_i}=\dfrac1{10}-\dfrac1{20}\Rightarrow s_i=20\) cm 處。</p>
+        <p class="answer">入射光瞳是孔的像：在透鏡右方 40 cm、直徑 200 mm；孔徑光闌是屏上的孔。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 例題 5.7 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.7</span><span class="ex-title">內部光闌與邊緣光線</span><span class="ex-src">改寫自 Hecht Example 5.7</span></div>
+    <div class="ex-body">
+      <p>兩片凸薄透鏡 \(L_1\)、\(L_2\) 組成的系統，物放在 \(L_1\) 的焦點 \(F_1\) 上，兩片透鏡之間有一片光闌（開孔比透鏡小）。找出孔徑光闌、入射光瞳與出射光瞳，並指出邊緣光線。</p>
+    </div>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>從 \(F_1\) 畫一個光錐穿過系統。物在 \(L_1\) 焦點上，所以經 \(L_1\) 後變成平行光束；光束寬度被中間的光闌截掉一部分，再由 \(L_2\) 會聚到 \(F_2\)。</p>
+        <ul>
+          <li><strong>孔徑光闌</strong>：中間的光闌，因為是它限制了光束。</li>
+          <li><strong>入射光瞳</strong>：從物（左邊）看過去，光闌經 \(L_1\) 所成的像。</li>
+          <li><strong>出射光瞳</strong>：從像（右邊）看過去，光闌經 \(L_2\) 所成的像。</li>
+          <li><strong>邊緣光線</strong>：從軸上物點 \(F_1\) 出發、剛好擦過光闌邊緣的那條光線；它在 \(L_1\) 與 \(L_2\) 之間平行光軸，最後交在 \(F_2\)。</li>
+        </ul>
+        <p class="answer">中間的光闌是孔徑光闌；它經 \(L_1\)、\(L_2\) 的像分別是入射、出射光瞳；邊緣光線從 \(F_1\) 出發擦過光闌邊緣、最後到 \(F_2\)。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 例題 5.8 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.8</span><span class="ex-title">光闌在透鏡後面時的 f 數</span><span class="ex-src">改寫自 Hecht Example 5.8</span></div>
+    <div class="ex-body">
+      <p>直徑 5.0 cm、焦距 50.0 mm 的凸薄透鏡，右方 5.0 mm 處、對準光軸有一片不透光屏，中央開直徑 4.0 mm 的孔，這個孔就是孔徑光闌。求這個裝置的 f 數。</p>
+      <div class="calc" data-calc="ex58" data-target="fig-ex58">
+        <p class="calc-title">CALCULATOR（單位 mm）</p>
+        <div class="calc-in">
+          <label>\(f\) <input name="f" type="number" value="50" step="1" min="1"></label>
+          <label>透鏡直徑 <input name="DL" type="number" value="50" step="1" min="1"></label>
+          <label>孔距 \(a\) <input name="a" type="number" value="5" step="0.5" min="0.1"></label>
+          <label>孔徑 <input name="Dh" type="number" value="4" step="0.5" min="0.1"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex58" data-fig="stops" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>f 數用的是<strong>入射光瞳</strong>直徑 \(D\)，也就是孔經透鏡所成的像。光從右邊（孔）穿過透鏡：\(s_o=+5.0\) mm \(\lt f\)，</p>
+        \[ \frac1{s_i}=\frac1{50.0}-\frac1{5.0}\quad\Rightarrow\quad s_i=-5.56\ \text{mm},\qquad M_T=-\frac{-5.56}{5.0}=1.11 \]
+        <p>入射光瞳直徑 \(D=1.11\times4.0=4.44\) mm，所以</p>
+        \[ f/\#=\frac{f}{D}=\frac{50.0}{4.44}\approx11 \]
+        <p class="answer">入射光瞳直徑約 4.44 mm，f 數約 \(f/11\)。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul>
+      <li>把最小的開孔直接當成孔徑光闌。要比的是它們在物空間的像對軸上物點的張角，不是實體大小。</li>
+      <li>以為 f 數越大光越多。剛好相反：\(f/16\) 比 \(f/2\) 暗 \((16/2)^2=64\) 倍。</li>
+    </ul>
+  </div>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>1. 相機鏡頭焦距 50 mm，入射光瞳直徑 25 mm，f 數多少？</p>
+    <details><summary>看答案</summary><p>\(50/25=2\)，即 \(f/2\)。</p></details>
+    <p>2. 某場景在 \(f/4\) 時正確曝光時間是 1/500 s。改用 \(f/8\)，曝光時間要多少？</p>
+    <details><summary>看答案</summary><p>時間 \(\propto(f/\#)^2\)，\((8/4)^2=4\) 倍 ⇒ 1/125 s。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 5.4 ======================= -->
+<section>
+  <h2 id="s54" data-no="5.4" data-toc="面鏡"><span class="sec-no">5.4 · MIRRORS</span>面鏡</h2>
+
+  <h3 id="s541" data-no="5.4.1" data-toc="平面鏡">5.4.1 平面鏡</h3>
+  <ul class="points">
+    <li>由反射定律 \(\theta_i=\theta_r\)，平面鏡把點光源成像在鏡後對稱位置：\(|s_i|=s_o\)，虛像、正立、等大（\(M_T=+1\)）。</li>
+    <li>平面鏡反轉的是<strong>垂直於鏡面</strong>的方向（前後），座標系由右手系變成左手系，所以右手的像是左手。</li>
+    <li>鏡面轉 \(\theta\)，反射光轉 \(2\theta\)：光槓桿、檢流計用這個原理放大微小轉角。</li>
+  </ul>
+  <div class="law">
+    <p class="law-name">平面鏡成像<span class="en">Planar Mirror</span></p>
+    \[ s_i=-s_o\quad(\text{面鏡約定}),\qquad M_T=+1 \]
+    <p class="law-cond">像在鏡後，與物對稱。</p>
+  </div>
+  <figure class="fig" data-fig="plane-mirror">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>看完整個視力表需要多大的鏡子</b></figcaption>
+    <p class="fig-cap">從表頂與表底發出的光經鏡子反射進入眼睛；點線是反射光的反向延長，交在鏡中像上。用到的鏡面（粉紫色）高度是 \(H\cdot d_{\text{eye}}/(d_{\text{eye}}+d_{\text{chart}})\)。拖曳眼睛前後移動：表和眼等距時，永遠剛好 \(H/2\)。</p>
+  </figure>
+
+  <!-- 例題 5.9 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.9</span><span class="ex-title">最小的鏡子</span><span class="ex-src">改寫自 Hecht Example 5.9</span></div>
+    <div class="ex-body">
+      <p>一張高 40 cm、寬 20 cm 的視力表掛在病人頭頂上方，病人看著前方牆上的平面鏡。要讓病人看到整張表，鏡子最小要多大？</p>
+      <div class="calc" data-calc="ex59" data-target="fig-ex59">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>表高 \(H\)（cm） <input name="H" type="number" value="40" step="1" min="1"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex59" data-fig="plane-mirror" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>表的鏡中像在鏡後，與表對稱。眼睛看表頂與表底，等於看鏡中像的頂與底；視線與鏡面的交點就是需要用到的鏡面範圍。</p>
+        <p>表在頭頂、和眼睛到鏡面的距離相同，所以鏡面剛好在「眼睛」與「鏡中像」的正中間。由相似三角形，鏡面上用到的高度是像高的一半：\(40/2=20\) cm。寬度同理，\(20/2=10\) cm。結果與站多遠無關。</p>
+        <p class="answer">鏡子至少 20 cm 高、10 cm 寬（表的一半）。</p>
+      </div>
+    </details>
+  </div>
+
+  <h3 id="s542" data-no="5.4.2" data-toc="非球面鏡">5.4.2 非球面鏡</h3>
+  <ul class="points">
+    <li><strong>拋物面鏡</strong>：平行光軸的光全部精確反射到焦點，沒有球面像差。大型反射望遠鏡、碟形天線、探照燈都用拋物面。</li>
+    <li><strong>橢球面鏡</strong>：從一個焦點發出的光全部反射到另一個焦點。</li>
+    <li><strong>雙曲面鏡</strong>：射向一個焦點的光，反射後看起來從另一個焦點發出（Cassegrain 望遠鏡的副鏡）。</li>
+    <li>球面鏡只在近軸時近似拋物面：\(x=y^2/4f\) 與半徑 \(2f\) 的圓在頂點附近展開到二階相同。</li>
+  </ul>
+  <figure class="fig" data-fig="mirror-aberr">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>球面鏡 vs 拋物面鏡（真實反射追跡）</b></figcaption>
+    <p class="fig-cap">紅色是入射平行光，藍色是反射光。球面鏡：靠軸的光交在 \(F\) 附近，離軸的光交在 \(F\) 與鏡面之間，形成焦散曲線。拋物面鏡：每一條都精確通過 \(F\)。不過拋物面只對平行光軸的光完美，離軸物點會有彗差，所以視場較窄。</p>
+  </figure>
+
+  <h3 id="s543" data-no="5.4.3" data-toc="球面鏡">5.4.3 球面鏡</h3>
+  <ul class="points">
+    <li>近軸時球面鏡的物像關係和薄透鏡長得一樣，焦距 \(f=-R/2\)。</li>
+    <li>正負號和透鏡不同：反射後光往左走，實像出現在鏡的<strong>左方</strong>，所以 \(s_i\) 在左方為正。\(R\) 的約定不變（\(C\) 在右為正），因此凹面鏡 \(R\lt0\)、\(f\gt0\)；凸面鏡 \(R\gt0\)、\(f\lt0\)。</li>
+    <li>凹面鏡像凸透鏡（會聚）；凸面鏡像凹透鏡（發散），對實物永遠成正立縮小的虛像、視野廣：後視鏡、路口反射鏡。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 面鏡的正負號（對應課本 Table 5.4）</caption>
+    <thead><tr><th>量</th><th>取正（+）</th><th>取負（−）</th></tr></thead>
+    <tbody>
+      <tr><td>\(s_o\)</td><td>在頂點 \(V\) 左方</td><td>在 \(V\) 右方</td></tr>
+      <tr><td>\(s_i\)</td><td>在 \(V\) 左方（實像）</td><td>在 \(V\) 右方（虛像）</td></tr>
+      <tr><td>\(f\)</td><td>凹面鏡</td><td>凸面鏡</td></tr>
+      <tr><td>\(R\)</td><td>\(C\) 在 \(V\) 右方（凸面鏡）</td><td>\(C\) 在 \(V\) 左方（凹面鏡）</td></tr>
+      <tr><td>\(y_o,\ y_i\)</td><td>在光軸上方</td><td>在光軸下方</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">球面鏡公式<span class="en">Mirror Formula</span></p>
+    \[ \frac{1}{s_o}+\frac{1}{s_i}=-\frac{2}{R},\qquad f=-\frac{R}{2},\qquad \frac1{s_o}+\frac1{s_i}=\frac1f,\qquad M_T=-\frac{s_i}{s_o} \]
+    <p class="law-cond">近軸近似；用面鏡的正負號約定（上表）。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：把面鏡看成「\(n_2=-n_1\)」的折射面</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>近軸下，反射可以看成 \(n_2=-n_1\) 的折射（Snell 定律 \(n_1\sin\theta_i=n_2\sin\theta_t\) 變成 \(\theta_t=-\theta_i\)）。代入母公式：\(\dfrac{n_1}{s_o}-\dfrac{n_1}{s_i'}=-\dfrac{2n_1}{R}\)。</li>
+      <li>反射後光往左走，實像在左方；把左方的像距記為正，\(s_i=-s_i'\)，就得到 \(\dfrac1{s_o}+\dfrac1{s_i}=-\dfrac2R\)。<span class="why">這就是面鏡約定裡 \(s_i\) 翻轉的原因。</span></li>
+      <li>焦距：令 \(s_o\to\infty\)，\(s_i=-R/2=f\)。</li>
+      <li>極限檢查：\(R\to\infty\)（平面鏡）⇒ \(s_i=-s_o\) ✓。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="mirror">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>凹面鏡與凸面鏡光線圖</b></figcaption>
+    <p class="fig-cap">紅線平行光軸入射 → 反射後通過 \(F\)；綠線射向頂點 → 對稱反射；紫線通過（或指向）\(F\) → 反射後平行光軸。拖曳物體：凹面鏡從實像（鏡前）一路變到 \(s_o\lt f\) 的放大虛像（化妝鏡）；凸面鏡永遠是鏡後的正立縮小虛像。</p>
+  </figure>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>球面鏡對實物所成的像（對應課本 Table 5.5）</caption>
+    <thead><tr><th>面鏡</th><th>物的位置</th><th>像的位置</th><th>像的性質</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="5">凹（\(f\gt0\)）</td><td>\(\infty\gt s_o\gt2f\)</td><td>\(f\lt s_i\lt2f\)</td><td>實、倒立、縮小</td></tr>
+      <tr><td>\(s_o=2f\)（在 \(C\)）</td><td>\(s_i=2f\)</td><td>實、倒立、等大</td></tr>
+      <tr><td>\(f\lt s_o\lt2f\)</td><td>\(\infty\gt s_i\gt2f\)</td><td>實、倒立、放大</td></tr>
+      <tr><td>\(s_o=f\)</td><td>\(\pm\infty\)</td><td>不成像</td></tr>
+      <tr><td>\(s_o\lt f\)</td><td>\(|s_i|\gt s_o\)，鏡後</td><td>虛、正立、放大</td></tr>
+      <tr><td>凸（\(f\lt0\)）</td><td>任何位置</td><td>\(|s_i|\lt|f|\)，鏡後</td><td>虛、正立、縮小</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- 例題 5.10 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.10</span><span class="ex-title">凹面鏡前的青蛙</span><span class="ex-src">改寫自 Hecht Example 5.10</span></div>
+    <div class="ex-body">
+      <p>一隻小青蛙坐在光軸上，離一面焦距 20.0 cm 的凹球面鏡 35.0 cm。求像的位置並完整描述它。橫向放大率是多少？</p>
+      <div class="calc" data-calc="ex510" data-target="fig-ex510">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>\(f\)（cm） <input name="f" type="number" value="20" step="0.5"></label>
+          <label>\(s_o\)（cm） <input name="so" type="number" value="35" step="0.5" min="0.5"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex510" data-fig="mirror" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        \[ \frac1{s_i}=\frac1{20.0}-\frac1{35.0}=0.02143\quad\Rightarrow\quad s_i\approx46.7\ \text{cm} \]
+        <p>\(s_i\gt0\)：像在鏡前（左方），是實像。</p>
+        \[ M_T=-\frac{s_i}{s_o}=-\frac{46.67}{35.0}\approx-1.3 \]
+        <p>物在 \(f\) 與 \(2f\) 之間（20–40 cm），對照上表：實、倒立、放大。</p>
+        <p class="answer">像在鏡前 46.7 cm，是倒立、放大的實像；\(M_T\approx-1.3\)。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul>
+      <li>沿用透鏡的 \(s_i\) 約定（右方為正）處理面鏡，結果正負號全反。</li>
+      <li>凹面鏡的 \(R\) 是負的、\(f\) 是正的：\(f=-R/2\)。</li>
+      <li>以為平面鏡讓左右對調是因為眼睛水平排列；其實鏡子只反轉垂直鏡面的方向。</li>
+    </ul>
+  </div>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>1. 凹面鏡曲率半徑大小 40 cm，物在鏡前 30 cm。像距、放大率、性質？</p>
+    <details><summary>看答案</summary><p>\(R=-40\)、\(f=20\) cm：\(\dfrac1{s_i}=\dfrac1{20}-\dfrac1{30}\Rightarrow s_i=60\) cm，\(M_T=-2\)：鏡前實像，倒立、放大 2 倍。</p></details>
+    <p>2. 凸面鏡曲率半徑大小 40 cm，物在鏡前 30 cm。</p>
+    <details><summary>看答案</summary><p>\(R=+40\)、\(f=-20\) cm：\(\dfrac1{s_i}=-\dfrac1{20}-\dfrac1{30}\Rightarrow s_i=-12\) cm（鏡後虛像），\(M_T=+0.4\)，正立縮小。</p></details>
+    <p>3. 雷射以固定方向射到鏡子上，鏡子轉了 1.0°，反射光轉多少？</p>
+    <details><summary>看答案</summary><p>2.0°。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 5.5 ======================= -->
+<section>
+  <h2 id="s55" data-no="5.5" data-toc="稜鏡"><span class="sec-no">5.5 · PRISMS</span>稜鏡</h2>
+
+  <h3 id="s551" data-no="5.5.1" data-toc="色散稜鏡">5.5.1 色散稜鏡</h3>
+  <ul class="points">
+    <li>光經稜鏡兩次折射，總偏折角叫<strong>偏向角</strong> \(\delta\)，它是入射角 \(\theta_{i1}\)、頂角 \(\alpha\)、折射率 \(n\) 的函數。</li>
+    <li>\(\delta(\theta_{i1})\) 有最小值 \(\delta_m\)，發生在光線<strong>對稱</strong>穿過稜鏡時（\(\theta_{i1}=\theta_{t2}\)，稜鏡內光線平行底邊）。</li>
+    <li>量 \(\delta_m\) 和 \(\alpha\) 就能精確求出 \(n\)：測玻璃折射率的標準方法。</li>
+    <li>\(n=n(\lambda)\)：藍光 \(n\) 較大、偏折較多 → 稜鏡分光。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(\theta_{i1},\ \theta_{t1}\)</td><td>第一面的入射角、折射角</td><td>從法線量</td></tr>
+      <tr><td>\(\theta_{i2},\ \theta_{t2}\)</td><td>第二面（稜鏡內）的入射角、射出角</td><td></td></tr>
+      <tr><td>\(\alpha\)</td><td>稜鏡頂角</td><td></td></tr>
+      <tr><td>\(\delta,\ \delta_m\)</td><td>偏向角、最小偏向角</td><td>入射光與出射光延長線的夾角</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">稜鏡偏向角<span class="en">Prism Deviation</span></p>
+    \[ \delta=\theta_{i1}+\theta_{t2}-\alpha,\qquad \delta=\theta_{i1}+\sin^{-1}\!\left[(\sin\alpha)\sqrt{n^2-\sin^2\theta_{i1}}-\sin\theta_{i1}\cos\alpha\right]-\alpha \]
+    <p class="law-cond">薄稜鏡（\(\alpha\)、\(\theta_{i1}\) 都小）：\(\delta\approx(n-1)\alpha\)。</p>
+  </div>
+  <div class="law">
+    <p class="law-name">最小偏向角量折射率<span class="en">Minimum Deviation</span></p>
+    \[ n=\frac{\sin[(\delta_m+\alpha)/2]}{\sin(\alpha/2)} \]
+    <p class="law-cond">光線對稱穿過稜鏡時成立。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>兩面的法線相交成 \(180^\circ-\alpha\)，由四邊形內角和得 \(\alpha=\theta_{t1}+\theta_{i2}\)。</li>
+      <li>兩面各偏折 \(\theta_{i1}-\theta_{t1}\) 與 \(\theta_{t2}-\theta_{i2}\)，相加再用上一步消去，得 \(\delta=\theta_{i1}+\theta_{t2}-\alpha\)。</li>
+      <li>Snell 定律：\(\theta_{t1}=\sin^{-1}(\sin\theta_{i1}/n)\)，\(\sin\theta_{t2}=n\sin(\alpha-\theta_{t1})\)，和角公式展開就是第二個式子。</li>
+      <li>最小偏向：光路可逆。若 \(\delta_m\) 只有一個，入射與出射必須對稱：\(\theta_{i1}=\theta_{t2}\)、\(\theta_{t1}=\theta_{i2}=\alpha/2\)。<span class="why">否則把光路倒過來會得到另一個同樣 \(\delta\) 的入射角。</span></li>
+      <li>代入 \(\delta_m=2\theta_{i1}-\alpha\) 得 \(\theta_{i1}=(\delta_m+\alpha)/2\)，再用 Snell 定律 \(\sin\theta_{i1}=n\sin(\alpha/2)\) 即得 \(n\) 的公式。</li>
+      <li>薄稜鏡：角度都小，\(\sin x\approx x\)，\(n\approx(\delta+\alpha)/\alpha\)，即 \(\delta\approx(n-1)\alpha\)。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="prism">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>稜鏡的光路與偏向角曲線</b></figcaption>
+    <p class="fig-cap">左：真實光線追跡，灰色虛線是兩面的法線，灰點線是入射方向的延長，和出射光的夾角就是 \(\delta\)。右：\(\delta(\theta_{i1})\)。曲線在最小值附近很平坦，所以量 \(\delta_m\) 對入射角的小誤差不敏感；入射角太小時，光在第二面全反射而射不出去，曲線中斷。勾選白光看色散。</p>
+  </figure>
+  <div class="box">
+    <p class="box-title">延伸：角色散</p>
+    <p>在最小偏向處，\(\dfrac{d\delta}{d\lambda}=\dfrac{d\delta}{dn}\dfrac{dn}{d\lambda}\)，其中 \(\dfrac{d\delta}{dn}=\dfrac{2\sin(\alpha/2)}{\cos[(\delta_m+\alpha)/2]}\)。頂角越大、材料色散 \(dn/d\lambda\) 越大，分光越明顯。</p>
+  </div>
+
+  <h3 id="s552" data-no="5.5.2" data-toc="反射稜鏡">5.5.2 反射稜鏡</h3>
+  <ul class="points">
+    <li>用稜鏡內部的全反射取代鍍金屬的鏡面：反射率接近 100%、不會氧化，而且整塊玻璃的角度不會跑掉。</li>
+    <li>用途是改變光的方向或像的方向（翻轉、旋轉），不是分光；通常讓光垂直入射、垂直射出，避免色散。</li>
+    <li>判斷像的翻轉：<strong>奇數次反射 → 鏡像</strong>（左右手互換）；<strong>偶數次反射 → 同手性</strong>（可能旋轉，但不是鏡像）。</li>
+  </ul>
+  <figure class="fig" data-fig="reflect-prism">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>常見反射稜鏡</b></figcaption>
+    <p class="fig-cap">選不同的稜鏡看光路和輸出影像。Dove 稜鏡可以拉滑桿讓它繞光軸轉：像會轉兩倍的角度（影像旋轉器）。五稜鏡兩次反射，像不翻轉，單眼相機的觀景窗就用它。</p>
+  </figure>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>稜鏡</th><th>偏轉角</th><th>特點與應用</th></tr></thead>
+    <tbody>
+      <tr><td>直角稜鏡（斜面反射）</td><td>90°</td><td>一次全反射，像被鏡像翻轉；可取代 45° 平面鏡</td></tr>
+      <tr><td>Porro 稜鏡</td><td>180°</td><td>兩次全反射使光折返；兩個正交組合把倒像轉正，用於雙筒望遠鏡</td></tr>
+      <tr><td>Dove 稜鏡</td><td>0°</td><td>光沿原方向前進但像翻轉；稜鏡繞光軸轉 \(\theta\)，像轉 \(2\theta\)</td></tr>
+      <tr><td>五稜鏡</td><td>90°</td><td>兩次反射，像不翻轉；稍微轉動稜鏡，偏轉角仍是 90°</td></tr>
+      <tr><td>屋脊（Amici）稜鏡</td><td>90°</td><td>斜面換成屋脊，多一次左右翻轉，得到完全正立的像</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul>
+      <li>以為入射角越小偏向角越小。\(\theta_{i1}\) 很小時 \(\delta\) 反而變大（甚至射不出去），最小值在對稱入射時。</li>
+      <li>最小偏向公式的半角：分子是 \((\delta_m+\alpha)/2\)、分母是 \(\alpha/2\)，常有人漏掉 1/2。</li>
+    </ul>
+  </div>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>1. 頂角 60° 的稜鏡，某波長的最小偏向角是 37.2°，求折射率。</p>
+    <details><summary>看答案</summary><p>\(n=\sin48.6^\circ/\sin30^\circ=0.750/0.500=1.50\)。</p></details>
+    <p>2. 頂角 5°、\(n=1.5\) 的薄稜鏡讓光偏折多少？</p>
+    <details><summary>看答案</summary><p>\(\delta\approx(1.5-1)(5^\circ)=2.5^\circ\)。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 5.6 ======================= -->
+<section>
+  <h2 id="s56" data-no="5.6" data-toc="光纖光學"><span class="sec-no">5.6 · FIBEROPTICS</span>光纖光學</h2>
+
+  <h3 id="s561" data-no="5.6.1" data-toc="光纖技術">5.6.1 光纖技術</h3>
+  <ul class="points">
+    <li>光纖由高折射率的<strong>纖芯</strong>（\(n_f\)）和低折射率的<strong>包層</strong>（\(n_c\lt n_f\)）組成。光在界面上不斷全反射而前進，光纖彎曲也能導光（彎得太厲害就會漏光）。</li>
+    <li>要被導引，光在側壁的入射角必須大於臨界角 \(\theta_c=\sin^{-1}(n_c/n_f)\)。換算回端面，只有落在<strong>接收錐</strong>（半角 \(\theta_{\max}\)）內的光才會被導引。</li>
+    <li><strong>數值孔徑</strong> \(NA=n_i\sin\theta_{\max}\) 描述集光能力，只由 \(n_f\)、\(n_c\) 決定。</li>
+    <li>包層保護全反射界面不被刮傷或污染，也防止相鄰光纖互相漏光。兩端排列一致的光纖束（相干光纖束）能傳影像：內視鏡。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(n_f,\ n_c\)</td><td>纖芯、包層折射率</td><td>\(n_f\gt n_c\)</td></tr>
+      <tr><td>\(n_i\)</td><td>光纖外入射介質折射率</td><td>空氣為 1</td></tr>
+      <tr><td>\(\theta_{\max}\)</td><td>接收半角</td><td>端面外側的角度</td></tr>
+      <tr><td>\(\theta_c\)</td><td>纖芯／包層界面的臨界角</td><td>纖芯內側壁的角度</td></tr>
+      <tr><td>\(NA\)</td><td>數值孔徑</td><td>無單位</td></tr>
+      <tr><td>\(N\)</td><td>長度 \(L\) 內的反射次數</td><td>\(D\)：纖芯直徑</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">數值孔徑<span class="en">Numerical Aperture</span></p>
+    \[ NA\equiv n_i\sin\theta_{\max}=\sqrt{n_f^2-n_c^2},\qquad N=\frac{L}{D\cot\theta_t}\pm1 \]
+    <p class="law-cond">若 \(\sqrt{n_f^2-n_c^2}\ge1\)，從空氣中任何角度入射的光都能被導引。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：接收角從哪裡來</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>端面 Snell 定律：\(n_i\sin\theta_i=n_f\sin\theta_t\)。</li>
+      <li>光在側壁的入射角是 \(90^\circ-\theta_t\)。導光條件：\(\sin(90^\circ-\theta_t)\ge n_c/n_f\)，即 \(\cos\theta_t\ge n_c/n_f\)。<span class="why">側壁入射角要大於臨界角。</span></li>
+      <li>臨界情況 \(\cos\theta_t=n_c/n_f\Rightarrow\sin\theta_t=\sqrt{1-n_c^2/n_f^2}\)，代回第一步：\(n_i\sin\theta_{\max}=n_f\sin\theta_t=\sqrt{n_f^2-n_c^2}\)。</li>
+      <li>反射次數：光每前進 \(D\cot\theta_t\) 就反射一次，所以 \(N\approx L/(D\cot\theta_t)\)。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="fiber">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>接收錐與全反射導光</b></figcaption>
+    <p class="fig-cap">橘色扇形是接收錐。入射角在 \(\theta_{\max}\) 以內，光在側壁全反射、呈鋸齒狀前進；超過 \(\theta_{\max}\)，側壁入射角小於臨界角，每次碰壁都有一部分折射進包層（橘色），光越走越弱。纖芯畫得比實際粗很多，角度是正確的。</p>
+  </figure>
+
+  <!-- 例題 5.11 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.11</span><span class="ex-title">接收角、NA、臨界角</span><span class="ex-src">改寫自 Hecht Example 5.11</span></div>
+    <div class="ex-body">
+      <p>一條光纖的纖芯折射率 1.499、包層折射率 1.479，放在空氣中。求 (a) 接收角；(b) 數值孔徑；(c) 纖芯／包層界面的臨界角。</p>
+      <div class="calc" data-calc="ex511" data-target="fig-ex511">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>\(n_f\) <input name="nf" type="number" value="1.499" step="0.001" min="1"></label>
+          <label>\(n_c\) <input name="nc" type="number" value="1.479" step="0.001" min="1"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex511" data-fig="fiber" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>(b) 先算 NA：</p>
+        \[ NA=\sqrt{n_f^2-n_c^2}=\sqrt{1.499^2-1.479^2}\approx0.244 \]
+        <p>(a) 在空氣中 \(n_i=1\)：\(\sin\theta_{\max}=NA\Rightarrow\theta_{\max}\approx14.1^\circ\)。接收角（整個錐的頂角）是 \(2\theta_{\max}\approx28.2^\circ\)。</p>
+        <p>(c) \(\sin\theta_c=\dfrac{n_c}{n_f}=\dfrac{1.479}{1.499}=0.9866\Rightarrow\theta_c\approx80.6^\circ\)。</p>
+        <p class="answer">接收角 \(2\theta_{\max}\approx28.2^\circ\)（半角 14.1°）；\(NA\approx0.244\)；\(\theta_c\approx80.6^\circ\)。</p>
+      </div>
+    </details>
+  </div>
+
+  <h3 id="s562" data-no="5.6.2" data-toc="光纖通訊">5.6.2 光纖通訊技術</h3>
+  <ul class="points">
+    <li>優點：頻寬極大（光頻約 \(10^{14}\) Hz）、損耗低、不受電磁干擾、重量輕。</li>
+    <li>衰減用 dB 表示。現代石英光纖在 1.55 µm 附近約 0.2 dB/km；損耗來源有 Rayleigh 散射（\(\propto\lambda^{-4}\)）和雜質（如 OH⁻）吸收。</li>
+    <li><strong>模態色散</strong>：多模光纖中不同角度的光走的路徑長不同，到達時間不同，脈衝變寬，限制傳輸速率。</li>
+    <li>三種光纖：<strong>階變多模</strong>（模態色散最大）、<strong>漸變多模</strong>（外圈 \(n\) 小、光走得快，補償較長的路徑）、<strong>單模</strong>（纖芯極細，只容許一個模態，沒有模態色散）。</li>
+    <li>V 數決定模態數：\(V=\dfrac{\pi D}{\lambda_0}NA\)，模態數 \(N_m\approx V^2/2\)；\(V\le2.405\) 時只有一個模態（單模）。</li>
+  </ul>
+  <div class="law formula-card">
+    <p class="law-name">模態色散、衰減、V 數<span class="en">Dispersion, Attenuation, V-number</span></p>
+    \[ t_{\min}=\frac{Ln_f}{c},\quad t_{\max}=\frac{Ln_f^2}{cn_c},\quad \frac{\Delta t}{L}=\frac{n_f}{c}\left(\frac{n_f}{n_c}-1\right) \]
+    \[ \text{衰減（dB）}=10\log_{10}\frac{P_i}{P_o},\qquad V=\frac{\pi D}{\lambda_0}NA,\qquad N_m\approx\frac{V^2}{2},\qquad \text{單模：}V\le2.405 \]
+    <p class="law-cond">\(t_{\min}\)：沿軸光線；\(t_{\max}\)：以臨界角反射的光線（路徑長 \(L/\sin\theta_c=Ln_f/n_c\)）。dB 是對數單位，串接時直接相加。</p>
+  </div>
+
+  <!-- 例題 5.12 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.12</span><span class="ex-title">多模光纖有幾個模態</span><span class="ex-src">改寫自 Hecht Example 5.12</span></div>
+    <div class="ex-body">
+      <p>一條階變多模光纖，纖芯半徑 40 µm，數值孔徑 0.19，在真空波長 1300 nm 下使用。它能容許多少個模態？</p>
+      <div class="calc" data-calc="ex512">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>纖芯半徑（µm） <input name="a" type="number" value="40" step="1" min="0.1"></label>
+          <label>\(NA\) <input name="na" type="number" value="0.19" step="0.01" min="0"></label>
+          <label>\(\lambda_0\)（nm） <input name="lam" type="number" value="1300" step="10" min="100"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>直徑 \(D=80\) µm：</p>
+        \[ V=\frac{\pi D\,NA}{\lambda_0}=\frac{\pi(80\times10^{-6})(0.19)}{1300\times10^{-9}}\approx36.7 \]
+        \[ N_m\approx\frac{V^2}{2}=\frac{36.73^2}{2}\approx674 \]
+        <p class="answer">大約 674 個模態。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 例題 5.13 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.13</span><span class="ex-title">單模光纖的最大纖芯直徑</span><span class="ex-src">改寫自 Hecht Example 5.13</span></div>
+    <div class="ex-body">
+      <p>一條階變單模光纖，兩個折射率是 1.446 和 1.467，在 1.300 µm 使用。纖芯直徑最大可以多少？和波長比較看看。</p>
+      <div class="calc" data-calc="ex513">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>\(n_f\) <input name="nf" type="number" value="1.467" step="0.001" min="1"></label>
+          <label>\(n_c\) <input name="nc" type="number" value="1.446" step="0.001" min="1"></label>
+          <label>\(\lambda_0\)（µm） <input name="lam" type="number" value="1.300" step="0.01" min="0.1"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>單模條件 \(V\le2.405\)；纖芯折射率是大的那個，\(n_f=1.467\)：</p>
+        \[ \frac{\pi D}{1.300\ \mu\text{m}}\sqrt{1.467^2-1.446^2}\le2.405\quad\Rightarrow\quad \pi D(0.2473)\le3.127\ \mu\text{m} \]
+        \[ D\le4.02\ \mu\text{m} \]
+        <p class="answer">纖芯直徑最多約 4.0 µm，只有波長（1.3 µm）的三倍左右，兩者同一個數量級。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul>
+      <li>把 \(\theta_{\max}\) 和 \(\theta_c\) 混為一談：\(\theta_c\) 在纖芯內側壁（從法線量），\(\theta_{\max}\) 在光纖外的端面。</li>
+      <li>以為 NA 越大越好。NA 大集光多，但容許的模態角度範圍也大，模態色散更嚴重。</li>
+      <li>dB 計算忘記乘 10，或把各段 dB 相乘而不是相加。</li>
+    </ul>
+  </div>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>1. 階變光纖 \(n_f=1.62\)、\(n_c=1.52\)，在空氣中。求 NA 與接收半角。</p>
+    <details><summary>看答案</summary><p>\(NA=\sqrt{2.6244-2.3104}=0.560\)，\(\theta_{\max}=\sin^{-1}0.560=34.1^\circ\)。</p></details>
+    <p>2. 承上，每公里的模態色散 \(\Delta t\) 多少？1 km 長時最高位元率約多少？</p>
+    <details><summary>看答案</summary><p>\(\dfrac{\Delta t}{L}=\dfrac{1.62}{3.00\times10^8}\left(\dfrac{1.62}{1.52}-1\right)=3.55\times10^{-10}\) s/m ≈ 355 ns/km；位元率約 \(1/\Delta t\approx2.8\) Mb/s。這就是長距離通訊不用階變多模光纖的原因。</p></details>
+    <p>3. 衰減 0.2 dB/km 的光纖長 50 km，輸出功率是輸入的幾分之幾？</p>
+    <details><summary>看答案</summary><p>總衰減 10 dB ⇒ \(P_o/P_i=10^{-1}=1/10\)。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 5.7 ======================= -->
+<section>
+  <h2 id="s57" data-no="5.7" data-toc="光學系統"><span class="sec-no">5.7 · OPTICAL SYSTEMS</span>光學系統</h2>
+
+  <h3 id="s571" data-no="5.7.1" data-toc="眼睛">5.7.1 眼睛</h3>
+  <ul class="points">
+    <li>光依序通過角膜、房水、水晶體、玻璃體，在視網膜上成<strong>倒立實像</strong>，由大腦解讀成正立。</li>
+    <li>大約三分之二的折射發生在<strong>角膜</strong>，因為空氣與角膜的折射率差最大；在水中睜眼看東西模糊，就是角膜–水的差太小。</li>
+    <li><strong>調節</strong>：睫狀肌改變水晶體曲率來改焦距，讓不同距離的物體都成像在視網膜上。</li>
+    <li><strong>遠點</strong>：放鬆時能看清的最遠點（正常眼為無窮遠）。<strong>近點</strong>：最大調節時能看清的最近點，課本以 \(d_o=25\) cm 當正常眼的標準值。年紀大水晶體變硬、近點變遠，叫老花。</li>
+    <li>瞳孔是眼睛的孔徑光闌，直徑約 2–8 mm。</li>
+  </ul>
+
+  <h3 id="s572" data-no="5.7.2" data-toc="眼鏡">5.7.2 眼鏡</h3>
+  <ul class="points">
+    <li>透鏡的<strong>屈光度</strong> \(\mathcal D=1/f\)（\(f\) 用公尺），單位 D。緊貼的薄透鏡屈光度直接相加。</li>
+    <li><strong>近視</strong>：眼睛太長或屈光力太強，遠物成像在視網膜前，遠點在有限距離。用<strong>凹透鏡</strong>，讓無窮遠物的虛像落在遠點上。</li>
+    <li><strong>遠視</strong>：屈光力太弱，近物成像在視網膜後，近點比 25 cm 遠。用<strong>凸透鏡</strong>，讓 25 cm 處物的虛像落在患者的近點上。</li>
+    <li>散光：角膜不同方向的曲率不同，用柱面透鏡矯正。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>單位／備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(\mathcal D\)</td><td>屈光度</td><td>D = m⁻¹（近視 200 度 = −2.0 D）</td></tr>
+      <tr><td>\(d_o\)</td><td>標準近點</td><td>0.25 m</td></tr>
+      <tr><td>\(d_{np}\)</td><td>患者的近點距離</td><td>m</td></tr>
+      <tr><td>\(\ell\)、\(d\)</td><td>鏡片到眼睛的距離（頂點距）</td><td>m</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">眼鏡度數<span class="en">Spectacle Lenses</span></p>
+    \[ \mathcal D=\frac{1}{f\,[\mathrm m]},\qquad \text{近視：}f=-(\text{遠點距離}),\qquad \text{遠視：}\frac1f=\frac1{d_o}-\frac1{d_{np}},\qquad \mathcal D_c=\frac{\mathcal D_l}{1-\mathcal D_l d} \]
+    <p class="law-cond">前兩式假設鏡片貼近眼睛；鏡片在眼前 \(\ell\) 處時，距離要從鏡片量起（例如近視時 \(f=-(\text{遠點距離}-\ell)\)）。最後一式把眼鏡度數 \(\mathcal D_l\) 換成等效的隱形眼鏡度數 \(\mathcal D_c\)。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>近視：要讓 \(s_o=\infty\) 的物成虛像在遠點，即 \(s_i=-(\text{遠點})\)。代入高斯公式：\(\dfrac1\infty+\dfrac1{s_i}=\dfrac1f\Rightarrow f=s_i\)。</li>
+      <li>遠視：要讓 \(s_o=d_o\) 的物成虛像在近點，即 \(s_i=-d_{np}\)，代入得 \(\dfrac1f=\dfrac1{d_o}-\dfrac1{d_{np}}\)。<span class="why">像必須是虛像（\(s_i\lt0\)），落在鏡片的物方，讓眼睛去看。</span></li>
+      <li>頂點距：眼鏡在眼前 \(d\) 處、焦距 \(f_l\)，它的像方焦點離眼睛 \(f_l-d\)；同樣效果的隱形眼鏡焦距 \(f_c=f_l-d\)，取倒數就是 \(\mathcal D_c=\mathcal D_l/(1-\mathcal D_ld)\)。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="eye">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>近視與遠視的矯正（示意）</b></figcaption>
+    <p class="fig-cap">近視：凹透鏡先讓平行光發散，好像從遠點（紫點）發出，眼睛就能把它會聚在視網膜上。遠視：凸透鏡讓 25 cm 處物的光變得比較不發散，好像來自比較遠的近點。取消「戴上眼鏡」看沒有矯正時會聚點落在哪裡。距離已壓縮，比例不是真的眼睛。</p>
+  </figure>
+
+  <!-- 例題 5.14 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.14</span><span class="ex-title">遠點 2 m 的近視</span><span class="ex-src">改寫自 Hecht Example 5.14</span></div>
+    <div class="ex-body">
+      <p>某人眼睛的遠點是 2 m。如果一片鏡片能讓無窮遠物體的虛像出現在眼前 2 m 處，他放鬆眼睛就看得清楚。求需要的焦距（鏡片當作貼著眼睛的薄透鏡）。</p>
+      <div class="calc" data-calc="ex514" data-target="fig-ex514">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>遠點（m） <input name="far" type="number" value="2" step="0.1" min="0.05"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex514" data-fig="eye" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        \[ \frac1f=\frac1{s_o}+\frac1{s_i}=\frac1\infty+\frac1{-2}\quad\Rightarrow\quad f=-2\ \text{m},\qquad \mathcal D=-\tfrac12\ \text{D} \]
+        <p class="answer">\(f=-2\) m 的凹透鏡，\(-0.5\) D（俗稱近視 50 度）。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 例題 5.15 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.15</span><span class="ex-title">隱形眼鏡度數換成眼鏡度數</span><span class="ex-src">改寫自 Hecht Example 5.15</span></div>
+    <div class="ex-body">
+      <p>一位 6 D 的近視者（需要 −6 D 的隱形眼鏡），想戴離眼睛 12 mm 的眼鏡。鏡片應該幾度？</p>
+      <div class="calc" data-calc="ex515" data-target="fig-ex515">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>\(\mathcal D_c\)（D） <input name="Dc" type="number" value="-6" step="0.25"></label>
+          <label>\(d\)（mm） <input name="d" type="number" value="12" step="1" min="0"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex515" data-fig="eye" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>由 \(\mathcal D_c=\dfrac{\mathcal D_l}{1-\mathcal D_ld}\) 解出 \(\mathcal D_l\)：\(\mathcal D_c-\mathcal D_c\mathcal D_ld=\mathcal D_l\Rightarrow\mathcal D_l=\dfrac{\mathcal D_c}{1+\mathcal D_cd}\)。</p>
+        \[ \mathcal D_l=\frac{-6}{1+(-6)(0.012)}=\frac{-6}{0.928}\approx-6.47\ \text{D} \]
+        <p>換個角度驗算：−6 D 表示遠點在 \(1/6\) m ≈ 16.7 cm；鏡片離眼 1.2 cm，所以從鏡片量起遠點是 15.5 cm，\(f=-15.5\) cm，\(\mathcal D=-6.47\) D ✓。</p>
+        <p class="answer">眼鏡要 \(-6.47\) D，比隱形眼鏡的度數大一些。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 例題 5.16 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.16</span><span class="ex-title">近點 125 cm 的遠視</span><span class="ex-src">改寫自 Hecht Example 5.16</span></div>
+    <div class="ex-body">
+      <p>某遠視眼的近點是 125 cm。求需要的矯正鏡片（貼著眼睛）。</p>
+      <div class="calc" data-calc="ex516" data-target="fig-ex516">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>近點（m） <input name="near" type="number" value="1.25" step="0.05" min="0.26"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex516" data-fig="eye" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>要讓 +25 cm 處的物體成像在 \(s_i=-125\) cm，眼睛看起來就像正常眼看 25 cm：</p>
+        \[ \frac1f=\frac1{-1.25}+\frac1{0.25}=\frac{1}{0.31}\quad\Rightarrow\quad f\approx0.31\ \text{m},\qquad \mathcal D\approx+3.2\ \text{D} \]
+        <p>\(s_o\lt f\)，和 Table 5.3 一致（放大的虛像）。</p>
+        <p class="answer">\(f\approx0.31\) m 的凸透鏡，約 \(+3.2\) D。</p>
+      </div>
+    </details>
+  </div>
+
+  <h3 id="s573" data-no="5.7.3" data-toc="放大鏡">5.7.3 放大鏡</h3>
+  <ul class="points">
+    <li>物體看起來多大，取決於它在視網膜上的像有多大，也就是物體對眼睛<strong>張的角</strong>。</li>
+    <li>裸眼最多只能把物體拿到近點 \(d_o\)，張角 \(\alpha_u\approx y_o/d_o\)。</li>
+    <li>放大鏡讓物體可以放得比近點更近，形成正立放大的虛像，張角變成 \(\alpha_a\)。</li>
+    <li><strong>放大本領</strong> \(MP=\alpha_a/\alpha_u\)（角放大率），和橫向放大率 \(M_T\) 是不同的量。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(\alpha_u\)</td><td>裸眼（物在近點）張角</td><td></td></tr>
+      <tr><td>\(\alpha_a\)</td><td>透過放大鏡看到的虛像張角</td><td></td></tr>
+      <tr><td>\(L\)</td><td>眼睛到虛像的距離</td><td>顯微鏡一節的 \(L\) 是管長，意思不同</td></tr>
+      <tr><td>\(\ell\)</td><td>眼睛到透鏡的距離</td><td></td></tr>
+      <tr><td>\(MP,\ M_A\)</td><td>放大本領、角放大率</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">放大鏡的放大本領<span class="en">Magnifying Power</span></p>
+    \[ MP=\frac{\alpha_a}{\alpha_u}=\frac{d_o}{L}\left[1+\frac{L-\ell}{f}\right],\qquad MP_{L=\infty}=\frac{d_o}{f},\qquad MP_{L=d_o,\ \ell=0}=1+\frac{d_o}{f} \]
+    <p class="law-cond">第一個特例：物在焦點、像在無窮遠，眼睛放鬆。第二個：像在近點。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>虛像距透鏡 \(L-\ell\)，即 \(s_i=-(L-\ell)\)。由高斯公式 \(\dfrac1{s_o}=\dfrac1f+\dfrac1{L-\ell}\)。</li>
+      <li>\(M_T=-\dfrac{s_i}{s_o}=(L-\ell)\left(\dfrac1f+\dfrac1{L-\ell}\right)=1+\dfrac{L-\ell}{f}\)。</li>
+      <li>像的張角 \(\alpha_a=y_i/L=M_Ty_o/L\)；裸眼張角 \(\alpha_u=y_o/d_o\)。相除即得 \(MP\)。</li>
+      <li>取 \(L\to\infty\) 得 \(d_o/f\)；取 \(\ell=0\)、\(L=d_o\) 得 \(1+d_o/f\)。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="magnifier">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>放大鏡的角放大</b></figcaption>
+    <p class="fig-cap">(a) 裸眼：物在 25 cm，張角 \(\alpha_u\)。(b) 物放在焦點以內：出射光發散，反向延長交在虛像上。眼睛貼著透鏡時 \(\alpha_a\approx y_o/s_o\)，所以 \(MP=d_o/s_o\)；物在焦點時 \(MP=d_o/f\)，像在近點時 \(MP=1+d_o/f\)。</p>
+  </figure>
+
+  <h3 id="s574" data-no="5.7.4" data-toc="目鏡">5.7.4 目鏡</h3>
+  <ul class="points">
+    <li>目鏡是用來看前一級（物鏡）中間像的放大鏡，通常由兩片以上的透鏡組成，以減少像差、擴大視野。</li>
+    <li><strong>Huygens 目鏡</strong>：兩片平凸透鏡，間距 \(d=(f_1+f_2)/2\) 時消除橫向色差；中間像在兩片之間，不方便放十字線。</li>
+    <li><strong>Ramsden 目鏡</strong>：兩片平凸透鏡凸面相對，中間像在場鏡之前，可以放十字線或刻度。Kellner 目鏡把 Ramsden 的眼鏡換成消色差雙合透鏡；另有 Erfle、正像（orthoscopic）等廣角設計。</li>
+    <li>出射光瞳要和眼睛瞳孔重合；目鏡最後一面到出射光瞳的距離叫<strong>眼點距</strong>（eye relief），戴眼鏡的人需要較長的眼點距。</li>
+  </ul>
+
+  <h3 id="s575" data-no="5.7.5" data-toc="複合顯微鏡">5.7.5 複合顯微鏡</h3>
+  <ul class="points">
+    <li>兩級放大：短焦距的<strong>物鏡</strong>先把物體成一個放大的倒立實像，再用<strong>目鏡</strong>當放大鏡看這個中間像。</li>
+    <li>中間像放在目鏡的物方焦點上，最終像在無窮遠，眼睛可以放鬆看。</li>
+    <li>總放大本領 = 物鏡橫向放大率 × 目鏡角放大率。標準管長 \(L=160\) mm（物鏡像方焦點到中間像），課本取 \(d_o=254\) mm（10 吋）。</li>
+  </ul>
+  <div class="law">
+    <p class="law-name">顯微鏡的放大本領<span class="en">Compound Microscope</span></p>
+    \[ MP=M_{To}M_{Ae}=\left(-\frac{L}{f_o}\right)\left(\frac{d_o}{f_e}\right) \]
+    <p class="law-cond">\(L\)：管長；\(f_o\)、\(f_e\)：物鏡、目鏡焦距。負號表示最終像倒立。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>用牛頓形式 \(M_T=-x_i/f\)：對物鏡而言，中間像到它像方焦點的距離就是 \(x_i=L\)，所以 \(M_{To}=-L/f_o\)。</li>
+      <li>目鏡以中間像為物、物在焦點上，由放大鏡的結果 \(M_{Ae}=d_o/f_e\)。</li>
+      <li>兩級相乘。物距由牛頓公式 \(x_o=f_o^2/L\) 決定：物只比物鏡焦點遠一點點。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="microscope">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>複合顯微鏡的光路</b></figcaption>
+    <p class="fig-cap">物（藍）放在物鏡焦點外側一點點。三條光線交於中間實像（橘），倒立且已放大；中間像剛好在目鏡前焦點，經目鏡後成為平行光，眼睛看到在無窮遠、倒立的最終虛像。</p>
+  </figure>
+
+  <h3 id="s576" data-no="5.7.6" data-toc="相機">5.7.6 相機</h3>
+  <ul class="points">
+    <li>相機鏡頭在感光元件上成縮小、倒立的實像（\(s_o\gg f\)，\(s_i\approx f\)）。對焦就是微調鏡頭與感光面的距離。</li>
+    <li>曝光量 = 照度 × 曝光時間；照度 \(\propto1/(f/\#)^2\)。光圈縮小一檔（f 數乘 \(\sqrt2\)），曝光時間要加倍。</li>
+    <li><strong>景深</strong>：像面上可接受的模糊圈範圍內，物體前後仍清楚的距離範圍。光圈越小（f 數越大）光錐越細，景深越大；針孔相機「處處清楚」是同一個道理。</li>
+    <li>焦距越長視角越窄（望遠鏡頭），越短越寬（廣角鏡頭）。</li>
+  </ul>
+
+  <h3 id="s577" data-no="5.7.7" data-toc="望遠鏡">5.7.7 望遠鏡</h3>
+  <ul class="points">
+    <li><strong>Kepler 望遠鏡</strong>：物鏡把遠物成像在焦面上，目鏡再把它變回平行光。\(F_{io}=F_{oe}\)，系統是<strong>無焦</strong>的：平行光入、平行光出。鏡筒長 \(f_o+f_e\)，像倒立。</li>
+    <li><strong>Galileo 望遠鏡</strong>：目鏡改用凹透鏡，鏡筒較短（\(f_o-|f_e|\)），像正立（劇院望遠鏡）。</li>
+    <li><strong>反射望遠鏡</strong>：以凹面（拋物面）鏡當物鏡，沒有色差，大口徑鏡子可以從背面支撐。依副鏡配置有 Newton 式、Cassegrain 式（凸雙曲面副鏡）、Gregory 式（凹橢球面副鏡）。</li>
+    <li>望遠鏡的主要功能是<strong>集光</strong>（口徑越大越亮、解析度越好）和<strong>角放大</strong>。</li>
+    <li>出射光瞳是物鏡經目鏡的像，直徑 = 物鏡口徑 ÷ \(|MP|\)，應該約等於眼睛瞳孔才不浪費光。</li>
+  </ul>
+  <div class="law">
+    <p class="law-name">望遠鏡的放大本領<span class="en">Telescope</span></p>
+    \[ MP=\frac{\alpha'}{\alpha}=-\frac{f_o}{f_e},\qquad D_{\text{exit}}=\frac{D_o}{|MP|}=D_o\frac{f_e}{f_o} \]
+    <p class="law-cond">\(\alpha\)：遠物對物鏡張的角；\(\alpha'\)：出射光與光軸夾角。Galileo 式 \(f_e\lt0\)，\(MP\) 為正（正立）。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>遠物的平行光以角 \(\alpha\) 入射，在物鏡焦面成像，像高 \(y_i=-f_o\alpha\)（倒立）。</li>
+      <li>中間像在目鏡前焦面，目鏡把從它發出的光變成平行光，出射角大小 \(|\alpha'|=|y_i|/f_e=f_o\alpha/f_e\)，方向和 \(\alpha\) 相反。</li>
+      <li>所以 \(\alpha'/\alpha=-f_o/f_e\)。出射光束的寬度縮小 \(f_o/f_e\) 倍，這就是出射光瞳變小的原因。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="telescope">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>Kepler 與 Galileo 望遠鏡</b></figcaption>
+    <p class="fig-cap">三條以角 \(\alpha\) 入射的平行光，經物鏡會聚在焦面上，再經目鏡變回平行光，夾角變成 \(\alpha'\)。Kepler 式出射方向相反（倒像），出射光束最窄處就是出射光瞳；Galileo 式中間像還沒形成就被凹透鏡攔住（點線），出射方向和入射相同（正像）。</p>
+  </figure>
+
+  <!-- 例題 5.17 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 5.17</span><span class="ex-title">把目鏡拉出來看近處</span><span class="ex-src">改寫自 Hecht Example 5.17</span></div>
+    <div class="ex-body">
+      <p>一支小 Kepler 望遠鏡在無窮遠共軛下使用，由兩片凸薄透鏡組成，相距 105 cm，角放大率 20。觀察者把目鏡往外拉 5.0 cm，用放鬆的眼睛看清楚一個近處的物體。這個物體有多遠？</p>
+      <div class="calc" data-calc="ex517">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>間距 \(d\)（m） <input name="d" type="number" value="1.05" step="0.01" min="0.01"></label>
+          <label>\(|MP|\) <input name="M" type="number" value="20" step="1" min="1"></label>
+          <label>拉出（cm） <input name="pull" type="number" value="5" step="0.5" min="0.1"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>無窮遠共軛：\(d=f_o+f_e=1.05\) m；像倒立，\(MP=-f_o/f_e=-20\)，所以 \(f_o=20f_e\)：</p>
+        \[ 20f_e+f_e=1.05\quad\Rightarrow\quad f_e=0.05\ \text{m},\qquad f_o=1.00\ \text{m} \]
+        <p>眼睛放鬆 ⇒ 最終像在無窮遠 ⇒ 中間像必須落在目鏡的前焦點上。拉出前，目鏡前焦點和物鏡焦點重合，在物鏡後方 1.00 m；目鏡往外拉 5.0 cm，它的前焦點也跟著後移到物鏡後方 1.05 m。所以物鏡的像距 \(s_i=1.05\) m：</p>
+        \[ \frac1{s_o}+\frac1{1.05}=\frac1{1.00}\quad\Rightarrow\quad s_o=21\ \text{m} \]
+        <p class="answer">物體在物鏡前方約 21 m。</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>各光學儀器的放大率總整理</caption>
+    <thead><tr><th>儀器</th><th>放大率</th><th>條件與說明</th></tr></thead>
+    <tbody>
+      <tr><td>薄透鏡、面鏡</td><td>\(M_T=-s_i/s_o\)</td><td>橫向放大率；負號＝倒立</td></tr>
+      <tr><td>放大鏡</td><td>\(MP=d_o/f\) 或 \(1+d_o/f\)</td><td>像在無窮遠／像在近點</td></tr>
+      <tr><td>複合顯微鏡</td><td>\(MP=-(L/f_o)(d_o/f_e)\)</td><td>\(L\) 管長，中間像在目鏡焦點</td></tr>
+      <tr><td>Kepler 望遠鏡</td><td>\(MP=-f_o/f_e\)</td><td>無焦，倒立；長度 \(f_o+f_e\)</td></tr>
+      <tr><td>Galileo 望遠鏡</td><td>\(MP=-f_o/f_e\gt0\)</td><td>\(f_e\lt0\)，正立；長度 \(f_o-|f_e|\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>第一列是「像的大小比」，後四列是「視角比」。顯微鏡看近物，所以和「放在近點的裸眼」比較；望遠鏡看遠物，物體拿不過來，所以直接比較出射角與入射角。</p>
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul>
+      <li>近視配凸透鏡、遠視配凹透鏡：方向弄反。近視眼「太會聚」，要用發散的凹透鏡抵消。</li>
+      <li>以為望遠鏡把物體「放大成很大的像」。望遠鏡是角放大，最終像仍在無窮遠。</li>
+      <li>顯微鏡公式中的 \(L\) 是管長（物鏡像方焦點到中間像），不是兩片透鏡的間距。</li>
+      <li>望遠鏡要高倍率：長焦距物鏡、短焦距目鏡；反過來從物鏡看會把物體縮小。</li>
+    </ul>
+  </div>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>1. 遠點 50 cm，鏡片貼眼要幾度？鏡片在眼前 1.5 cm 時焦距多少？</p>
+    <details><summary>看答案</summary><p>\(f=-0.50\) m ⇒ \(-2.0\) D（近視 200 度）。鏡片在眼前 1.5 cm：\(f=-(50-1.5)=-48.5\) cm。</p></details>
+    <p>2. 焦距 5.0 cm 的放大鏡，眼睛放鬆時與像在近點時的放大本領？</p>
+    <details><summary>看答案</summary><p>\(25/5=5\times\)；\(1+25/5=6\times\)。</p></details>
+    <p>3. 顯微鏡 \(f_o=16\) mm、\(f_e=25.4\) mm、管長 160 mm，總放大本領？</p>
+    <details><summary>看答案</summary><p>\(MP=-(160/16)(254/25.4)=-10\times10=-100\)（倒立 100 倍）。</p></details>
+    <p>4. 天文望遠鏡物鏡 \(f_o=1000\) mm、口徑 100 mm，目鏡 \(f_e=25\) mm。放大本領、鏡筒長、出射光瞳直徑？</p>
+    <details><summary>看答案</summary><p>\(MP=-1000/25=-40\)；長度 1025 mm；出射光瞳 \(100/40=2.5\) mm。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 5.8 ======================= -->
+<section>
+  <h2 id="s58" data-no="5.8" data-toc="波前塑形"><span class="sec-no">5.8 · WAVEFRONT SHAPING</span>波前塑形 <span class="tag-ext">延伸</span></h2>
+  <ul class="points">
+    <li>理想上望遠鏡的角解析度只受繞射限制（約 \(\lambda/D\)）。但地面望遠鏡受大氣湍流影響：溫度不均造成折射率起伏，平坦的星光波前變得皺褶、快速變化，星像模糊、閃爍（視寧度約 1″），大口徑的優勢發揮不出來。</li>
+    <li><strong>自適應光學</strong>（AO）：即時量測被擾動的波前，用<strong>可變形鏡</strong>（背面有許多致動器的薄鏡面）做出相反形狀，把波前撫平。每秒調整數百到上千次，是閉迴路回授。</li>
+    <li>量波前需要一顆亮的參考點光源（<strong>導星</strong>）：目標附近的亮星，或用雷射激發高層大氣鈉層產生的雷射導星。</li>
+    <li><strong>Shack–Hartmann 波前感測器</strong>：用微透鏡陣列把波前切成許多小塊，每塊成像點的偏移量正比於那裡波前的局部斜率。</li>
+    <li><strong>相位共軛</strong>：產生一個相位反轉、沿原路逆行的波；它再穿過同樣的擾動介質，畸變就被抵銷，恢復原本的波前。</li>
+  </ul>
+  <figure class="fig" data-fig="wavefront">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>一般鏡 vs 相位共軛鏡</b></figcaption>
+    <p class="fig-cap">藍色平面波往右穿過擾動介質後變皺。上：一般平面鏡反射，皺褶形狀不變，回程再穿過擾動，皺褶加倍。下：相位共軛鏡把「超前」和「落後」對調，回程穿過同一個擾動時剛好抵銷，出來又是平面波。</p>
+  </figure>
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul><li>以為自適應光學是拍完照用軟體修圖。它是即時的光學修正，在光到達感測器之前就把波前撫平。</li></ul>
+  </div>
+</section>
+
+<!-- ======================= 5.9 ======================= -->
+<section>
+  <h2 id="s59" data-no="5.9" data-toc="重力透鏡"><span class="sec-no">5.9 · GRAVITATIONAL LENSING</span>重力透鏡 <span class="tag-ext">延伸</span></h2>
+  <ul class="points">
+    <li>廣義相對論預測：光經過大質量天體附近時路徑會彎曲。1919 年日食觀測證實太陽邊緣的星光偏折約 1.75″。</li>
+    <li>通過的距離越近（撞擊參數 \(b\) 越小）偏折越大，這和玻璃凸透鏡相反（外圈偏折較大），所以重力透鏡沒有單一焦點，而是一條焦線。</li>
+    <li>光源、透鏡天體、觀察者幾乎共線時，會看到多重像、弧狀像；完全共線時成為<strong>愛因斯坦環</strong>。</li>
+    <li>應用：量星系團的總質量（包括暗物質）、用微重力透鏡事件找系外行星、放大遙遠星系的影像。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(\Delta\theta\)</td><td>偏折角</td><td>弧度</td></tr>
+      <tr><td>\(G,\ M,\ c\)</td><td>重力常數、透鏡天體質量、光速</td><td></td></tr>
+      <tr><td>\(b\)</td><td>撞擊參數：光線與天體中心的最近距離</td><td></td></tr>
+      <tr><td>\(\theta_E\)</td><td>愛因斯坦環的角半徑</td><td></td></tr>
+      <tr><td>\(D_L,\ D_S,\ D_{LS}\)</td><td>觀察者到透鏡、到光源、透鏡到光源的距離</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">重力偏折<span class="en">Gravitational Deflection</span></p>
+    \[ \Delta\theta=\frac{4GM}{c^2b},\qquad \theta_E=\sqrt{\frac{4GM}{c^2}\frac{D_{LS}}{D_LD_S}} \]
+    <p class="law-cond">弱場近似（\(\Delta\theta\ll1\)）。以牛頓力學把光當成以 \(c\) 運動的粒子，只會得到一半 \(2GM/(c^2b)\)；這個因子 2 正是 1919 年觀測用來檢驗廣義相對論的關鍵。</p>
+  </div>
+  <p>數量級：太陽 \(M_\odot=1.99\times10^{30}\) kg、\(b=R_\odot=6.96\times10^8\) m，\(\Delta\theta=\dfrac{4(6.67\times10^{-11})(1.99\times10^{30})}{(3.00\times10^8)^2(6.96\times10^8)}=8.5\times10^{-6}\) rad \(=1.75''\)。</p>
+  <figure class="fig" data-fig="grav-lens">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>點質量透鏡：兩個像與愛因斯坦環</b></figcaption>
+    <p class="fig-cap">左：光從 \(M\) 上下兩側經過，都被往內偏折而到達觀察者；觀察者沿收到光線的方向往回看，看到 \(S\) 的兩個像。右：天空中看到的樣子。點質量透鏡的像位置是 \(\theta_\pm=\tfrac12\left(\beta\pm\sqrt{\beta^2+4\theta_E^2}\right)\)。把光源移到正後方（\(\beta=0\)），兩個弧連成愛因斯坦環。</p>
+  </figure>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>光線掠過一顆質量與太陽相同、半徑只有 10 km 的中子星表面，偏折角約多少？這時公式還可靠嗎？</p>
+    <details><summary>看答案</summary><p>\(\Delta\theta=\dfrac{4GM}{c^2b}=\dfrac{5.31\times10^{20}}{(9.0\times10^{16})(1.0\times10^4)}\approx0.59\) rad（約 34°）。公式是弱場近似，這時已不太可靠，需要完整的廣義相對論計算。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 公式卡 ======================= -->
+<section>
+  <h2 id="card" data-toc="公式卡"><span class="sec-no">FORMULA CARD</span>第五章公式卡</h2>
+  <div class="tbl-wrap"><table class="tbl card-tbl">
+    <thead><tr><th>名稱</th><th>公式</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>近軸近似</td><td>\(\sin\varphi\approx\varphi\)</td><td>一階（高斯）光學</td></tr>
+      <tr><td>非球面</td><td>\(n_1\ell_o+n_2\ell_i=\) 常數</td><td>橢球 \(e=n_1/n_2\)；雙曲 \(e=n_2/n_1\)</td></tr>
+      <tr><td>單一球面</td><td>\(\dfrac{n_1}{s_o}+\dfrac{n_2}{s_i}=\dfrac{n_2-n_1}{R}\)</td><td>\(f_o=\dfrac{n_1R}{n_2-n_1}\)，\(f_i=\dfrac{n_2R}{n_2-n_1}\)，\(M_T=-\dfrac{n_1s_i}{n_2s_o}\)</td></tr>
+      <tr><td>造鏡者公式</td><td>\(\dfrac1f=(n_l-1)\left(\dfrac1{R_1}-\dfrac1{R_2}\right)\)</td><td>介質 \(n_m\) 中改用 \((n_l-n_m)/n_m\)</td></tr>
+      <tr><td>高斯公式</td><td>\(\dfrac1{s_o}+\dfrac1{s_i}=\dfrac1f\)</td><td>透鏡與面鏡皆適用</td></tr>
+      <tr><td>牛頓公式</td><td>\(x_ox_i=f^2\)</td><td>\(x\) 由焦點量起</td></tr>
+      <tr><td>放大率</td><td>\(M_T=-\dfrac{s_i}{s_o}=-\dfrac{x_i}{f}=-\dfrac{f}{x_o}\)</td><td>\(M_L=-M_T^2\)</td></tr>
+      <tr><td>後／前焦距</td><td>\(\dfrac{f_2(d-f_1)}{d-(f_1+f_2)}\)，\(\dfrac{f_1(d-f_2)}{d-(f_1+f_2)}\)</td><td>緊貼：\(\dfrac1f=\dfrac1{f_1}+\dfrac1{f_2}\)</td></tr>
+      <tr><td>f 數</td><td>\(f/\#=f/D\)</td><td>照度 \(\propto1/(f/\#)^2\)</td></tr>
+      <tr><td>球面鏡</td><td>\(\dfrac1{s_o}+\dfrac1{s_i}=-\dfrac2R\)</td><td>\(f=-R/2\)；凹面鏡 \(f\gt0\)</td></tr>
+      <tr><td>稜鏡偏向角</td><td>\(\delta=\theta_{i1}+\theta_{t2}-\alpha\)</td><td>薄稜鏡 \(\delta\approx(n-1)\alpha\)</td></tr>
+      <tr><td>最小偏向</td><td>\(n=\dfrac{\sin[(\delta_m+\alpha)/2]}{\sin(\alpha/2)}\)</td><td>對稱通過</td></tr>
+      <tr><td>數值孔徑</td><td>\(NA=n_i\sin\theta_{\max}=\sqrt{n_f^2-n_c^2}\)</td><td></td></tr>
+      <tr><td>模態色散</td><td>\(\dfrac{\Delta t}{L}=\dfrac{n_f}{c}\left(\dfrac{n_f}{n_c}-1\right)\)</td><td>階變多模光纖</td></tr>
+      <tr><td>V 數</td><td>\(V=\dfrac{\pi D}{\lambda_0}NA\)，\(N_m\approx V^2/2\)</td><td>單模 \(V\le2.405\)</td></tr>
+      <tr><td>衰減</td><td>\(10\log_{10}(P_i/P_o)\) dB</td><td>各段 dB 相加</td></tr>
+      <tr><td>屈光度</td><td>\(\mathcal D=1/f\)（m）</td><td>近視 \(f=-\)遠點；遠視 \(\dfrac1f=\dfrac1{d_o}-\dfrac1{d_{np}}\)</td></tr>
+      <tr><td>放大鏡</td><td>\(MP=\dfrac{d_o}{L}\left[1+\dfrac{L-\ell}{f}\right]\)</td><td>\(d_o/f\) 或 \(1+d_o/f\)</td></tr>
+      <tr><td>顯微鏡</td><td>\(MP=-\dfrac{L}{f_o}\dfrac{d_o}{f_e}\)</td><td>\(L=160\) mm，\(d_o=254\) mm</td></tr>
+      <tr><td>望遠鏡</td><td>\(MP=-\dfrac{f_o}{f_e}\)</td><td>出射光瞳 \(D_o/|MP|\)</td></tr>
+      <tr><td>重力透鏡</td><td>\(\Delta\theta=\dfrac{4GM}{c^2b}\)</td><td>太陽邊緣 1.75″</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ======================= 正負號總覽 ======================= -->
+<section>
+  <h2 id="signs" data-toc="正負號一頁總覽"><span class="sec-no">SIGN CONVENTIONS</span>正負號一頁總覽</h2>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>球面折射面與薄透鏡的量法（光由左往右；對應課本 Table 5.1）</caption>
+    <thead><tr><th>量</th><th>取正（+）</th><th>取負（−）</th></tr></thead>
+    <tbody>
+      <tr><td>\(s_o,\ f_o\)</td><td>在頂點 \(V\) 左方</td><td>在 \(V\) 右方</td></tr>
+      <tr><td>\(x_o\)</td><td>在 \(F_o\) 左方</td><td>在 \(F_o\) 右方</td></tr>
+      <tr><td>\(s_i,\ f_i\)</td><td>在 \(V\) 右方</td><td>在 \(V\) 左方</td></tr>
+      <tr><td>\(x_i\)</td><td>在 \(F_i\) 右方</td><td>在 \(F_i\) 左方</td></tr>
+      <tr><td>\(R\)</td><td>\(C\) 在 \(V\) 右方</td><td>\(C\) 在 \(V\) 左方</td></tr>
+      <tr><td>\(y_o,\ y_i\)</td><td>在光軸上方</td><td>在光軸下方</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>算出來的正負號代表什麼（對應課本 Table 5.2）</caption>
+    <thead><tr><th>量</th><th>取正（+）</th><th>取負（−）</th></tr></thead>
+    <tbody>
+      <tr><td>\(s_o\)</td><td>實物</td><td>虛物（透鏡組合中常見）</td></tr>
+      <tr><td>\(s_i\)</td><td>實像</td><td>虛像</td></tr>
+      <tr><td>\(f\)</td><td>會聚透鏡</td><td>發散透鏡</td></tr>
+      <tr><td>\(y_o\)、\(y_i\)</td><td>正立</td><td>倒立</td></tr>
+      <tr><td>\(M_T\)</td><td>像相對於物正立</td><td>倒立</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>透鏡與面鏡並列比較</caption>
+    <thead><tr><th>量</th><th>透鏡／折射面（光向右）</th><th>面鏡（光反射回左）</th></tr></thead>
+    <tbody>
+      <tr><td>\(s_o\gt0\)</td><td>物在 \(V\) 左方（實物）</td><td>物在 \(V\) 左方（實物）</td></tr>
+      <tr><td>\(s_i\gt0\)</td><td>像在 \(V\) 右方（實像）</td><td>像在 \(V\) <strong>左方</strong>（實像）</td></tr>
+      <tr><td>\(R\gt0\)</td><td>\(C\) 在 \(V\) 右方</td><td>\(C\) 在 \(V\) 右方（凸面鏡）</td></tr>
+      <tr><td>\(f\gt0\)</td><td>會聚（凸）透鏡</td><td>會聚（凹）面鏡</td></tr>
+      <tr><td>\(M_T\gt0\)</td><td>正立</td><td>正立</td></tr>
+    </tbody>
+  </table></div>
+  <p>共同原則：\(s_o\gt0\) 是實物、\(s_i\gt0\) 是實像、\(f\gt0\) 會聚、\(M_T\gt0\) 正立，這些物理意義在兩欄完全一致；只是面鏡的「實像側」換到左邊。\(R\) 是純幾何量，兩欄定義相同。</p>
+</section>
+
+<!-- ======================= 符號對照表 ======================= -->
+<section>
+  <h2 id="symbols" data-toc="符號對照表"><span class="sec-no">SYMBOLS</span>本章符號對照表</h2>
+  <div class="tbl-wrap"><table class="tbl sym-table">
+    <thead><tr><th>符號</th><th>意義</th></tr></thead>
+    <tbody>
+      <tr><td>\(s_o,\ s_i\)</td><td>物距、像距（由頂點或透鏡量起）</td></tr>
+      <tr><td>\(x_o,\ x_i\)</td><td>由焦點量起的物距、像距</td></tr>
+      <tr><td>\(f,\ f_o,\ f_i\)</td><td>焦距、物方焦距、像方焦距（5.2.2）</td></tr>
+      <tr><td>\(R,\ R_1,\ R_2\)</td><td>曲率半徑</td></tr>
+      <tr><td>\(n_1,\ n_2,\ n_l,\ n_m\)</td><td>入射側、透射側、透鏡、周圍介質的折射率</td></tr>
+      <tr><td>\(\ell_o,\ \ell_i\)</td><td>物點、像點到界面點的實際路徑長</td></tr>
+      <tr><td>\(y_o,\ y_i\)</td><td>物高、像高</td></tr>
+      <tr><td>\(M_T,\ M_L\)</td><td>橫向、縱向放大率</td></tr>
+      <tr><td>\(D\)</td><td>入射光瞳或口徑直徑；光纖纖芯直徑</td></tr>
+      <tr><td>\(f/\#\)</td><td>f 數</td></tr>
+      <tr><td>\(\alpha,\ \delta,\ \delta_m\)</td><td>稜鏡頂角、偏向角、最小偏向角</td></tr>
+      <tr><td>\(n_f,\ n_c\)</td><td>纖芯、包層折射率</td></tr>
+      <tr><td>\(NA,\ \theta_{\max},\ \theta_c\)</td><td>數值孔徑、光纖接收半角、臨界角</td></tr>
+      <tr><td>\(V,\ N_m\)</td><td>光纖的 V 數、模態數</td></tr>
+      <tr><td>\(\mathcal D\)</td><td>屈光度（m⁻¹）</td></tr>
+      <tr><td>\(d_o\)</td><td>標準近點 25 cm（顯微鏡取 254 mm）</td></tr>
+      <tr><td>\(MP,\ M_A\)</td><td>放大本領、角放大率</td></tr>
+      <tr><td>\(L\)</td><td>管長（顯微鏡）或眼到像距離（放大鏡）</td></tr>
+      <tr><td>\(f_o,\ f_e\)</td><td>物鏡、目鏡焦距（5.7）</td></tr>
+      <tr><td>\(b,\ \theta_E\)</td><td>撞擊參數、愛因斯坦角</td></tr>
+    </tbody>
+  </table></div>
+  <p>注意：\(f_o\) 在 5.2.2 指單一球面的「物方焦距」，在 5.7 指「物鏡焦距」；\(L\) 在放大鏡和顯微鏡中意思也不同。遇到時依所在小節判斷。</p>
+</section>
+
+        <nav class="lesson-foot" aria-label="課程導覽">
+          <a class="btn btn-ghost" href="ch4.html">← 上一章：光的傳播</a>
+          <a class="btn btn-primary" href="../index.html">全部課程 →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 H.H.</span>
+    <span class="footer-mono">BUILT WITH CURIOSITY ✦</span>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/cursor.js"></script>
+  <script defer src="../../vendor/katex/katex.min.js"></script>
+  <script defer src="../../vendor/katex/contrib/auto-render.min.js"></script>
+  <script type="module" src="../../js/course/ch5-figs.js"></script>
+</body>
+</html>

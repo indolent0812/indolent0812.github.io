@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>氫原子軌域 3D 等值面 · 張韓的天地</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="description" content="在瀏覽器裡旋轉氫原子軌域的等值面：選 n、l、m，紅色是 ψ > 0，藍色是 ψ < 0。">
+
+  <!-- 先決定深/淺色，避免載入時閃一下 -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('hh-theme'); } catch (e) {}
+      var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-sub">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ───────── 導覽列 ───────── -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="H.H. 首頁">
+        <span class="brand-star" aria-hidden="true">✦</span>H.H.
+      </a>
+
+      <button class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="navMenu" aria-label="開啟選單">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主要選單">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-courses">
+              <span class="nav-en">01</span>講義課程<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-courses">
+              <li><a href="../courses/optics/ch4.html"><span class="dd-en">OPTICS</span>近代光學 Ch4 光的傳播</a></li>
+              <li><a href="../courses/optics/ch5.html"><span class="dd-en">OPTICS</span>近代光學 Ch5 幾何光學</a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>Raspberry Pi Pico 入門<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>ESP32 物聯網<span class="dd-tag">SOON</span></a></li>
+              <li><a href="../courses/index.html"><span class="dd-en">ALL</span>全部課程 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-works">
+              <span class="nav-en">02</span>作品<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-works">
+              <li><a href="#"><span class="dd-en">HARDWARE</span>電子作品<span class="dd-tag">SOON</span></a></li>
+              <li><a href="../works/index.html#software"><span class="dd-en">SOFTWARE</span>程式作品<span class="dd-tag">6</span></a></li>
+              <li><a href="../works/index.html"><span class="dd-en">ALL</span>全部作品 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-notes">
+              <span class="nav-en">03</span>筆記<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-notes">
+              <li><a href="../notes/index.html#physics"><span class="dd-en">PHYSICS</span>物理系講義系列<span class="dd-tag">12</span></a></li>
+              <li><a href="../notes/index.html#optics-2"><span class="dd-en">OPTICS</span>近代光學（二）複習手冊<span class="dd-tag">6</span></a></li>
+              <li><a href="../notes/index.html#quantum-lin"><span class="dd-en">QM</span>新量子力學板書筆記<span class="dd-tag">3</span></a></li>
+              <li><a href="../notes/index.html#quantum-intro"><span class="dd-en">QM</span>量子力學課堂筆記與專題<span class="dd-tag">3</span></a></li>
+              <li><a href="../notes/index.html"><span class="dd-en">ALL</span>全部筆記 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-lab" aria-current="page">
+              <span class="nav-en">04</span>小工具<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-lab">
+              <li><a href="../lab/fresnel_sign_convention_r_perp_r_parallel.html"><span class="dd-en">OPTICS</span>菲涅耳反射：r⊥ 與 r∥ 的正負號</a></li>
+              <li><a href="../lab/hydrogen-orbital.html"><span class="dd-en">QM</span>氫原子軌域 3D 等值面</a></li>
+              <li><a href="../lab/implicit-surface.html"><span class="dd-en">MATH</span>隱函數曲面 3D</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-links">
+              <span class="nav-en">05</span>其他網站<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown dropdown-right" id="dd-links">
+              <li><a href="https://teyvat-archive-dj8.pages.dev/" target="_blank" rel="noopener"><span class="dd-en">ARCHIVE</span>提瓦特典藏<span class="dd-ext" aria-label="另開新視窗">↗</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="切換深淺色">
+        <span class="icon-moon" aria-hidden="true">☾</span>
+        <span class="icon-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="page-head">
+      <p class="hero-kicker">// 04 · LAB · QM</p>
+      <h1 class="page-title">氫原子軌域</h1>
+      <p class="page-lead">ψ(r, θ, φ) = R<sub>nl</sub>(r) · Y<sub>lm</sub>(θ, φ)（實數形式）。畫出 ψ = +c（紅）與 ψ = −c（藍）兩個等值面，c 取 |ψ| 最大值的某個比例。</p>
+    </header>
+
+    <section class="lab-stage" aria-label="3D 檢視">
+      <div class="lab-view" id="view">
+        <p class="lab-status" id="status" role="status" aria-live="polite"></p>
+        <p class="lab-hint">拖曳旋轉 · 滾輪／雙指縮放 · 右鍵或 Shift＋拖曳平移</p>
+      </div>
+
+      <form class="lab-panel" onsubmit="return false">
+        <p class="lab-big" id="orbital-name" aria-live="polite">5d<span>z²</span></p>
+        <div class="lab-legend"><span class="sw sw-pos"></span>ψ &gt; 0<span class="sw sw-neg"></span>ψ &lt; 0</div>
+
+        <fieldset class="lab-qn">
+          <legend>量子數</legend>
+          <label>n <select id="qn-n"></select></label>
+          <label>l <select id="qn-l"></select></label>
+          <label>m <select id="qn-m"></select></label>
+        </fieldset>
+        <p class="lab-note">0 ≤ l &lt; n，−l ≤ m ≤ l；選單會自動限制範圍。</p>
+
+        <label class="lab-range">
+          <span>等值面比例 <output id="iso-out">0.100</output></span>
+          <input type="range" id="iso" min="0.01" max="0.3" step="0.005" value="0.1">
+        </label>
+        <p class="lab-note">越小，畫出的軌域越大、越能看到外層的節面結構。</p>
+
+        <div class="lab-presets" aria-label="常見軌域">
+          <button type="button" data-preset="1,0,0">1s</button>
+          <button type="button" data-preset="2,1,0">2p<sub>z</sub></button>
+          <button type="button" data-preset="3,2,0">3d<sub>z²</sub></button>
+          <button type="button" data-preset="3,2,2">3d<sub>x²−y²</sub></button>
+          <button type="button" data-preset="4,3,0">4f<sub>z³</sub></button>
+          <button type="button" data-preset="5,2,0">5d<sub>z²</sub></button>
+        </div>
+      </form>
+    </section>
+
+    <section class="lab-about">
+      <h2><span class="section-en">HOW IT WORKS</span>怎麼畫的</h2>
+      <p>在立方網格（電腦 80³、手機 60³ 個點）上取樣 ψ，用 marching tetrahedra 把每個小立方體切成 6 個四面體，找出 ψ = ±c 穿過的地方連成三角網格；法向量取 ψ 的梯度方向，讓光影平滑。原本是用 VPython 寫的 Python 程式，這裡改寫成 JavaScript 直接在瀏覽器計算。</p>
+      <p>R<sub>nl</sub> 用廣義 Laguerre 多項式、Y<sub>lm</sub> 用連帶 Legendre 函數的遞迴式計算（未歸一化，長度單位為 Bohr 半徑 a₀）。網址加上 <code>?o=320</code> 可以直接打開 3d<sub>z²</sub>。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 H.H.</span>
+    <span class="footer-mono">BUILT WITH CURIOSITY ✦</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cursor.js"></script>
+  <script type="module" src="../js/lab/hydrogen-orbital.js"></script>
+</body>
+</html>

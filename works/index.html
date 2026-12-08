@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作品 · 張韓的天地</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="description" content="H.H. 的作品：桌面工具、筆記自動化、網頁 App 與遊戲 Mod。">
+
+  <!-- 先決定深/淺色，避免載入時閃一下 -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('hh-theme'); } catch (e) {}
+      var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-sub">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ───────── 導覽列 ───────── -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="H.H. 首頁">
+        <span class="brand-star" aria-hidden="true">✦</span>H.H.
+      </a>
+
+      <button class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="navMenu" aria-label="開啟選單">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主要選單">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-courses">
+              <span class="nav-en">01</span>講義課程<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-courses">
+              <li><a href="../courses/optics/ch4.html"><span class="dd-en">OPTICS</span>近代光學 Ch4 光的傳播</a></li>
+              <li><a href="../courses/optics/ch5.html"><span class="dd-en">OPTICS</span>近代光學 Ch5 幾何光學</a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>Raspberry Pi Pico 入門<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>ESP32 物聯網<span class="dd-tag">SOON</span></a></li>
+              <li><a href="../courses/index.html"><span class="dd-en">ALL</span>全部課程 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-works" aria-current="page">
+              <span class="nav-en">02</span>作品<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-works">
+              <li><a href="#"><span class="dd-en">HARDWARE</span>電子作品<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#software"><span class="dd-en">SOFTWARE</span>程式作品<span class="dd-tag">6</span></a></li>
+              <li><a href="index.html"><span class="dd-en">ALL</span>全部作品 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-notes">
+              <span class="nav-en">03</span>筆記<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-notes">
+              <li><a href="../notes/index.html#physics"><span class="dd-en">PHYSICS</span>物理系講義系列<span class="dd-tag">12</span></a></li>
+              <li><a href="../notes/index.html#optics-2"><span class="dd-en">OPTICS</span>近代光學（二）複習手冊<span class="dd-tag">6</span></a></li>
+              <li><a href="../notes/index.html#quantum-lin"><span class="dd-en">QM</span>新量子力學板書筆記<span class="dd-tag">3</span></a></li>
+              <li><a href="../notes/index.html#quantum-intro"><span class="dd-en">QM</span>量子力學課堂筆記與專題<span class="dd-tag">3</span></a></li>
+              <li><a href="../notes/index.html"><span class="dd-en">ALL</span>全部筆記 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-lab">
+              <span class="nav-en">04</span>小工具<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-lab">
+              <li><a href="../lab/fresnel_sign_convention_r_perp_r_parallel.html"><span class="dd-en">OPTICS</span>菲涅耳反射：r⊥ 與 r∥ 的正負號</a></li>
+              <li><a href="../lab/hydrogen-orbital.html"><span class="dd-en">QM</span>氫原子軌域 3D 等值面</a></li>
+              <li><a href="../lab/implicit-surface.html"><span class="dd-en">MATH</span>隱函數曲面 3D</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-links">
+              <span class="nav-en">05</span>其他網站<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown dropdown-right" id="dd-links">
+              <li><a href="https://teyvat-archive-dj8.pages.dev/" target="_blank" rel="noopener"><span class="dd-en">ARCHIVE</span>提瓦特典藏<span class="dd-ext" aria-label="另開新視窗">↗</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="切換深淺色">
+        <span class="icon-moon" aria-hidden="true">☾</span>
+        <span class="icon-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="page-head">
+      <p class="hero-kicker">// 02 · WORKS</p>
+      <h1 class="page-title">作品</h1>
+      <p class="page-lead">寫過的程式、做過的工具和網站。電子作品整理中，之後會陸續放上來。</p>
+    </header>
+
+    <!-- ───── 程式作品 ───── -->
+    <section class="note-section" id="software" aria-labelledby="software-title">
+      <div class="section-head">
+        <h2 id="software-title"><span class="section-en">SOFTWARE</span>程式作品</h2>
+        <p>沒有截圖的作品先用示意圖代替。</p>
+      </div>
+      <ul class="work-grid">
+        <li><div class="work-card">
+          <div class="work-thumb"><svg class="work-art" viewBox="0 0 800 500" role="img" aria-label="環狀選單與資訊面板的示意圖">
+            <circle class="ring-halo" cx="290" cy="250" r="183"/>
+            <path class="ring-seg" d="M297.2,85.2 A165,165 0 0 1 429.2,161.3 L355.8,208.1 A78,78 0 0 0 293.4,172.1Z"/><text class="ring-txt" x="350.8" y="148.8" text-anchor="middle">WEB</text><path class="ring-seg is-on" d="M436.4,173.8 A165,165 0 0 1 436.4,326.2 L359.2,286.0 A78,78 0 0 0 359.2,214.0Z"/><text class="ring-txt" x="411.5" y="254.0" text-anchor="middle">CODE</text><path class="ring-seg" d="M429.2,338.7 A165,165 0 0 1 297.2,414.8 L293.4,327.9 A78,78 0 0 0 355.8,291.9Z"/><text class="ring-txt" x="350.8" y="359.2" text-anchor="middle">GAME</text><path class="ring-seg" d="M282.8,414.8 A165,165 0 0 1 150.8,338.7 L224.2,291.9 A78,78 0 0 0 286.6,327.9Z"/><text class="ring-txt" x="229.3" y="359.2" text-anchor="middle">MUSIC</text><path class="ring-seg" d="M143.6,326.2 A165,165 0 0 1 143.6,173.8 L220.8,214.0 A78,78 0 0 0 220.8,286.0Z"/><text class="ring-txt" x="168.5" y="254.0" text-anchor="middle">NOTE</text><path class="ring-seg" d="M150.8,161.3 A165,165 0 0 1 282.8,85.2 L286.6,172.1 A78,78 0 0 0 224.2,208.1Z"/><text class="ring-txt" x="229.2" y="148.8" text-anchor="middle">TOOL</text>
+            <circle class="ring-core" cx="290" cy="250" r="64"/>
+            <text class="ring-txt ring-core-txt" x="290" y="255" text-anchor="middle">MENU</text>
+            <path class="hud-frame" d="M500,110 h220 v250 h-220 z"/>
+            <text class="hud-k" x="520" y="150">TIME</text><text class="hud-v" x="700" y="150" text-anchor="end">21:04:37</text><text class="hud-k" x="520" y="196">CPU</text><text class="hud-v" x="700" y="196" text-anchor="end">23%</text><rect class="hud-bar" x="520" y="206" width="180" height="4" rx="2"/><rect class="hud-fill" x="520" y="206" width="41" height="4" rx="2"/><text class="hud-k" x="520" y="242">RAM</text><text class="hud-v" x="700" y="242" text-anchor="end">58%</text><rect class="hud-bar" x="520" y="252" width="180" height="4" rx="2"/><rect class="hud-fill" x="520" y="252" width="104" height="4" rx="2"/><text class="hud-k" x="520" y="288">GPU</text><text class="hud-v" x="700" y="288" text-anchor="end">12%</text><rect class="hud-bar" x="520" y="298" width="180" height="4" rx="2"/><rect class="hud-fill" x="520" y="298" width="22" height="4" rx="2"/><text class="hud-k" x="520" y="334">NET</text><text class="hud-v" x="700" y="334" text-anchor="end">↓ 3.2 MB/s</text>
+          </svg></div>
+          <div class="work-body">
+            <span class="work-kind">DESKTOP</span>
+            <h3 class="work-title">dive-launcher 桌面啟動器</h3>
+            <p class="work-desc">按下熱鍵，滑鼠旁跳出 SAO 風格的環狀選單，點一下就開程式；旁邊同時展開時間、CPU／RAM／GPU、網速與正在播放的資訊面板，也能在桌面放透明掛件。</p>
+            <ul class="work-tags"><li>Python</li><li>PySide6 · QML</li><li>Windows</li></ul>
+          </div>
+        </div></li>
+        <li><a class="work-card" href="../notes/index.html#quantum-lin">
+          <div class="work-thumb"><img src="../assets/works/video2note.jpg" alt="新量子力學板書筆記的內頁" width="800" height="500" loading="lazy"></div>
+          <div class="work-body">
+            <span class="work-kind">AUTOMATION</span>
+            <h3 class="work-title">板書影片 → LaTeX 筆記</h3>
+            <p class="work-desc">把 YouTube 系列課程的板書擷取成畫面，逐張轉錄成 LaTeX，再合併編譯成一整本 PDF。「新量子力學板書筆記」三本就是這樣做出來的。</p>
+            <ul class="work-tags"><li>Python · OpenCV</li><li>yt-dlp · FFmpeg</li><li>XeLaTeX</li></ul>
+            <span class="work-more">看成果筆記 →</span>
+          </div>
+        </a></li>
+        <li><a class="work-card" href="../notes/index.html#quantum-intro">
+          <div class="work-thumb"><img src="../assets/works/note2latex.jpg" alt="量子力學導論筆記的內頁" width="800" height="500" loading="lazy"></div>
+          <div class="work-body">
+            <span class="work-kind">AUTOMATION</span>
+            <h3 class="work-title">講義／手寫筆記 → LaTeX</h3>
+            <p class="work-desc">丟進講義 PDF、簡報或手寫筆記照片，整理成統一版型的 XeLaTeX 筆記：中英對照的名詞、頁碼對照、例題框與重新繪製的圖。</p>
+            <ul class="work-tags"><li>Claude Code</li><li>XeLaTeX</li><li>Poppler</li></ul>
+            <span class="work-more">看成果筆記 →</span>
+          </div>
+        </a></li>
+        <li><div class="work-card">
+          <div class="work-thumb"><svg class="work-art" viewBox="0 0 800 500" role="img" aria-label="股票 App 走勢圖畫面的示意圖">
+            <rect class="phone" x="280" y="40" width="240" height="440" rx="30"/>
+            <rect class="phone-notch" x="365" y="54" width="70" height="10" rx="5"/>
+            <text class="hud-k" x="300" y="105">2330</text><text class="hud-v" x="500" y="105" text-anchor="end">▲ 1.2%</text>
+            <text class="stk-price" x="300" y="145">2,385</text>
+            <path class="stk-area" d="M300.0,325.1 L305.1,310.5 L310.3,311.3 L315.4,314.0 L320.5,329.5 L325.6,330.0 L330.8,302.9 L335.9,290.2 L341.0,264.6 L346.2,255.5 L351.3,243.4 L356.4,235.6 L361.5,266.5 L366.7,244.7 L371.8,230.3 L376.9,215.9 L382.1,247.3 L387.2,279.7 L392.3,294.4 L397.4,300.2 L402.6,290.0 L407.7,287.0 L412.8,272.2 L417.9,281.7 L423.1,271.4 L428.2,259.2 L433.3,269.1 L438.5,229.4 L443.6,213.9 L448.7,185.0 L453.8,194.1 L459.0,205.6 L464.1,208.8 L469.2,207.1 L474.4,190.0 L479.5,181.0 L484.6,186.4 L489.7,202.4 L494.9,209.4 L500.0,180.0 L500.0,340 L300.0,340 Z"/>
+            <path class="stk-line" d="M300.0,325.1 L305.1,310.5 L310.3,311.3 L315.4,314.0 L320.5,329.5 L325.6,330.0 L330.8,302.9 L335.9,290.2 L341.0,264.6 L346.2,255.5 L351.3,243.4 L356.4,235.6 L361.5,266.5 L366.7,244.7 L371.8,230.3 L376.9,215.9 L382.1,247.3 L387.2,279.7 L392.3,294.4 L397.4,300.2 L402.6,290.0 L407.7,287.0 L412.8,272.2 L417.9,281.7 L423.1,271.4 L428.2,259.2 L433.3,269.1 L438.5,229.4 L443.6,213.9 L448.7,185.0 L453.8,194.1 L459.0,205.6 L464.1,208.8 L469.2,207.1 L474.4,190.0 L479.5,181.0 L484.6,186.4 L489.7,202.4 L494.9,209.4 L500.0,180.0"/>
+            <path class="stk-ma" d="M300.0,325.1 L305.1,317.8 L310.3,315.6 L315.4,315.2 L320.5,318.1 L325.6,320.1 L330.8,317.6 L335.9,314.2 L341.0,306.6 L346.2,299.8 L351.3,291.3 L356.4,281.5 L361.5,273.6 L366.7,262.9 L371.8,253.9 L376.9,244.6 L382.1,242.4 L387.2,245.4 L392.3,251.8 L397.4,259.9 L402.6,262.8 L407.7,268.1 L412.8,273.3 L417.9,281.6 L423.1,284.6 L428.2,282.0 L433.3,278.9 L438.5,270.0 L443.6,260.5 L448.7,247.7 L453.8,238.0 L459.0,228.5 L464.1,220.6 L469.2,214.1 L474.4,204.2 L479.5,198.2 L484.6,194.7 L489.7,196.9 L494.9,198.8 L500.0,195.6"/>
+            <rect class="hud-bar" x="300" y="372" width="200" height="34" rx="8"/>
+            <text class="hud-k" x="314" y="394">KD 黃金交叉 · 偏多</text>
+            <rect class="tab" x="300" y="432" width="200" height="1"/>
+            <circle class="hud-fill" cx="330" cy="452" r="5"/><circle class="hud-bar" cx="400" cy="452" r="5"/><circle class="hud-bar" cx="470" cy="452" r="5"/>
+          </svg></div>
+          <div class="work-body">
+            <span class="work-kind">WEB APP</span>
+            <h3 class="work-title">股票關注 App</h3>
+            <p class="work-desc">可以加到 iPhone 主畫面的 PWA：LINE 登入、自訂群組的關注清單、K 線與 MA／KD／RSI 指標判讀、三大法人買賣超；上傳券商截圖就能用 AI 辨識持股並寫健檢。</p>
+            <ul class="work-tags"><li>Next.js</li><li>Supabase</li><li>Gemini</li><li>PWA</li></ul>
+          </div>
+        </div></li>
+        <li><div class="work-card">
+          <div class="work-thumb"><img src="../assets/works/palworld-mod.jpg" alt="鑽石劍、鎬、斧的像素體素模型" width="800" height="500" loading="lazy"></div>
+          <div class="work-body">
+            <span class="work-kind">GAME MOD</span>
+            <h3 class="work-title">幻獸帕魯：Minecraft 鑽石工具</h3>
+            <p class="work-desc">替幻獸帕魯加入 Minecraft 風格的鑽石劍、鎬、斧。物品用 PalSchema 定義，外觀在遊戲執行時用引擎內建的方塊拼成像素造型，不需要 UE 編輯器；圖示與模型由 Python 產生。</p>
+            <ul class="work-tags"><li>UE4SS · Lua</li><li>PalSchema</li><li>Python</li></ul>
+          </div>
+        </div></li>
+        <li><a class="work-card" href="https://teyvat-archive-dj8.pages.dev/" target="_blank" rel="noopener">
+          <div class="work-thumb"><img src="../assets/works/teyvat-archive.jpg" alt="提瓦特典藏的網站封面" width="800" height="500" loading="lazy"></div>
+          <div class="work-body">
+            <span class="work-kind">WEBSITE</span>
+            <h3 class="work-title">提瓦特典藏</h3>
+            <p class="work-desc">非官方、非商業的《原神》世界觀梳理網站，從蒙德到至冬，整理地區、角色與事件的關聯，附全文搜尋。</p>
+            <ul class="work-tags"><li>Astro</li><li>React · MDX</li><li>Cloudflare Pages</li></ul>
+            <span class="work-more">前往網站 ↗</span>
+          </div>
+        </a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 H.H.</span>
+    <span class="footer-mono">BUILT WITH CURIOSITY ✦</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cursor.js"></script>
+</body>
+</html>

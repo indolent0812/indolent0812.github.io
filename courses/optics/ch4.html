@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>近代光學 Ch4 光的傳播 · 張韓的天地</title>
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <meta name="description" content="近代光學第四章互動課程：Rayleigh 散射、反射、Snell 定律、Fermat 原理、Fresnel 方程式、Brewster 角、全反射與消逝波、金屬、Stokes 關係，附推導、互動圖與例題。">
+
+  <!-- 先決定深/淺色，避免載入時閃一下 -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('hh-theme'); } catch (e) {}
+      var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/course.css">
+</head>
+<body class="page-sub">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ───────── 導覽列 ───────── -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html" aria-label="H.H. 首頁">
+        <span class="brand-star" aria-hidden="true">✦</span>H.H.
+      </a>
+
+      <button class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="navMenu" aria-label="開啟選單">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主要選單">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-courses" aria-current="page">
+              <span class="nav-en">01</span>講義課程<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-courses">
+              <li><a href="../../courses/optics/ch4.html"><span class="dd-en">OPTICS</span>近代光學 Ch4 光的傳播</a></li>
+              <li><a href="../../courses/optics/ch5.html"><span class="dd-en">OPTICS</span>近代光學 Ch5 幾何光學</a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>Raspberry Pi Pico 入門<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>ESP32 物聯網<span class="dd-tag">SOON</span></a></li>
+              <li><a href="../../courses/index.html"><span class="dd-en">ALL</span>全部課程 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-works">
+              <span class="nav-en">02</span>作品<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-works">
+              <li><a href="#"><span class="dd-en">HARDWARE</span>電子作品<span class="dd-tag">SOON</span></a></li>
+              <li><a href="../../works/index.html#software"><span class="dd-en">SOFTWARE</span>程式作品<span class="dd-tag">6</span></a></li>
+              <li><a href="../../works/index.html"><span class="dd-en">ALL</span>全部作品 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-notes">
+              <span class="nav-en">03</span>筆記<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-notes">
+              <li><a href="../../notes/index.html#physics"><span class="dd-en">PHYSICS</span>物理系講義系列<span class="dd-tag">12</span></a></li>
+              <li><a href="../../notes/index.html#optics-2"><span class="dd-en">OPTICS</span>近代光學（二）複習手冊<span class="dd-tag">6</span></a></li>
+              <li><a href="../../notes/index.html#quantum-lin"><span class="dd-en">QM</span>新量子力學板書筆記<span class="dd-tag">3</span></a></li>
+              <li><a href="../../notes/index.html#quantum-intro"><span class="dd-en">QM</span>量子力學課堂筆記與專題<span class="dd-tag">3</span></a></li>
+              <li><a href="../../notes/index.html"><span class="dd-en">ALL</span>全部筆記 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-lab">
+              <span class="nav-en">04</span>小工具<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-lab">
+              <li><a href="../../lab/fresnel_sign_convention_r_perp_r_parallel.html"><span class="dd-en">OPTICS</span>菲涅耳反射：r⊥ 與 r∥ 的正負號</a></li>
+              <li><a href="../../lab/hydrogen-orbital.html"><span class="dd-en">QM</span>氫原子軌域 3D 等值面</a></li>
+              <li><a href="../../lab/implicit-surface.html"><span class="dd-en">MATH</span>隱函數曲面 3D</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-links">
+              <span class="nav-en">05</span>其他網站<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown dropdown-right" id="dd-links">
+              <li><a href="https://teyvat-archive-dj8.pages.dev/" target="_blank" rel="noopener"><span class="dd-en">ARCHIVE</span>提瓦特典藏<span class="dd-ext" aria-label="另開新視窗">↗</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="切換深淺色">
+        <span class="icon-moon" aria-hidden="true">☾</span>
+        <span class="icon-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page course-page">
+    <header class="page-head">
+      <p class="hero-kicker">// 01 · COURSE · MODERN OPTICS · CH.4</p>
+      <h1 class="page-title">光的傳播</h1>
+      <p class="page-lead">The Propagation of Light。光碰到物質會發生什麼事？這一章從原子散射講到反射、折射、Fermat 原理、Fresnel 方程式、全反射、金屬與光子。每一節都有公式、符號說明、推導、可以拖拉的互動圖，以及課本的例題。</p>
+    </header>
+
+    <div class="course">
+      <nav class="toc" aria-label="本章目錄">
+        <p class="toc-title">CONTENTS · CH.4</p>
+        <button class="toc-toggle" type="button" aria-expanded="false"><span class="lbl">目錄</span><span class="cur">學習地圖</span><span class="caret" aria-hidden="true"></span></button>
+        <ol></ol>
+      </nav>
+
+      <article class="lesson">
+
+<!-- ======================= 學習地圖 ======================= -->
+<section>
+  <h2 id="map" data-toc="學習地圖"><span class="sec-no">ROADMAP</span>學習地圖</h2>
+  <p>第四章回答一個核心問題：<strong>光遇到物質時會發生什麼事？</strong>可以用三層觀點把整章串起來：</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>觀點</th><th>能解釋什麼</th><th>小節</th></tr></thead>
+    <tbody>
+      <tr><td>微觀散射</td><td>為什麼會有折射率、天空為什麼是藍色、光在玻璃裡為什麼走直線</td><td>4.1、4.2</td></tr>
+      <tr><td>幾何／波前</td><td>反射定律、Snell 定律（用 Huygens 作圖或 Fermat 原理推出）</td><td>4.3–4.5</td></tr>
+      <tr><td>電磁理論</td><td>反射多少、透射多少、相位與偏振怎麼變（Fresnel 方程式）、全反射、金屬</td><td>4.6–4.8</td></tr>
+      <tr><td>綜合與量子</td><td>日常現象、Stokes 關係、光子的機率詮釋</td><td>4.9–4.11</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box">
+    <p class="box-title">全章三條主線</p>
+    <ol>
+      <li><strong>方向</strong>：由界面上的「相位匹配」決定 → 反射定律與 Snell 定律。只跟折射率有關，跟介質的電磁細節無關。</li>
+      <li><strong>振幅</strong>：由電磁場的邊界條件決定 → Fresnel 方程式，而且跟偏振（⊥ 或 ∥）有關。</li>
+      <li><strong>能量</strong>：反射率 \(R\) 與透射率 \(T\) 在沒有吸收時必須滿足 \(R+T=1\)。</li>
+    </ol>
+  </div>
+  <p class="src">內容依 Hecht《Optics》第 5 版第 4 章整理；例題由課本例題改寫，解答與所有圖皆為本站自製。搭配 PDF：<a href="../../notes/read.html?f=optics2-ch4">第四章學生複習手冊</a>。</p>
+</section>
+
+<!-- ======================= 4.1 ======================= -->
+<section>
+  <h2 id="s41" data-no="4.1" data-toc="導論：光與物質"><span class="sec-no">4.1 · INTRODUCTION</span>導論：光與物質的交互作用</h2>
+  <ul class="points">
+    <li>光在物質中的透射、反射、折射、吸收，最後都來自<strong>原子與分子的散射</strong>：入射電磁波推動電子振盪，振盪的電子再輻射出次波（scattered wavelets）。</li>
+    <li>在均勻、緻密的介質中，往側面散射的次波相位雜亂，彼此抵消；只有<strong>往前</strong>散射的次波會同相疊加，形成透射光。所以光在透明介質中走直線。</li>
+    <li>往前散射的次波相位比入射波落後一點，兩者疊加後的合成波看起來前進得比較慢。這就是 \(n\gt 1\) 的微觀來源。</li>
+    <li>光在原子之間仍以 \(c\) 前進；「光變慢」說的是疊加後合成波的<strong>相速度</strong>變慢，不是光子自己減速。</li>
+  </ul>
+
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>單位／備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(n\)</td><td>折射率（index of refraction）</td><td>無單位，真空為 1</td></tr>
+      <tr><td>\(c\)</td><td>真空中的光速</td><td>\(\approx 3.00\times10^{8}\) m/s</td></tr>
+      <tr><td>\(v\)</td><td>介質中的相速度</td><td>m/s</td></tr>
+      <tr><td>\(\lambda_0,\ \lambda\)</td><td>真空中、介質中的波長</td><td>m（常用 nm）</td></tr>
+      <tr><td>\(\nu\)</td><td>頻率，由光源決定</td><td>Hz</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="law formula-card">
+    <p class="law-name">折射率的定義<span class="en">Index of Refraction</span></p>
+    \[ n=\frac{c}{v},\qquad \lambda=\frac{\lambda_0}{n},\qquad \nu\ \text{（頻率）跨越界面不變} \]
+    <p class="law-cond">頻率不變、速度和波長一起變小；顏色由頻率決定，所以進入玻璃的光顏色不會變。</p>
+  </div>
+
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：為什麼 \(\lambda=\lambda_0/n\)、頻率不變</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>真空中 \(c=\nu\lambda_0\)，介質中 \(v=\nu\lambda\)。<span class="why">兩邊都是「速度 = 頻率 × 波長」，先假設頻率相同。</span></li>
+      <li>相除：\(\dfrac{\lambda}{\lambda_0}=\dfrac{v}{c}=\dfrac{1}{n}\)。<span class="why">得到介質中的波長變短為 \(1/n\) 倍。</span></li>
+      <li>為什麼頻率一定相同？界面兩側的場必須在界面上<em>每一點、每一時刻</em>滿足邊界條件。若兩側頻率不同，\(e^{-i\omega_1 t}\) 和 \(e^{-i\omega_2 t}\) 不可能對所有 \(t\) 都相配。<span class="why">邊界條件對所有時間成立 ⇒ \(\omega\) 必須相同。</span></li>
+    </ol></div>
+  </details>
+
+  <figure class="fig" data-fig="wave-medium">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>光進入介質：頻率不變，波長變短</b></figcaption>
+    <p class="fig-cap">左邊是真空、右邊是折射率 \(n\) 的介質。在界面上波必須接得起來，所以兩邊每秒上下振動的次數（頻率）一樣；進入介質後速度變成 \(c/n\)，同樣的振動次數只能走較短的距離，波長就變成 \(\lambda_0/n\)。拉大 \(n\) 看看右邊的波怎麼被「壓縮」。</p>
+  </figure>
+
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <p>「光在玻璃中波長變短，所以顏色變了」是錯的。人眼感知的顏色由頻率決定，而頻率在介質中不變。之後提到波長與顏色時，一律指<strong>真空波長</strong> \(\lambda_0\)。</p>
+  </div>
+</section>
+
+<!-- ======================= 4.2 ======================= -->
+<section>
+  <h2 id="s42" data-no="4.2" data-toc="Rayleigh 散射"><span class="sec-no">4.2 · RAYLEIGH SCATTERING</span>Rayleigh 散射</h2>
+  <ul class="points">
+    <li>當散射體（分子）比波長小很多（約 \(\lt\lambda/15\)），而且彼此位置隨機（例如稀薄氣體），各散射次波不會規則抵消，就會往側面散射，稱為 <strong>Rayleigh 散射</strong>。</li>
+    <li>散射強度與 \(\lambda_0^{-4}\) 成正比：短波長（藍、紫）散射得比長波長（紅）強得多。</li>
+    <li>晴天天空是藍色；日出日落時陽光要穿過很厚的大氣，藍光沿途被散射掉，剩下偏紅的直射光。天空的散射光還帶有部分偏振（與太陽成 90° 的方向最明顯）。</li>
+    <li>天空不是紫色，因為陽光中紫光較少、部分被高層大氣吸收，而且人眼對紫光不敏感。</li>
+    <li>雲裡的水滴尺寸 \(\gtrsim\lambda\)，對各波長散射差不多，所以雲是白色的。</li>
+  </ul>
+
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(I_s\)</td><td>散射光強度</td><td>W/m²</td></tr>
+      <tr><td>\(\omega\)</td><td>入射光角頻率 \(=2\pi\nu\)</td><td>rad/s</td></tr>
+      <tr><td>\(\omega_0\)</td><td>分子中電子的共振頻率</td><td>多在紫外區，\(\omega\ll\omega_0\)</td></tr>
+      <tr><td>\(p,\ \alpha\)</td><td>感應電偶極矩、極化率</td><td>\(p=\alpha E\)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="law">
+    <p class="law-name">Rayleigh 散射定律<span class="en">Rayleigh's λ⁻⁴ Law</span></p>
+    \[ I_s\ \propto\ \omega^{4}\ \propto\ \frac{1}{\lambda_0^{4}} \]
+    <p class="law-cond">條件：散射體 \(\ll\lambda\)、位置隨機、入射頻率遠低於共振頻率。數值例：\(I_s(450\text{ nm})/I_s(700\text{ nm})=(700/450)^4\approx5.9\)。</p>
+  </div>
+
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：為什麼是四次方</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>把分子裡的電子看成受驅動的振子。當 \(\omega\ll\omega_0\)，感應偶極矩近似 \(p=\alpha E_0\cos\omega t\)，而 \(\alpha\) 幾乎與 \(\omega\) 無關。<span class="why">遠離共振時，電子幾乎是「準靜態」地跟著電場走。</span></li>
+      <li>振盪偶極的輻射場正比於偶極的加速度：\(\ddot p=-\omega^2 p\)，所以輻射場的振幅 \(\propto\omega^2\)。<span class="why">加速運動的電荷才會輻射（第三章的偶極輻射）。</span></li>
+      <li>強度正比於場振幅的平方：\(I_s\propto(\omega^2)^2=\omega^4\)。<span class="why">\(\omega=2\pi c/\lambda_0\)，所以也就是 \(\propto\lambda_0^{-4}\)。</span></li>
+    </ol></div>
+  </details>
+
+  <figure class="fig" data-fig="rayleigh">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>λ⁻⁴ 曲線，以及天空和夕陽的顏色</b></figcaption>
+    <p class="fig-cap">曲線以 450 nm 的散射強度為 1。波長只差 1.56 倍（450 → 700 nm），強度就差將近 6 倍。右邊用紅、綠、藍三個波長粗略算出天空（被散射出來的光）和太陽（剩下的直射光）的顏色：把「大氣厚度」拉到日落，藍光幾乎被散射光了，太陽變成橘紅色。</p>
+  </figure>
+
+  <h3 id="s421" data-no="4.2.1" data-toc="緻密介質中的散射"><span class="sec-no">4.2.1</span>緻密介質中的散射：玻璃為什麼不「發藍光」</h3>
+  <ul class="points">
+    <li>在液體或固體中，分子間距遠小於波長而且排列緊密。任一方向的側向散射次波，幾乎都找得到另一個相位差 \(\pi\) 的次波跟它抵消，所以側向散射很弱，只剩往前的同相疊加。</li>
+    <li>要看得到散射，介質必須<strong>不均勻</strong>：密度漲落、雜質、晶界。這也是為什麼純淨的玻璃和水看起來透明。</li>
+  </ul>
+
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>1. 把 \(\lambda_0\) 由 500 nm 改成 400 nm，Rayleigh 散射強度變為幾倍？</p>
+    <details><summary>看答案</summary><p>\((500/400)^4=(5/4)^4\approx2.44\) 倍。</p></details>
+    <p>2. 為什麼在月球上白天的天空是黑色的？</p>
+    <details><summary>看答案</summary><p>月球沒有大氣，沒有散射體把陽光散射到各方向。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 4.3 ======================= -->
+<section>
+  <h2 id="s43" data-no="4.3" data-toc="反射"><span class="sec-no">4.3 · REFLECTION</span>反射</h2>
+  <ul class="points">
+    <li>光照到兩介質的界面時，界面附近的大量原子被驅動而輻射，往後方同相疊加的部分就是<strong>反射波</strong>。</li>
+    <li>所有角度一律<strong>由法線量起</strong>，不是由界面量起。</li>
+    <li><strong>鏡面反射</strong>（specular）：表面起伏遠小於波長，平行光反射後仍是平行光。<strong>漫反射</strong>（diffuse）：表面粗糙，反射光散向各方向，所以我們能從各個角度看到物體。</li>
+    <li><strong>外部反射</strong>（\(n_i\lt n_t\)，例如空氣 → 玻璃）與<strong>內部反射</strong>（\(n_i\gt n_t\)，例如玻璃 → 空氣）的振幅和相位不同，見 4.6 節。</li>
+  </ul>
+
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(\theta_i\)</td><td>入射角（angle of incidence）</td><td>由法線量起</td></tr>
+      <tr><td>\(\theta_r\)</td><td>反射角</td><td>由法線量起</td></tr>
+      <tr><td>\(\vec k_i,\ \vec k_r\)</td><td>入射波、反射波的波向量</td><td>\(|\vec k|=2\pi n/\lambda_0\)</td></tr>
+      <tr><td>入射面</td><td>入射光線與法線所決定的平面</td><td>plane of incidence</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="law">
+    <p class="law-name">反射定律<span class="en">Law of Reflection</span></p>
+    \[ \theta_i=\theta_r \]
+    <p class="law-cond">而且入射光、反射光與法線三者位在同一平面（入射面）上。</p>
+  </div>
+
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：兩種看法</summary>
+    <div class="derive-body"><ol class="steps">
+      <li><strong>Huygens 觀點</strong>：入射波前 AB 的 A 端先到界面。B 端再走 \(v_i\Delta t\) 到達界面上的 D 時，A 點發出的反射次波在同一介質中也擴張了 \(v_i\Delta t\)。<span class="why">同一介質、同樣時間 ⇒ 走同樣距離。</span></li>
+      <li>兩個直角三角形共用斜邊 AD，而且各有一股長 \(v_i\Delta t\)，所以兩三角形全等，\(\theta_i=\theta_r\)。<span class="why">這跟下一節 Snell 定律的 Huygens 推導是同一張圖，只是速度相同。</span></li>
+      <li><strong>相位匹配觀點</strong>（4.6 節會用到）：界面上任一點 \(\vec r\)，入射波與反射波的相位必須相同：\(\vec k_i\cdot\vec r=\vec k_r\cdot\vec r\)。<span class="why">否則邊界條件不可能在整個界面上同時成立。</span></li>
+      <li>又 \(|\vec k_i|=|\vec k_r|\)（同介質），所以兩者沿界面的分量相等：\(k_i\sin\theta_i=k_r\sin\theta_r\Rightarrow\theta_i=\theta_r\)。<span class="why">沿界面的分量相同、長度相同 ⇒ 角度相同。</span></li>
+    </ol></div>
+  </details>
+
+  <p>反射與折射的互動圖放在下一節，兩者一起看最清楚。</p>
+</section>
+
+<!-- ======================= 4.4 ======================= -->
+<section>
+  <h2 id="s44" data-no="4.4" data-toc="折射與 Snell 定律"><span class="sec-no">4.4 · REFRACTION</span>折射與 Snell 定律</h2>
+  <ul class="points">
+    <li>光斜射進入另一種介質時前進方向會改變，稱為<strong>折射</strong>，原因是兩介質中的波速不同。</li>
+    <li>由光疏（\(n\) 小）進入光密（\(n\) 大）：<strong>偏向法線</strong>；由光密進入光疏：<strong>偏離法線</strong>。</li>
+    <li>正向入射（\(\theta_i=0\)）時方向不變，但速度與波長仍然改變。</li>
+    <li>折射率隨頻率改變稱為<strong>色散</strong>。透明材料在可見光區通常是正常色散：藍光的 \(n\) 較大、偏折較多（稜鏡分光、彩虹）。</li>
+    <li>人工設計的超穎材料（metamaterial）可以有負折射率，折射光和入射光會在法線的同一側。</li>
+  </ul>
+
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(n_i,\ n_t\)</td><td>入射介質、透射介質的折射率</td><td>i = incident，t = transmitted</td></tr>
+      <tr><td>\(\theta_t\)</td><td>折射角（透射角）</td><td>由法線量起</td></tr>
+      <tr><td>\(n_{ti}\)</td><td>相對折射率 \(=n_t/n_i\)</td><td>無單位</td></tr>
+      <tr><td>\(\hat k_i,\ \hat k_t\)</td><td>入射、透射方向的單位向量</td><td></td></tr>
+      <tr><td>\(\hat u_n\)</td><td>界面法線單位向量</td><td>由入射介質指向透射介質</td></tr>
+      <tr><td>\(v_i,\ v_t\)</td><td>兩介質中的光速</td><td>\(v=c/n\)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="law">
+    <p class="law-name">Snell 折射定律<span class="en">Snell's Law</span></p>
+    \[ n_i\sin\theta_i=n_t\sin\theta_t\qquad\Longleftrightarrow\qquad \frac{\sin\theta_i}{\sin\theta_t}=\frac{n_t}{n_i}\equiv n_{ti} \]
+    <p class="law-cond">物理內容：沿界面的波向量分量守恆，\(k_i\sin\theta_i=k_t\sin\theta_t\)（\(k=n\omega/c\)）。入射光、折射光與法線共面。</p>
+  </div>
+
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：Huygens 次波作圖</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>入射波前 AB 的 A 端先碰到界面。設 B 端到達界面上的 D 需要時間 \(\Delta t\)，則 \(\overline{BD}=v_i\Delta t\)。<span class="why">B 還在入射介質中，以 \(v_i\) 前進。</span></li>
+      <li>同一段時間內，A 點發出的次波在透射介質中擴張成半徑 \(\overline{AE}=v_t\Delta t\) 的圓。<span class="why">A 已經進入透射介質，次波以 \(v_t\) 擴張。</span></li>
+      <li>新的折射波前 ED，是由 D 點對這個次波圓所作的切線。<span class="why">Huygens 原理：新波前是所有次波的包絡線。</span></li>
+      <li>直角三角形 ABD 與 AED 共用斜邊 AD：\(\sin\theta_i=\overline{BD}/\overline{AD}\)，\(\sin\theta_t=\overline{AE}/\overline{AD}\)。<span class="why">波前與光線垂直，所以波前和界面的夾角等於光線和法線的夾角。</span></li>
+      <li>相除：\(\dfrac{\sin\theta_i}{\sin\theta_t}=\dfrac{v_i}{v_t}=\dfrac{c/n_i}{c/n_t}=\dfrac{n_t}{n_i}\)。<span class="why">這就是 Snell 定律。</span></li>
+    </ol></div>
+  </details>
+
+  <figure class="fig" data-fig="huygens">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>Huygens 作圖推導 Snell 定律</b></figcaption>
+    <p class="fig-cap">藍色粗線是入射波前 AB，紅色點線圓是 A 點在 \(\Delta t\) 內發出的次波，灰色點線是界面上其他點較晚發出、半徑較小的次波，它們都和紅色的折射波前 ED 相切。右側面板即時比較 \(\overline{BD}/\overline{AE}\)、\(\sin\theta_i/\sin\theta_t\) 與 \(n_t/n_i\)，三者永遠相等。試試「玻璃→空氣」並把角度調大：次波圓會變得比 BD 還大，切線作不出來，這就是全反射（4.7 節）。</p>
+  </figure>
+
+  <figure class="fig" data-fig="refraction">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>反射與折射：拖曳入射光</b></figcaption>
+    <p class="fig-cap">藍＝入射、綠＝反射、紅＝折射。光線的粗細大致代表帶走的能量比例（自然光的 \(R\)、\(T\)，見 4.6 節）。按「玻璃→空氣」再把角度拉過臨界角，折射光會消失、反射光變成全部的能量。</p>
+  </figure>
+
+  <h3 id="s44-vec" data-no="4.4.1" data-toc="Snell 定律的向量形式"><span class="sec-no">4.4.1</span>Snell 定律的向量形式</h3>
+  <div class="law formula-card">
+    <p class="law-name">向量形式<span class="en">Vector Form</span></p>
+    \[ n_t\hat k_t-n_i\hat k_i=\left(n_t\cos\theta_t-n_i\cos\theta_i\right)\hat u_n \]
+    <p class="law-cond">一條式子同時包含兩件事：大小關係（Snell）與三者共面（右邊只有法線方向）。</p>
+  </div>
+  <details class="derive">
+    <summary><span class="tag">DERIVATION</span>推導</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>把 \(\hat k_i\)、\(\hat k_t\) 各自分成沿法線與沿界面兩部分：\(\hat k=\cos\theta\,\hat u_n+\sin\theta\,\hat u_\parallel\)。<span class="why">\(\hat u_\parallel\) 是界面上、位於入射面內的單位向量。</span></li>
+      <li>代入左邊：\(n_t\hat k_t-n_i\hat k_i=(n_t\cos\theta_t-n_i\cos\theta_i)\hat u_n+(n_t\sin\theta_t-n_i\sin\theta_i)\hat u_\parallel\)。<span class="why">兩個方向分開整理。</span></li>
+      <li>由 Snell 定律，第二項係數 \(n_t\sin\theta_t-n_i\sin\theta_i=0\)，只剩法線分量。<span class="why">切向分量相等而相消，所以三者必在同一平面上。</span></li>
+    </ol></div>
+  </details>
+
+  <h3 id="s44-disp" data-no="4.4.2" data-toc="色散與常見折射率"><span class="sec-no">4.4.2</span>色散與常見折射率</h3>
+  <p>透明材料的 \(n\) 會隨真空波長變化。可見光區常用 Cauchy 經驗式 \(n(\lambda_0)\approx A+B/\lambda_0^{2}\) 描述：\(n\) 隨 \(\lambda_0\) 增加而下降（正常色散）。火石玻璃的 \(n\) 較大、曲線也較陡，色散較強，常用在稜鏡與消色差透鏡組的負透鏡。</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption class="src" style="caption-side:top;text-align:left;padding-bottom:6px">常見物質的近似折射率（鈉黃光 \(\lambda_0\approx589\) nm，常溫）</caption>
+    <thead><tr><th>物質</th><th>n</th><th>物質</th><th>n</th></tr></thead>
+    <tbody>
+      <tr><td>空氣（1 atm）</td><td>1.0003</td><td>冕牌玻璃</td><td>約 1.52</td></tr>
+      <tr><td>冰</td><td>1.31</td><td>氯化鈉</td><td>1.54</td></tr>
+      <tr><td>水</td><td>1.333</td><td>聚苯乙烯</td><td>約 1.59</td></tr>
+      <tr><td>乙醇</td><td>1.36</td><td>火石玻璃</td><td>約 1.58–1.69</td></tr>
+      <tr><td>熔融石英</td><td>1.458</td><td>二硫化碳</td><td>1.63</td></tr>
+      <tr><td>苯</td><td>1.50</td><td>鑽石</td><td>2.42</td></tr>
+    </tbody>
+  </table></div>
+  <p>讀表重點：氣體的 \(n\) 非常接近 1，解題時空氣通常取 \(n=1\)；液體與一般玻璃大約在 1.3–1.7；鑽石的 \(n\) 特別大、臨界角小（約 24.4°），光容易在內部多次全反射，所以特別閃亮。</p>
+
+  <!-- 例題 4.1 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 4.1</span><span class="ex-title">由折射角反推入射角</span><span class="ex-src">改寫自 Hecht Example 4.1</span></div>
+    <div class="ex-body">
+      <p>某一頻率的光從空氣射向一片玻璃，玻璃在這個頻率的折射率為 1.52。已知透射光與法線夾 19.2°，求光射到界面時的入射角。</p>
+      <div class="calc" data-calc="ex41" data-target="fig-ex41">
+        <p class="calc-title">CALCULATOR · 改數字試試</p>
+        <div class="calc-in">
+          <label>\(n_i\) <input name="ni" type="number" value="1.00" step="0.01" min="1"></label>
+          <label>\(n_t\) <input name="nt" type="number" value="1.52" step="0.01" min="1"></label>
+          <label>\(\theta_t\)（°） <input name="tht" type="number" value="19.2" step="0.1" min="0" max="89"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex41" data-fig="refraction" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>已知的是折射角，要求入射角，直接把 Snell 定律反過來用：</p>
+        \[ \sin\theta_i=\frac{n_t}{n_i}\sin\theta_t=\frac{1.52}{1.00}\sin19.2^\circ=0.4999 \]
+        \[ \theta_i=\sin^{-1}(0.4999)\approx30^\circ \]
+        <p>檢查：空氣 → 玻璃是光疏到光密，折射光應該偏向法線，\(\theta_t=19.2^\circ\lt\theta_i=30^\circ\) ✓。</p>
+        <p class="answer">\(\theta_i\approx30^\circ\)</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 例題 4.2 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 4.2</span><span class="ex-title">水 → 玻璃的相對折射率</span><span class="ex-src">改寫自 Hecht Example 4.2</span></div>
+    <div class="ex-body">
+      <p>一道細雷射光在水（\(n=1.33\)）中前進，以與法線夾 40.0° 射到水與玻璃的界面，玻璃的折射率為 1.65。(a) 求相對折射率。(b) 光在玻璃中的透射角是多少？</p>
+      <div class="calc" data-calc="ex42" data-target="fig-ex42">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>\(n_i\)（水） <input name="ni" type="number" value="1.33" step="0.01" min="1"></label>
+          <label>\(n_t\)（玻璃） <input name="nt" type="number" value="1.65" step="0.01" min="1"></label>
+          <label>\(\theta_i\)（°） <input name="thi" type="number" value="40" step="0.5" min="0" max="89.5"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex42" data-fig="refraction" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>(a) 相對折射率的定義是「透射介質對入射介質」：</p>
+        \[ n_{ti}=\frac{n_t}{n_i}=\frac{1.65}{1.33}=1.24 \]
+        <p>(b) Snell 定律寫成 \(\sin\theta_t=\sin\theta_i/n_{ti}\)：</p>
+        \[ \sin\theta_t=\frac{\sin40.0^\circ}{1.24}=0.5184\quad\Rightarrow\quad\theta_t=31.2^\circ \]
+        <p>注意：解題時只用到兩介質的<strong>比值</strong>。水和玻璃的折射率差不多，所以光只偏折了將近 9°。</p>
+        <p class="answer">(a) \(n_{ti}=1.24\)；(b) \(\theta_t=31.2^\circ\)</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 例題 4.3 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 4.3</span><span class="ex-title">光在玻璃塊裡的一連串角度</span><span class="ex-src">改寫自 Hecht Example 4.3</span></div>
+    <div class="ex-body">
+      <p>一道光以 35.0° 的入射角射到一塊細長玻璃（\(n=1.55\)）的頂面，一部分反射、一部分折射進入玻璃；折射光先後碰到右側面、左側面，最後從底面射出（見下圖）。求頂面的反射角 \(\theta_1\)、折射角 \(\theta_2\)，兩個側面上的入射角與反射角 \(\theta_3\)～\(\theta_6\)，以及底面上的 \(\theta_7\)（玻璃內）與 \(\theta_8\)（射出後）。</p>
+      <div class="calc" data-calc="ex43" data-target="fig-ex43">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>\(n\) <input name="n" type="number" value="1.55" step="0.01" min="1.2" max="2.5"></label>
+          <label>入射角（°） <input name="th" type="number" value="35" step="0.5" min="5" max="85"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex43" data-fig="block">
+      <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>玻璃塊中的光路（真實光線追跡）</b></figcaption>
+      <p class="fig-cap">每碰到一個面就比較入射角與臨界角：大於 \(\theta_c\) 就全反射，小於就折射出去。把 \(n\) 調小或入射角調大，看看光什麼時候會從側面漏出去。</p>
+    </figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>頂面反射：由反射定律，\(\theta_1=35.0^\circ\)。</li>
+          <li>頂面折射：\(1.00\sin35.0^\circ=1.55\sin\theta_2\Rightarrow\sin\theta_2=0.3700\Rightarrow\theta_2=21.7^\circ\)。</li>
+          <li>右側面的法線是水平的，和頂面法線垂直，所以光在側面的入射角 \(\theta_3=90^\circ-\theta_2=68.3^\circ\)。<span class="why">兩個法線互相垂直，光線和兩條法線的夾角互餘。</span></li>
+          <li>玻璃 → 空氣的臨界角 \(\theta_c=\sin^{-1}(1/1.55)=40.2^\circ\)。\(68.3^\circ\gt\theta_c\)，所以側面發生<strong>全反射</strong>：\(\theta_4=\theta_3=68.3^\circ\)。</li>
+          <li>反射後光線往左下走，和鉛直方向的夾角仍是 21.7°，碰到左側面時入射角同樣是 \(68.3^\circ\)，再次全反射：\(\theta_5=\theta_6=68.3^\circ\)。</li>
+          <li>底面法線是鉛直的：\(\theta_7=90^\circ-\theta_6=21.7^\circ\lt\theta_c\)，可以射出。\(1.55\sin21.7^\circ=1.00\sin\theta_8\Rightarrow\theta_8=35.0^\circ\)。<span class="why">光從平行的兩個面進出，射出角等於入射角。</span></li>
+        </ol>
+        <p class="answer">\(\theta_1=35.0^\circ\)，\(\theta_2=21.7^\circ\)，\(\theta_3=\theta_4=\theta_5=\theta_6=68.3^\circ\)，\(\theta_7=21.7^\circ\)，\(\theta_8=35.0^\circ\)</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul class="points">
+      <li>把角度由界面量起（應由法線量起）。</li>
+      <li>以為 \(\theta_t\) 和 \(\theta_i\) 成正比。成比例的是 \(\sin\theta\)，只有小角度時才近似 \(n_i\theta_i\approx n_t\theta_t\)。</li>
+      <li>由光密到光疏時忘了檢查 \(\sin\theta_t\le1\)。計算機出現錯誤，其實代表發生了全反射。</li>
+    </ul>
+  </div>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>1. 光由空氣以 60° 射入水中，折射角為何？</p>
+    <details><summary>看答案</summary><p>\(\sin\theta_t=\sin60^\circ/1.333=0.650\)，\(\theta_t\approx40.5^\circ\)。</p></details>
+    <p>2. 波長 600 nm 的光進入 \(n=1.5\) 的玻璃後，波長與頻率各為何？</p>
+    <details><summary>看答案</summary><p>波長 400 nm；頻率不變，\(\nu=c/\lambda_0=5.0\times10^{14}\) Hz。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 4.5 ======================= -->
+<section>
+  <h2 id="s45" data-no="4.5" data-toc="Fermat 原理"><span class="sec-no">4.5 · FERMAT'S PRINCIPLE</span>Fermat 原理</h2>
+  <ul class="points">
+    <li>現代形式：光從一點到另一點所走的路徑，其<strong>光程</strong>相對於附近路徑的微小變化是<strong>穩定值</strong>（stationary）：可以是極小、極大或拐點。</li>
+    <li>「最短時間原理」只是常見的特例。例如橢球面鏡內從一個焦點到另一個焦點，所有反射路徑的光程都相等。</li>
+    <li>它同時推得反射定律與 Snell 定律，也能解釋不均勻介質中的光線彎曲：海市蜃樓、熱路面上的「積水」幻影（靠近熱路面的空氣 \(n\) 較小，光線往上彎）。</li>
+    <li>光程等於光在同樣時間內、在真空中能走的距離：\(\text{OPL}=ct\)。</li>
+  </ul>
+
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>OPL</td><td>光程（optical path length）</td><td>單位為長度</td></tr>
+      <tr><td>\(n_j,\ s_j\)</td><td>第 \(j\) 段的折射率、幾何長度</td><td></td></tr>
+      <tr><td>\(t\)</td><td>光走完路徑所需時間</td><td>\(t=\text{OPL}/c\)</td></tr>
+      <tr><td>\(\delta\)</td><td>對路徑做微小變化（變分）</td><td></td></tr>
+      <tr><td>\(h,\ b,\ a,\ x\)</td><td>推導用的幾何長度</td><td>見下方推導</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="law">
+    <p class="law-name">Fermat 原理<span class="en">Fermat's Principle</span></p>
+    \[ \text{OPL}=\sum_j n_j s_j\ \longrightarrow\ \int_S^P n(s)\,ds,\qquad \delta(\text{OPL})=0 \]
+    <p class="law-cond">真實光路的光程是穩定值：附近的路徑光程幾乎一樣。</p>
+  </div>
+
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：由 Fermat 原理得到 Snell 定律</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>點 S 在界面上方高 \(h\)，點 P 在界面下方深 \(b\)，兩者水平距離 \(a\)。光在界面上的 O 點折射，O 與 S 的水平距離為 \(x\)。<span class="why">只有 \(x\) 可以變，路徑由 \(x\) 決定。</span></li>
+      <li>所需時間：\(t(x)=\dfrac{\sqrt{h^2+x^2}}{v_i}+\dfrac{\sqrt{b^2+(a-x)^2}}{v_t}\)。<span class="why">兩段直線距離各除以各自的速度。</span></li>
+      <li>令 \(\dfrac{dt}{dx}=\dfrac{x}{v_i\sqrt{h^2+x^2}}-\dfrac{a-x}{v_t\sqrt{b^2+(a-x)^2}}=0\)。<span class="why">穩定值 ⇒ 一次微分為零。</span></li>
+      <li>由幾何，\(\dfrac{x}{\sqrt{h^2+x^2}}=\sin\theta_i\)、\(\dfrac{a-x}{\sqrt{b^2+(a-x)^2}}=\sin\theta_t\)，所以 \(\dfrac{\sin\theta_i}{v_i}=\dfrac{\sin\theta_t}{v_t}\)。<span class="why">把斜率比換成角度。</span></li>
+      <li>兩邊乘上 \(c\)：\(n_i\sin\theta_i=n_t\sin\theta_t\)。<span class="why">Snell 定律。</span></li>
+      <li>反射定律：同樣的做法，令 \(v_i=v_t\)、P 和 S 在同一側，得 \(\sin\theta_i=\sin\theta_r\)。</li>
+    </ol></div>
+  </details>
+
+  <figure class="fig" data-fig="fermat">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>拖曳界面上的 O 點，找光程最小的路徑</b></figcaption>
+    <p class="fig-cap">左：灰色虛線是幾條「試探」路徑，紅線是目前選的路徑。右：光程隨交點位置 \(x\) 的變化。只有在曲線最低點，\(n_i\sin\theta_i\) 才會等於 \(n_t\sin\theta_t\)。注意最低點附近曲線很平：附近路徑的光程幾乎一樣，次波同相相加，這就是 Fermat 原理在波動（與 4.11 節的量子）觀點下的意義。</p>
+  </figure>
+
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>沙漠中的海市蜃樓為什麼看起來像「水面」？</p>
+    <details><summary>看答案</summary><p>地表的熱空氣 \(n\) 較小。從天空來的光依 Fermat 原理往上彎曲進入眼睛，看起來像是從地面反射的天空影像。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 4.6 ======================= -->
+<section>
+  <h2 id="s46" data-no="4.6" data-toc="Fresnel 方程式"><span class="sec-no">4.6 · THE ELECTROMAGNETIC APPROACH</span>電磁理論觀點：Fresnel 方程式</h2>
+  <ul class="points">
+    <li>前幾節只決定了光線的<strong>方向</strong>；要知道反射多少、透射多少，必須用 Maxwell 方程式的邊界條件。</li>
+    <li>任意偏振都可以拆成兩個獨立情形：
+      <br>⊥ 偏振（s 偏振、TE）：\(\vec E\) <strong>垂直於入射面</strong>；
+      <br>∥ 偏振（p 偏振、TM）：\(\vec E\) <strong>平行於入射面</strong>。</li>
+    <li>非磁性介質（\(\mu_i\approx\mu_t\approx\mu_0\)）的邊界條件：\(\vec E\) 與 \(\vec H=\vec B/\mu\) 的<strong>切向分量連續</strong>。</li>
+    <li>邊界條件要在界面上每一點、每一時刻成立，所以直接推得：頻率不變、三波共面、反射定律、Snell 定律。</li>
+    <li>振幅反射係數 \(r\) 與透射係數 \(t\) 可以是負的：負號代表相對於約定方向有 \(\pi\) 的相位翻轉。正負號與課本採用的場方向約定有關。</li>
+  </ul>
+
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(E_{0i},\ E_{0r},\ E_{0t}\)</td><td>入射、反射、透射電場振幅</td><td>V/m</td></tr>
+      <tr><td>\(r_\perp,\ r_\parallel\)</td><td>振幅反射係數 \(=E_{0r}/E_{0i}\)</td><td>可正可負</td></tr>
+      <tr><td>\(t_\perp,\ t_\parallel\)</td><td>振幅透射係數 \(=E_{0t}/E_{0i}\)</td><td>可以大於 1</td></tr>
+      <tr><td>⊥（s、TE）</td><td>電場垂直於入射面的分量</td><td>不是「垂直於界面」</td></tr>
+      <tr><td>∥（p、TM）</td><td>電場平行於入射面的分量</td><td></td></tr>
+      <tr><td>\(\mu_i,\ \mu_t\)</td><td>兩介質的磁導率</td><td>光學頻率下 \(\approx\mu_0\)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="law">
+    <p class="law-name">Fresnel 方程式（餘弦形式）<span class="en">Fresnel Equations</span></p>
+    \[ r_\perp=\left(\frac{E_{0r}}{E_{0i}}\right)_\perp=\frac{n_i\cos\theta_i-n_t\cos\theta_t}{n_i\cos\theta_i+n_t\cos\theta_t},\qquad t_\perp=\left(\frac{E_{0t}}{E_{0i}}\right)_\perp=\frac{2n_i\cos\theta_i}{n_i\cos\theta_i+n_t\cos\theta_t} \]
+    \[ r_\parallel=\left(\frac{E_{0r}}{E_{0i}}\right)_\parallel=\frac{n_t\cos\theta_i-n_i\cos\theta_t}{n_i\cos\theta_t+n_t\cos\theta_i},\qquad t_\parallel=\left(\frac{E_{0t}}{E_{0i}}\right)_\parallel=\frac{2n_i\cos\theta_i}{n_i\cos\theta_t+n_t\cos\theta_i} \]
+    <p class="law-cond">\(\theta_t\) 要先由 Snell 定律求出。記法：⊥ 的分母是「\(n\) 配自己的 \(\cos\)」；∥ 的分母是「\(n\) 配對方的 \(\cos\)」。</p>
+  </div>
+  <div class="law formula-card">
+    <p class="law-name">正弦形式（代入 Snell 定律後）<span class="en">Sine / Tangent Form</span></p>
+    \[ r_\perp=-\frac{\sin(\theta_i-\theta_t)}{\sin(\theta_i+\theta_t)},\qquad t_\perp=\frac{2\sin\theta_t\cos\theta_i}{\sin(\theta_i+\theta_t)} \]
+    \[ r_\parallel=\frac{\tan(\theta_i-\theta_t)}{\tan(\theta_i+\theta_t)},\qquad t_\parallel=\frac{2\sin\theta_t\cos\theta_i}{\sin(\theta_i+\theta_t)\cos(\theta_i-\theta_t)} \]
+    <p class="law-cond">適用 \(\theta_i\ne0\)；正向入射要用餘弦形式（或取極限）。</p>
+  </div>
+
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：⊥ 偏振（\(\vec E\) 垂直入射面）</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>\(\vec E\) 垂直於入射面，所以它本身就平行於界面（切向）。電場切向連續：\(E_{0i}+E_{0r}=E_{0t}\)。<span class="why">三個電場都取同一個方向（例如都指出紙面）為正。</span></li>
+      <li>\(\vec B\) 在入射面內，它的切向分量帶有 \(\cos\theta\)。\(\vec H\) 切向連續：\(-\dfrac{B_i}{\mu_i}\cos\theta_i+\dfrac{B_r}{\mu_r}\cos\theta_r=-\dfrac{B_t}{\mu_t}\cos\theta_t\)。<span class="why">\(\vec E\times\vec B\) 要指向傳播方向，這決定了每個 \(\vec B\) 的方向與正負號。</span></li>
+      <li>用 \(B=E/v=nE/c\)、\(\theta_r=\theta_i\)、\(\mu\approx\mu_0\)：\(n_i(E_{0i}-E_{0r})\cos\theta_i=n_tE_{0t}\cos\theta_t\)。<span class="why">把磁場全部換成電場。</span></li>
+      <li>把第 1 式的 \(E_{0t}=E_{0i}+E_{0r}\) 代入第 3 式：\(n_i\cos\theta_i(E_{0i}-E_{0r})=n_t\cos\theta_t(E_{0i}+E_{0r})\)。整理得 \(r_\perp=\dfrac{E_{0r}}{E_{0i}}=\dfrac{n_i\cos\theta_i-n_t\cos\theta_t}{n_i\cos\theta_i+n_t\cos\theta_t}\)。<span class="why">兩條方程式、兩個未知數。</span></li>
+      <li>再由 \(t_\perp=1+r_\perp\) 得 \(t_\perp=\dfrac{2n_i\cos\theta_i}{n_i\cos\theta_i+n_t\cos\theta_t}\)。<span class="why">所以 \(t_\perp-r_\perp=1\) 對所有角度都成立。</span></li>
+    </ol></div>
+  </details>
+  <details class="derive">
+    <summary><span class="tag">DERIVATION</span>推導：∥ 偏振（\(\vec E\) 在入射面內）</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>這時 \(\vec B\) 垂直於入射面，本身就是切向；\(\vec E\) 的切向分量帶 \(\cos\theta\)。依課本的場方向約定：\(E_{0i}\cos\theta_i-E_{0r}\cos\theta_r=E_{0t}\cos\theta_t\)。</li>
+      <li>\(\vec H\) 切向連續：\(\dfrac{n_i}{\mu_i}(E_{0i}+E_{0r})=\dfrac{n_t}{\mu_t}E_{0t}\Rightarrow E_{0t}=\dfrac{n_i}{n_t}(E_{0i}+E_{0r})\)。<span class="why">取 \(\mu_i=\mu_t\)。</span></li>
+      <li>代入第 1 式：\((E_{0i}-E_{0r})\cos\theta_i=\dfrac{n_i}{n_t}(E_{0i}+E_{0r})\cos\theta_t\)。兩邊乘 \(n_t\) 整理：\(E_{0i}(n_t\cos\theta_i-n_i\cos\theta_t)=E_{0r}(n_t\cos\theta_i+n_i\cos\theta_t)\)。</li>
+      <li>得 \(r_\parallel=\dfrac{n_t\cos\theta_i-n_i\cos\theta_t}{n_i\cos\theta_t+n_t\cos\theta_i}\)；再由第 2 式 \(t_\parallel=\dfrac{n_i}{n_t}(1+r_\parallel)=\dfrac{2n_i\cos\theta_i}{n_i\cos\theta_t+n_t\cos\theta_i}\)。</li>
+      <li>改寫成正弦形式：以 \(n_t/n_i=\sin\theta_i/\sin\theta_t\) 代入，分子分母同乘 \(\sin\theta_t\)，再用和差角公式。<span class="why">例如 ⊥：\(\sin\theta_t\cos\theta_i-\sin\theta_i\cos\theta_t=-\sin(\theta_i-\theta_t)\)。</span></li>
+    </ol></div>
+  </details>
+
+  <figure class="fig" data-fig="fresnel">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>Fresnel 係數隨入射角的變化</b></figcaption>
+    <p class="fig-cap">紅 \(r_\perp\)、藍 \(r_\parallel\)、綠 \(t_\perp\)、紫 \(t_\parallel\)。可以切換成反射率 \(R\)、透射率 \(T\)，改變 \(n_i\)、\(n_t\)，並用直線標記某一個角度讀數值。藍色虛線是 Brewster 角（\(r_\parallel=0\)），內部反射時另有臨界角，超過後係數變成複數、\(|r|=1\)，圖中以色塊表示。延伸閱讀：<a href="../../lab/fresnel_sign_convention_r_perp_r_parallel.html">小工具：r⊥ 與 r∥ 的正負號約定</a>。</p>
+  </figure>
+
+  <!-- 例題 4.4 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 4.4</span><span class="ex-title">反射波的振幅</span><span class="ex-src">改寫自 Hecht Example 4.4</span></div>
+    <div class="ex-body">
+      <p>振幅 1.0 V/m 的電磁波在空氣中以 30.0° 的入射角射到折射率 1.60 的玻璃板上，電場完全垂直於入射面。求反射波的振幅。</p>
+      <div class="calc" data-calc="ex44" data-target="fig-ex44">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>\(E_{0i}\)（V/m） <input name="E" type="number" value="1.0" step="0.1"></label>
+          <label>\(\theta_i\)（°） <input name="thi" type="number" value="30" step="0.5" min="0.5" max="89.5"></label>
+          <label>\(n_t\) <input name="nt" type="number" value="1.60" step="0.01" min="1.01"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex44" data-fig="fresnel" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>電場垂直入射面 ⇒ 用 \(r_\perp\)：\((E_{0r})_\perp=r_\perp(E_{0i})_\perp\)。</li>
+          <li>先求 \(\theta_t\)：\(\sin\theta_t=\dfrac{1}{1.60}\sin30.0^\circ=0.3125\Rightarrow\theta_t=18.21^\circ\)。</li>
+          <li>用正弦形式：\(r_\perp=-\dfrac{\sin(30.0^\circ-18.2^\circ)}{\sin(30.0^\circ+18.2^\circ)}=-\dfrac{0.2045}{0.7455}=-0.274\)。</li>
+          <li>\((E_{0r})_\perp=-0.274\times1.0\text{ V/m}=-0.27\text{ V/m}\)。<span class="why">負號表示反射電場相對約定方向翻轉了 \(\pi\)。</span></li>
+        </ol>
+        <p class="answer">振幅 0.27 V/m（\(r_\perp\lt0\)，有 \(\pi\) 相位翻轉）</p>
+      </div>
+    </details>
+  </div>
+
+  <h3 id="s46a" data-no="4.6.1" data-toc="係數的物理詮釋"><span class="sec-no">4.6.1</span>係數的物理詮釋</h3>
+  <ul class="points">
+    <li>正向入射（\(\theta_i=0\)）時 ⊥ 和 ∥ 無法區分：\(r_\parallel=-r_\perp=\dfrac{n_t-n_i}{n_t+n_i}\)，\(t_\parallel=t_\perp=\dfrac{2n_i}{n_i+n_t}\)。</li>
+    <li>掠射（\(\theta_i\to90^\circ\)）時 \(r_\perp,\ r_\parallel\to-1\)：幾乎全部反射（例如斜看遠處的湖面）。</li>
+    <li>任何角度都有 \(t_\perp+(-r_\perp)=1\)；\(t_\parallel+r_\parallel=1\) 只在正向入射成立。</li>
+    <li>外部反射時 \(0\lt t\lt1\)，但內部反射時 \(t\) 可以大於 1。這不違反能量守恆，因為能量要看 \(T\)（下一小節）。</li>
+    <li>外部反射時 \(r_\perp\) 永遠是負的；\(r_\parallel\) 從正值下降，在 Brewster 角 \(\theta_p\) 通過零後轉負。</li>
+  </ul>
+
+  <h3 id="s46b" data-no="4.6.2" data-toc="反射率與透射率"><span class="sec-no">4.6.2</span>反射率與透射率</h3>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本小節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(I\)</td><td>強度（時間平均能流密度）</td><td>W/m²，\(I=\tfrac{v\varepsilon}{2}E_0^2\)</td></tr>
+      <tr><td>\(A\)</td><td>光束照到界面上的面積</td><td>光束截面積為 \(A\cos\theta\)</td></tr>
+      <tr><td>\(R,\ T\)</td><td>反射率、透射率：<strong>功率</strong>比</td><td>介於 0 與 1</td></tr>
+      <tr><td>\(\varepsilon\)</td><td>介電常數</td><td>\(v\varepsilon=n/(c\mu_0)\)（非磁性）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">反射率、透射率與能量守恆<span class="en">Reflectance &amp; Transmittance</span></p>
+    \[ R=\frac{I_r\cos\theta_r}{I_i\cos\theta_i}=r^2,\qquad T=\frac{I_t\cos\theta_t}{I_i\cos\theta_i}=\left(\frac{n_t\cos\theta_t}{n_i\cos\theta_i}\right)t^2,\qquad R+T=1 \]
+    <p class="law-cond">⊥ 與 ∥ 各自成立：\(R_\perp+T_\perp=1\)、\(R_\parallel+T_\parallel=1\)。自然光（非偏振）：\(R=\tfrac12(R_\perp+R_\parallel)\)。</p>
+  </div>
+  <div class="law formula-card">
+    <p class="law-name">正向入射<span class="en">Normal Incidence</span></p>
+    \[ R=\left(\frac{n_t-n_i}{n_t+n_i}\right)^2,\qquad T=\frac{4n_in_t}{(n_t+n_i)^2} \]
+    <p class="law-cond">空氣–玻璃（1.5）：\(R=4\%\)；空氣–水：\(R\approx2\%\)；空氣–鑽石：\(R\approx17\%\)。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：為什麼 \(T\) 不是 \(t^2\)</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>能流密度 \(\vec S=c^2\varepsilon\,\vec E\times\vec B\)，時間平均 \(I=\dfrac{v\varepsilon}{2}E_0^2\)。<span class="why">強度跟介質有關（\(v\varepsilon\propto n\)），不只看 \(E_0^2\)。</span></li>
+      <li>入射光束照到界面面積 \(A\)，它的截面積是 \(A\cos\theta_i\)，功率 \(P_i=I_iA\cos\theta_i\)；反射、透射同理。<span class="why">斜射時光束較窄，同一塊界面收到的光束截面較小。</span></li>
+      <li>\(R=P_r/P_i=I_r/I_i=r^2\)。<span class="why">反射光和入射光在同一介質，\(\cos\theta_r=\cos\theta_i\)、\(v\varepsilon\) 相同。</span></li>
+      <li>\(T=\dfrac{P_t}{P_i}=\dfrac{v_t\varepsilon_t}{v_i\varepsilon_i}\dfrac{\cos\theta_t}{\cos\theta_i}t^2=\dfrac{n_t\cos\theta_t}{n_i\cos\theta_i}t^2\)。<span class="why">用 \(v\varepsilon=n/(c\mu_0)\) 化簡。</span></li>
+      <li>驗證 \(R+T=1\)：把 Fresnel 方程式代入展開即可（建議自己做一次 ⊥ 的情形）。</li>
+    </ol></div>
+  </details>
+
+  <!-- 例題 4.5 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 4.5</span><span class="ex-title">Brewster 角入射的玻璃板</span><span class="ex-src">改寫自 Hecht Example 4.5</span></div>
+    <div class="ex-body">
+      <p>非偏振光在空氣中以偏振角 \(\theta_p\) 射到一片玻璃上，已知總透射率為 0.86。(a) 入射功率中有百分之幾被反射？(b) 若入射功率為 1000 W，電場垂直於入射面的透射功率是多少？</p>
+      <div class="calc" data-calc="ex45">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in">
+          <label>總透射率 \(T\) <input name="T" type="number" value="0.86" step="0.01" min="0.5" max="1"></label>
+          <label>入射功率（W） <input name="P" type="number" value="1000" step="10"></label>
+        </div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>非偏振光：⊥ 和 ∥ 各占一半，所以 \(T=\tfrac12(T_\parallel+T_\perp)\)。</li>
+          <li>入射角是 \(\theta_p\)，∥ 分量完全不反射：\(T_\parallel=1\)。於是 \(\tfrac12(1+T_\perp)=0.86\Rightarrow T_\perp=0.72\)。</li>
+          <li>\(R_\perp=1-T_\perp=0.28\)。總反射率 \(R=\tfrac12(R_\parallel+R_\perp)=\tfrac12(0+0.28)=0.14\)。</li>
+          <li>(b) 1000 W 中有 500 W 是 ⊥ 分量，其中 72% 透射：\(0.72\times500\text{ W}=360\text{ W}\)。</li>
+        </ol>
+        <p class="answer">(a) 14%；(b) 360 W</p>
+      </div>
+    </details>
+  </div>
+
+  <h3 id="s46c" data-no="4.6.3" data-toc="Brewster 角"><span class="sec-no">4.6.3</span>Brewster 角（偏振角）</h3>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本小節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(\theta_p\)</td><td>Brewster 角（偏振角）：使 \(r_\parallel=0\) 的入射角</td><td>外部、內部各有一個</td></tr>
+      <tr><td>\(\theta_p'\)</td><td>內部 Brewster 角</td><td>\(\theta_p+\theta_p'=90^\circ\)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">Brewster 定律<span class="en">Brewster's Law</span></p>
+    \[ \tan\theta_p=\frac{n_t}{n_i},\qquad \theta_p+\theta_t=90^\circ \]
+    <p class="law-cond">空氣 → 玻璃 56.3°；玻璃 → 空氣 33.7°（兩者互餘）。此時反射光只剩 ⊥ 分量，是完全線偏振光。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導與物理圖像</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>由正弦形式 \(r_\parallel=\tan(\theta_i-\theta_t)/\tan(\theta_i+\theta_t)\)：當 \(\theta_i+\theta_t=90^\circ\) 時分母 \(\to\infty\)，\(r_\parallel=0\)。</li>
+      <li>代回 Snell：\(n_i\sin\theta_p=n_t\sin(90^\circ-\theta_p)=n_t\cos\theta_p\Rightarrow\tan\theta_p=n_t/n_i\)。</li>
+      <li>物理圖像：此時反射方向和折射光垂直。透射介質中的電子沿 \(\vec E_t\) 振盪（在入射面內、垂直於折射光），而振盪偶極<strong>沿自己的軸向不輻射</strong>，反射方向剛好就是軸向，所以 ∥ 分量送不出反射光。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="brewster">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>Brewster 角：偶極輻射看不到的方向</b></figcaption>
+    <p class="fig-cap">橘色是透射介質中被驅動的偶極和它的輻射場型（\(\propto\sin^2\)，軸向為零）。綠色反射光的粗細代表 \(|r|\)。按「跳到 \(\theta_p\)」：反射線與折射線夾 90°，綠色點線（從偶極指向反射方向）剛好沿著偶極軸，∥ 反射消失。切到 ⊥ 偏振，偶極垂直紙面，在紙面內各方向都輻射，所以永遠有反射。</p>
+  </figure>
+
+  <!-- 例題 4.6 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 4.6</span><span class="ex-title">在 θp 驗證 T∥ = 1</span><span class="ex-src">改寫自 Hecht Example 4.6</span></div>
+    <div class="ex-body">
+      <p>非偏振光在空氣中以偏振角 \(\theta_p\) 射到玻璃（\(n=1.50\)）表面。只看電場平行於入射面的分量：求 \(R_\parallel\)，並直接計算證明 \(T_\parallel=1.0\)。既然 \(r_\parallel=0\)，為什麼 \(t_\parallel\ne1\)？</p>
+      <div class="calc" data-calc="ex46" data-target="fig-ex46">
+        <p class="calc-title">CALCULATOR</p>
+        <div class="calc-in"><label>玻璃 \(n\) <input name="n" type="number" value="1.50" step="0.01" min="1.01"></label></div>
+        <output class="calc-out"></output>
+      </div>
+    </div>
+    <figure class="fig" id="fig-ex46" data-fig="brewster" data-compact></figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <ol class="steps">
+          <li>\(R_\parallel=r_\parallel^2\)，而在 \(\theta_p\) 時 \(r_\parallel=0\)，所以 \(R_\parallel=0\)：∥ 分量完全沒有反射。</li>
+          <li>\(\theta_p=\tan^{-1}1.50=56.3^\circ\)，\(\theta_t=90^\circ-\theta_p=33.7^\circ\)。</li>
+          <li>\(t_\parallel=\dfrac{2\cos\theta_i}{\cos\theta_t+1.5\cos\theta_i}=\dfrac{2(0.5547)}{0.8321+0.8321}=0.667\)。</li>
+          <li>\(T_\parallel=\dfrac{1.5\cos33.7^\circ}{1.0\cos56.3^\circ}(0.667)^2=1.00\)：全部透射。</li>
+          <li>能量守恆說的是 \(R_\parallel+T_\parallel=1\)，不是 \(r_\parallel+t_\parallel=1\)。\(t\) 是電場振幅比，透射介質的強度還要乘上 \(n_t\cos\theta_t/(n_i\cos\theta_i)\)。</li>
+        </ol>
+        <p class="answer">\(R_\parallel=0\)，\(T_\parallel=1.00\)；守恆的是功率（\(R+T=1\)），不是振幅</p>
+      </div>
+    </details>
+  </div>
+
+  <h3 id="s46d" data-no="4.6.4" data-toc="反射的相位移"><span class="sec-no">4.6.4</span>反射時的相位移</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th></th><th>外部反射 \(n_i\lt n_t\)</th><th>內部反射 \(n_i\gt n_t\)</th></tr></thead>
+    <tbody>
+      <tr><td>⊥ 分量</td><td>所有角度 \(r_\perp\lt0\)：相位移 \(\pi\)</td><td>\(\theta_i\lt\theta_c\)：\(r_\perp\gt0\)，相位移 0</td></tr>
+      <tr><td>∥ 分量</td><td>\(\theta_i\lt\theta_p\)：0；\(\theta_i\gt\theta_p\)：\(\pi\)</td><td>\(\theta_i\lt\theta_p'\)：\(\pi\)；\(\theta_p'\lt\theta_i\lt\theta_c\)：0</td></tr>
+      <tr><td>\(\theta_i\gt\theta_c\)</td><td>不會發生</td><td>兩分量都有介於 0 與 \(\pi\) 的連續相位移（4.7 節）</td></tr>
+    </tbody>
+  </table></div>
+  <p>「相位移 \(\pi\)」就是振幅係數為負，可以直接從 Fresnel 係數圖讀出：曲線在零以下的區段就是 \(\pi\)。實務上最常用的結論：<strong>正向入射時，由光疏到光密的反射有 \(\pi\) 相位翻轉，由光密到光疏則沒有</strong>。這是薄膜干涉（第 9 章）的關鍵。\(r_\parallel\) 的正負號取決於 \(\vec E_r\) 的方向約定，不同教科書可能差一個負號，但 \(R\)、偏振狀態、干涉條紋等可觀測量不受影響。</p>
+
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul class="points">
+      <li>誤用 \(T=t^2\)；正確要乘上 \(\dfrac{n_t\cos\theta_t}{n_i\cos\theta_i}\)。</li>
+      <li>以為在 Brewster 角「沒有反射光」。其實只是 ∥ 分量沒有反射，⊥ 分量仍會反射。</li>
+      <li>把 ⊥、∥ 的定義和「垂直或平行於界面」混淆。它們是相對於<strong>入射面</strong>。</li>
+    </ul>
+  </div>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>1. 光由空氣正向射入 \(n=1.5\) 的玻璃板，前後兩面各反射一次（忽略多次反射與干涉），總透射約多少？</p>
+    <details><summary>看答案</summary><p>每個面透射 96%，\(0.96^2\approx0.92\)，約 92%。</p></details>
+    <p>2. 水面（\(n=1.333\)）的 Brewster 角？</p>
+    <details><summary>看答案</summary><p>\(\tan^{-1}1.333\approx53.1^\circ\)。偏光太陽眼鏡就是用這個原理濾掉水面眩光（眩光主要是 ⊥ 偏振）。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 4.7 ======================= -->
+<section>
+  <h2 id="s47" data-no="4.7" data-toc="全反射"><span class="sec-no">4.7 · TOTAL INTERNAL REFLECTION</span>全反射</h2>
+  <ul class="points">
+    <li>由光密到光疏（\(n_i\gt n_t\)）時 \(\theta_t\gt\theta_i\)。當 \(\theta_i\) 增加到使 \(\theta_t=90^\circ\)，這個入射角稱為<strong>臨界角</strong> \(\theta_c\)。</li>
+    <li>\(\theta_i\ge\theta_c\) 時沒有傳播出去的透射光，能量全部反射：\(R=1\)。臨界角附近反射率是急遽上升，不是慢慢變化。</li>
+    <li>透射側仍有場，但只沿界面傳播、垂直界面方向指數衰減，稱為<strong>消逝波</strong>，平均而言不帶走能量。</li>
+    <li>若在消逝波範圍內（約一個波長）放入另一塊光密介質，能量可以「穿隧」過去，稱為受挫全反射（FTIR），類似量子穿隧。</li>
+    <li>應用：光纖、望遠鏡與相機的轉像稜鏡、鑽石的閃光、指紋掃描器、全反射螢光顯微術（TIRF）。</li>
+  </ul>
+
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(\theta_c\)</td><td>臨界角（critical angle）</td><td>只在 \(n_i\gt n_t\) 時存在</td></tr>
+      <tr><td>\(n_{ti}\)</td><td>\(n_t/n_i\)，此時 \(\lt1\)</td><td></td></tr>
+      <tr><td>\(\delta_\perp,\ \delta_\parallel\)</td><td>全反射時兩分量的相位移</td><td>介於 0 與 \(\pi\)</td></tr>
+      <tr><td>\(\delta\)</td><td>相對相位差 \(\delta_\parallel-\delta_\perp\)</td><td>Fresnel 菱體利用它</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="law">
+    <p class="law-name">臨界角<span class="en">Critical Angle</span></p>
+    \[ \sin\theta_c=\frac{n_t}{n_i}=n_{ti} \]
+    <p class="law-cond">玻璃（1.5）→ 空氣：41.8°；水 → 空氣：48.6°；鑽石 → 空氣：24.4°。</p>
+  </div>
+  <div class="law formula-card">
+    <p class="law-name">θi &gt; θc 時的 Fresnel 係數與相位移<span class="en">Phase Shifts on TIR</span></p>
+    \[ \cos\theta_t=\pm i\sqrt{\frac{\sin^2\theta_i}{n_{ti}^2}-1} \]
+    \[ \tan\frac{\delta_\perp}{2}=\frac{\sqrt{\sin^2\theta_i-n_{ti}^2}}{\cos\theta_i},\qquad \tan\frac{\delta_\parallel}{2}=\frac{\sqrt{\sin^2\theta_i-n_{ti}^2}}{n_{ti}^2\cos\theta_i},\qquad \tan\frac{\delta}{2}=\frac{\cos\theta_i\sqrt{\sin^2\theta_i-n_{ti}^2}}{\sin^2\theta_i} \]
+    <p class="law-cond">\(r_\perp\)、\(r_\parallel\) 變成「\((a-ib)/(a+ib)\)」型的複數，所以 \(|r_\perp|=|r_\parallel|=1\)，只剩相位移。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：為什麼 \(|r|=1\)</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>\(\cos\theta_t=\sqrt{1-\sin^2\theta_t}=\sqrt{1-\sin^2\theta_i/n_{ti}^2}\)。\(\theta_i\gt\theta_c\) 時根號裡是負的，所以 \(\cos\theta_t\) 是純虛數。<span class="why">Snell 定律仍然成立，只是 \(\sin\theta_t\gt1\)。</span></li>
+      <li>代入 \(r_\perp=\dfrac{\cos\theta_i-n_{ti}\cos\theta_t}{\cos\theta_i+n_{ti}\cos\theta_t}\)（分子分母同除 \(n_i\)），寫成 \(\dfrac{a-ib}{a+ib}\)，其中 \(a=\cos\theta_i\)、\(b=\sqrt{\sin^2\theta_i-n_{ti}^2}\)。</li>
+      <li>分子和分母互為共軛，模相同，所以 \(|r_\perp|=1\)。若 \(a+ib=\rho e^{i\phi}\)，則 \(r_\perp=e^{-2i\phi}\)，相位大小 \(\delta_\perp=2\phi\)，\(\tan\phi=b/a\)。<span class="why">這就是 \(\tan(\delta_\perp/2)=b/a\)。</span></li>
+      <li>∥ 的情形相同，只是 \(a\) 換成 \(n_{ti}^2\cos\theta_i\)。相位的正負號取決於時間約定 \(e^{\pm i\omega t}\)，這裡只討論大小。</li>
+      <li>物理上選讓場隨深度遞減的那個符號，避免場在無窮遠處發散。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="tir-phase">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>全反射時的相位移與 Fresnel 菱體</b></figcaption>
+    <p class="fig-cap">在臨界角處兩個相位移都從 0 開始，掠射時都到 180°，而 \(\delta_\parallel\) 永遠大於 \(\delta_\perp\)。黑線是相對相位差 \(\delta\)，先升後降。Fresnel 菱體用 \(n=1.51\) 的玻璃、入射角約 54.6°：每次全反射產生 45° 相對相位差，兩次共 90°，可以把 45° 線偏振光變成圓偏振光（第 8 章）。</p>
+  </figure>
+
+  <h3 id="s471" data-no="4.7.1" data-toc="消逝波"><span class="sec-no">4.7.1</span>消逝波</h3>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本小節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(x,\ y\)</td><td>沿界面方向、垂直界面（指向光疏介質）方向</td><td></td></tr>
+      <tr><td>\(k_t\)</td><td>光疏介質中的波數 \(2\pi/\lambda_t\)</td><td></td></tr>
+      <tr><td>\(\beta\)</td><td>衰減常數</td><td>1/m</td></tr>
+      <tr><td>\(y_\delta\)</td><td>穿透深度 \(=1/\beta\)（振幅降到 \(1/e\)）</td><td>約為波長的數分之一</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law formula-card">
+    <p class="law-name">消逝波的電場<span class="en">Evanescent Wave</span></p>
+    \[ \vec E_t=\vec E_{0t}\,e^{\mp\beta y}\,e^{i(k_t x\sin\theta_i/n_{ti}-\omega t)},\qquad \beta=k_t\sqrt{\frac{\sin^2\theta_i}{n_{ti}^2}-1} \]
+    <p class="law-cond">沿界面的相速度 \(v_x=\omega/(k_i\sin\theta_i)\) 由入射波決定（相位匹配）。取讓場隨 \(y\) 遞減的符號。</p>
+  </div>
+  <details class="derive">
+    <summary><span class="tag">DERIVATION</span>推導</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>透射波一般寫成 \(e^{i(\vec k_t\cdot\vec r-\omega t)}\)，其中 \(\vec k_t\cdot\vec r=k_tx\sin\theta_t+k_ty\cos\theta_t\)。</li>
+      <li>代入 \(\sin\theta_t=\sin\theta_i/n_{ti}\) 與純虛數的 \(\cos\theta_t=\pm i\sqrt{\sin^2\theta_i/n_{ti}^2-1}\)。</li>
+      <li>\(ik_ty\cos\theta_t=\mp\beta y\)：沿 \(y\) 的振盪項變成實數的指數衰減，沿 \(x\) 仍是行波。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="evanescent">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>消逝波：沿界面前進、離開界面就衰減</b></figcaption>
+    <p class="fig-cap">下方是光密介質（藍線是入射波前），上方空氣中的紅藍條紋是消逝波電場的正負。場沿 \(x\) 方向仍是行波，但沿 \(y\) 很快變淡。右側是振幅衰減曲線。入射角越大、離臨界角越遠，\(\beta\) 越大、穿透越淺；接近 \(\theta_c\) 時穿透深度發散。</p>
+  </figure>
+  <div class="box pitfall">
+    <p class="box-title">常見錯誤</p>
+    <ul class="points">
+      <li>以為全反射時光疏介質中「完全沒有場」。其實有消逝波，只是時間平均的能流在垂直界面方向為 0。</li>
+      <li>由光疏到光密（例如空氣射入水）也套用臨界角。全反射只會在 \(n_i\gt n_t\) 時發生。</li>
+    </ul>
+  </div>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>階躍式光纖纖芯 \(n_1=1.48\)、包層 \(n_2=1.46\)，纖芯–包層界面的臨界角？</p>
+    <details><summary>看答案</summary><p>\(\sin^{-1}(1.46/1.48)\approx80.6^\circ\)。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 4.8 ======================= -->
+<section>
+  <h2 id="s48" data-no="4.8" data-toc="金屬的光學性質"><span class="sec-no">4.8 · OPTICAL PROPERTIES OF METALS</span>金屬的光學性質</h2>
+  <ul class="points">
+    <li>金屬中有大量自由電子（傳導電子）。電磁波進入後驅動電流，能量很快被吸收（焦耳熱），波在很短距離內就衰減。</li>
+    <li>用<strong>複數折射率</strong>描述：實部決定相速度，虛部決定吸收。</li>
+    <li>金屬反射率很高：大部分入射光在表面就被反射，進入的少部分在極薄的表層（集膚深度，可見光約數十奈米）內被吸收。所以很薄（數奈米）的金屬膜才會半透明。</li>
+    <li>自由電子模型有一個<strong>電漿頻率</strong> \(\omega_p\)：\(\omega\lt\omega_p\) 時 \(n\) 為純虛數，波無法傳播、幾乎全反射；\(\omega\gt\omega_p\) 時 \(n\) 為實數，金屬變透明（鹼金屬對紫外光透明）。</li>
+    <li>電離層也是電漿，\(\omega_p\) 落在無線電頻段：能反射短波無線電，但讓頻率較高的 FM、電視與衛星訊號穿透。</li>
+    <li>金、銅帶顏色：它們束縛電子的帶間吸收落在藍綠光，反射光缺少藍綠成分，呈黃色與紅橙色；銀、鋁在整個可見光區反射率都高，呈銀白色。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(\tilde n=n_R-in_I\)</td><td>複數折射率</td><td></td></tr>
+      <tr><td>\(n_R\)</td><td>實部：相速度 \(c/n_R\)</td><td></td></tr>
+      <tr><td>\(n_I\)</td><td>虛部：消光係數（extinction coefficient）</td><td>決定吸收</td></tr>
+      <tr><td>\(\alpha\)</td><td>吸收係數 \(=4\pi n_I/\lambda_0\)</td><td>\(I=I_0e^{-\alpha y}\)</td></tr>
+      <tr><td>\(\omega_p\)</td><td>電漿頻率</td><td>rad/s</td></tr>
+      <tr><td>\(N,\ q_e,\ m_e\)</td><td>自由電子數密度、電子電荷、電子質量</td><td></td></tr>
+      <tr><td>\(\gamma\)</td><td>碰撞阻尼常數</td><td>本節多半忽略</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law formula-card">
+    <p class="law-name">複數折射率與吸收<span class="en">Complex Index</span></p>
+    \[ \tilde n=n_R-in_I,\qquad E=E_0\,e^{-\omega n_I y/c}\,e^{i\omega(t-n_Ry/c)} \]
+    <p class="law-cond">強度衰減 \(I=I_0e^{-\alpha y}\)，\(\alpha=2\omega n_I/c=4\pi n_I/\lambda_0\)；集膚深度約 \(1/\alpha\)。</p>
+  </div>
+  <div class="law">
+    <p class="law-name">自由電子金屬的色散<span class="en">Plasma Frequency</span></p>
+    \[ n^2(\omega)=1-\frac{\omega_p^2}{\omega^2},\qquad \omega_p^2=\frac{Nq_e^2}{\varepsilon_0m_e} \]
+    <p class="law-cond">忽略阻尼的簡化模型。\(\omega\lt\omega_p\) 時 \(n^2\lt0\)。</p>
+  </div>
+  <div class="law formula-card">
+    <p class="law-name">正向入射的反射率（含吸收）<span class="en">Reflectance of a Metal</span></p>
+    \[ R=\left|\frac{\tilde n-1}{\tilde n+1}\right|^2=\frac{(n_R-1)^2+n_I^2}{(n_R+1)^2+n_I^2} \]
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>從第三章的色散公式出發：\(n^2=1+\dfrac{Nq_e^2}{\varepsilon_0m_e}\sum_j\dfrac{f_j}{\omega_{0j}^2-\omega^2+i\gamma_j\omega}\)。</li>
+      <li>自由電子沒有回復力：\(\omega_0=0\)，再忽略阻尼 \(\gamma\)、取振子強度 \(f=1\)：\(n^2=1-\dfrac{Nq_e^2}{\varepsilon_0m_e\omega^2}=1-\dfrac{\omega_p^2}{\omega^2}\)。<span class="why">分母 \(0-\omega^2\) 讓修正項變成負的。</span></li>
+      <li>\(\omega\lt\omega_p\)：\(n^2\lt0\)，\(n=-in_I\) 為純虛數。代入反射率：\(R=\left|\dfrac{-in_I-1}{-in_I+1}\right|^2=1\)，全反射。<span class="why">分子分母的模相同。</span></li>
+      <li>反射率公式：在正向入射的 \(r=(1-\tilde n)/(1+\tilde n)\) 中直接代入複數 \(\tilde n\)，\(R=rr^*\)。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="metal">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>自由電子模型：折射率與反射率</b></figcaption>
+    <p class="fig-cap">橫軸以電漿頻率為單位。無阻尼時，\(\omega\lt\omega_p\) 只有虛部（波只衰減不傳播），\(R=1\)；越過 \(\omega_p\) 後實部出現且小於 1，\(R\) 迅速掉到接近 0。加上碰撞阻尼後 \(R\) 略小於 1、轉折變平緩，比較接近真實金屬。</p>
+  </figure>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>性質</th><th>透明介電質（玻璃、水）</th><th>金屬（\(\omega\lt\omega_p\)）</th></tr></thead>
+    <tbody>
+      <tr><td>電子</td><td>束縛電子，共振在紫外</td><td>大量自由電子</td></tr>
+      <tr><td>折射率</td><td>實數為主，\(n\gt1\)</td><td>複數，虛部大</td></tr>
+      <tr><td>可見光正向反射率</td><td>數 %（玻璃 4%）</td><td>高（銀、鋁 \(\gt90\%\)）</td></tr>
+      <tr><td>光進入後</td><td>可以傳播很遠</td><td>集膚深度內就被吸收</td></tr>
+      <tr><td>變透明的條件</td><td>本來就透明；紫外共振區吸收</td><td>\(\omega\gt\omega_p\)（紫外以上）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ======================= 4.9 ======================= -->
+<section>
+  <h2 id="s49" data-no="4.9" data-toc="日常現象與顏色"><span class="sec-no">4.9 · FAMILIAR ASPECTS</span>光與物質交互作用的日常現象<span class="tag-ext">延伸</span></h2>
+  <ul class="points">
+    <li><strong>白色</strong>：雪、糖、鹽、紙纖維、牛奶脂肪球由許多透明小界面組成，經過多次反射與折射，所有波長被均勻散向各方向。一顆冰晶是透明的，一堆雪卻是白的。</li>
+    <li><strong>物體變濕會變暗</strong>：水填進粗糙表面的空隙，界面兩側折射率差變小（纖維 1.5 對水 1.33，而不是對空氣 1.0），反射減少，光更深入材料而被吸收。紙浸油會變半透明也是這個道理（折射率匹配）。</li>
+    <li><strong>選擇性吸收</strong>：物體呈現的顏色，是沒有被吸收、被反射或透射出來的波長組合。</li>
+    <li><strong>加色混合</strong>（光）：紅 R、綠 G、藍 B 三原色光相加得白光；R+G＝黃、G+B＝青、R+B＝洋紅。用於螢幕。</li>
+    <li><strong>減色混合</strong>（顏料、濾光片）：每一層吸收一部分波長，疊得越多吸收越多；青、洋紅、黃是減色三原色，用於印刷。</li>
+    <li>透明物體能被看見，是因為界面上的反射與折射；如果周圍液體與物體的折射率完全相同，物體就會「消失」。</li>
+  </ul>
+  <figure class="fig" data-fig="color-mix">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>加色與減色</b></figcaption>
+    <p class="fig-cap">加色是光的強度相加；減色是每片濾光片各自吸收一部分。「黃」既可以看成紅光加綠光，也可以看成白光扣掉藍光，同一件事的兩面。互補色兩者相加為白光：黃與藍、青與紅、洋紅與綠。</p>
+  </figure>
+
+  <!-- 例題 4.7 -->
+  <div class="example">
+    <div class="ex-head"><span class="ex-no">EXAMPLE 4.7</span><span class="ex-title">透過洋紅色玻璃看彩色方塊</span><span class="ex-src">改寫自 Hecht Example 4.7</span></div>
+    <div class="ex-body">
+      <p>一個方塊的五個面各漆上鮮豔的紅、藍、洋紅、青、黃，第六面是白色。透過一片洋紅色的彩色玻璃看這個方塊，每一面各是什麼顏色？請說明原因。</p>
+    </div>
+    <figure class="fig" data-fig="filter-view">
+      <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>換一片濾光片看看</b></figcaption>
+      <p class="fig-cap">把每個顏色看成紅、綠、藍三種成分的組合。濾光片只讓自己有的成分通過，所以看到的顏色 = 物體的成分「且」濾光片的成分。</p>
+    </figure>
+    <details class="solution">
+      <summary>看解答</summary>
+      <div class="sol-body">
+        <p>洋紅 = 紅 + 藍，所以洋紅濾光片讓紅光和藍光通過、吸收綠光。逐面判斷：</p>
+        <ul class="points">
+          <li>紅面：只反射紅光，紅光可以通過 → <strong>紅</strong>。</li>
+          <li>藍面：只反射藍光，可以通過 → <strong>藍</strong>。</li>
+          <li>洋紅面：反射紅＋藍，都能通過 → <strong>洋紅</strong>。</li>
+          <li>青面：反射綠＋藍，綠被吸收、藍通過 → <strong>藍</strong>。</li>
+          <li>黃面：反射紅＋綠，綠被吸收、紅通過 → <strong>紅</strong>。</li>
+          <li>白面：反射紅＋綠＋藍，綠被吸收 → <strong>洋紅</strong>。</li>
+        </ul>
+        <p class="answer">紅→紅、藍→藍、洋紅→洋紅、青→藍、黃→紅、白→洋紅</p>
+      </div>
+    </details>
+  </div>
+  <div class="box check">
+    <p class="box-title">自我檢測</p>
+    <p>黃色顏料和青色顏料混合會得到什麼顏色？</p>
+    <details><summary>看答案</summary><p>黃吸收藍、青吸收紅，只剩綠。</p></details>
+  </div>
+</section>
+
+<!-- ======================= 4.10 ======================= -->
+<section>
+  <h2 id="s410" data-no="4.10" data-toc="Stokes 關係"><span class="sec-no">4.10 · THE STOKES TREATMENT</span>Stokes 處理法：反射與折射</h2>
+  <ul class="points">
+    <li>Stokes 用<strong>時間反演對稱</strong>（沒有吸收時，把物理過程倒著播也成立），不必解 Maxwell 方程式，就得到反射與透射係數之間的普遍關係。</li>
+    <li>\(r,\ t\)：光由介質 1 射向介質 2；\(r',\ t'\)：光由介質 2 射向介質 1（以對應的折射角入射）。</li>
+    <li>結論：兩邊的反射係數大小相同、正負相反。這解釋了「一邊有 \(\pi\) 相位翻轉、另一邊沒有」。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(r,\ t\)</td><td>介質 1 → 2 的振幅反射、透射係數</td><td>入射角 \(\theta_1\)</td></tr>
+      <tr><td>\(r',\ t'\)</td><td>介質 2 → 1 的係數</td><td>入射角 \(\theta_2\)，\(n_1\sin\theta_1=n_2\sin\theta_2\)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law">
+    <p class="law-name">Stokes 關係<span class="en">Stokes Relations</span></p>
+    \[ r'=-r,\qquad tt'=1-r^2 \]
+    <p class="law-cond">⊥ 與 ∥ 各自成立；更精確地寫成 \(r'(\theta_2)=-r(\theta_1)\)、\(t(\theta_1)t'(\theta_2)=1-r^2(\theta_1)\)，兩個角度由 Snell 定律配對。</p>
+  </div>
+  <details class="derive" open>
+    <summary><span class="tag">DERIVATION</span>推導：時間反演</summary>
+    <div class="derive-body"><ol class="steps">
+      <li>原本的過程：振幅 \(E_0\) 的光入射，產生反射 \(E_0r\) 與透射 \(E_0t\)。</li>
+      <li>時間反演：讓 \(E_0r\) 與 \(E_0t\) 反向射回界面，結果必須<strong>只</strong>得到反向的 \(E_0\)。<span class="why">沒有吸收時，倒著播的過程也是合法的物理過程。</span></li>
+      <li>\(E_0r\) 從上方入射 → 反射 \(E_0r^2\)、透射 \(E_0rt\)；\(E_0t\) 從下方入射 → 反射 \(E_0tr'\)、透射 \(E_0tt'\)。</li>
+      <li>往上的光合起來要等於 \(E_0\)：\(E_0r^2+E_0tt'=E_0\Rightarrow tt'=1-r^2\)。</li>
+      <li>往下（介質 2 中）不應該有光：\(E_0rt+E_0tr'=0\Rightarrow r'=-r\)。<span class="why">原本的過程在那裡沒有入射光。</span></li>
+      <li>驗證：正向入射 \(r=\dfrac{n_1-n_2}{n_1+n_2}\)，\(r'=\dfrac{n_2-n_1}{n_1+n_2}=-r\) ✓。</li>
+    </ol></div>
+  </details>
+  <figure class="fig" data-fig="stokes">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>Stokes 的時間反演論證</b></figcaption>
+    <p class="fig-cap">左：原本的過程。右：把兩道光倒著送回去，各自又分成反射與透射。上方左側（藍）兩項加起來還原為 \(E_0\)；下方左側（紫虛線）兩項加起來為零。改變 \(n_1\)、\(n_2\) 與入射角，等式永遠成立。</p>
+  </figure>
+</section>
+
+<!-- ======================= 4.11 ======================= -->
+<section>
+  <h2 id="s411" data-no="4.11" data-toc="光子、波與機率"><span class="sec-no">4.11 · PHOTONS, WAVES, AND PROBABILITY</span>光子、波與機率<span class="tag-ext">延伸</span></h2>
+  <ul class="points">
+    <li>光非常弱時，偵測器一次只記錄一個光子，但累積大量光子後的分布與波動理論（Fresnel 方程式）完全一致。</li>
+    <li>量子觀點：反射率 \(R\) 是單一光子被反射的<strong>機率</strong>，\(T\) 是被透射的機率。我們無法預測單一光子去哪，只能預測機率。</li>
+    <li>機率由<strong>機率幅</strong>（複數）決定：先把所有可能路徑的機率幅相加，再取絕對值平方。這是 Feynman 的路徑求和觀點。</li>
+    <li>與 Fermat 原理的連結：光程穩定的路徑附近，鄰近路徑的機率幅相位幾乎相同而建設性相加；遠離穩定點的路徑相位變化很快而互相抵消。所以「光走 Fermat 路徑」是機率幅干涉的結果。</li>
+    <li>例：玻璃板兩個表面的部分反射，總反射機率在 0 到約 16% 之間隨厚度振盪。單一表面的 4% 無法解釋，必須把兩個機率幅相加。</li>
+  </ul>
+  <div class="tbl-wrap"><table class="tbl sym-table"><caption>SYMBOLS · 本節符號</caption>
+    <thead><tr><th>符號</th><th>意義</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>\(\tilde A_j\)</td><td>第 \(j\) 條路徑的機率幅</td><td>複數</td></tr>
+      <tr><td>\(P\)</td><td>事件發生的機率</td><td>\(=|\sum\tilde A_j|^2\)</td></tr>
+      <tr><td>\(t_j\)</td><td>第 \(j\) 條路徑所需時間</td><td>\(\omega t_j=2\pi(\text{OPL})_j/\lambda_0\)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="law formula-card">
+    <p class="law-name">機率幅疊加<span class="en">Sum over Paths</span></p>
+    \[ P=\Bigl|\sum_{\text{所有路徑}}\tilde A_j\Bigr|^2,\qquad \tilde A_j\propto e^{i\omega t_j}=e^{i2\pi(\text{OPL})_j/\lambda_0} \]
+    <p class="law-cond">兩個表面的反射振幅各約 0.2：同相時 \(|0.2+0.2|^2=16\%\)，反相時為 0。</p>
+  </div>
+  <figure class="fig" data-fig="phasor">
+    <figcaption class="fig-head"><span class="fig-tag">INTERACTIVE</span><b>玻璃板的反射機率：兩個箭頭相加</b></figcaption>
+    <p class="fig-cap">藍色箭頭是前表面反射的機率幅（空氣 → 玻璃，有 \(\pi\) 翻轉，所以朝左）；紅色箭頭是後表面反射的機率幅，它多走了 \(2d\)，相位隨厚度轉動。黑色箭頭是兩者的和，它的長度平方就是反射機率。厚度每增加 \(\lambda_0/2n\)，紅色箭頭就轉一整圈。</p>
+  </figure>
+</section>
+
+<!-- ======================= 公式卡 ======================= -->
+<section>
+  <h2 id="card" data-toc="公式卡"><span class="sec-no">FORMULA CARD</span>第四章公式卡</h2>
+  <div class="tbl-wrap"><table class="tbl card-tbl">
+    <tbody>
+      <tr><td>折射率</td><td>\(n=c/v\)，\(\lambda=\lambda_0/n\)，頻率不變</td></tr>
+      <tr><td>Rayleigh 散射</td><td>\(I_s\propto\omega^4\propto\lambda_0^{-4}\)</td></tr>
+      <tr><td>反射定律</td><td>\(\theta_i=\theta_r\)，三線共面</td></tr>
+      <tr><td>Snell 定律</td><td>\(n_i\sin\theta_i=n_t\sin\theta_t\)；向量式 \(n_t\hat k_t-n_i\hat k_i=(n_t\cos\theta_t-n_i\cos\theta_i)\hat u_n\)</td></tr>
+      <tr><td>Fermat 原理</td><td>\(\text{OPL}=\int n\,ds\)，\(\delta(\text{OPL})=0\)</td></tr>
+      <tr><td>⊥ 係數</td><td>\(r_\perp=\dfrac{n_i\cos\theta_i-n_t\cos\theta_t}{n_i\cos\theta_i+n_t\cos\theta_t}\)，\(t_\perp=\dfrac{2n_i\cos\theta_i}{n_i\cos\theta_i+n_t\cos\theta_t}\)</td></tr>
+      <tr><td>∥ 係數</td><td>\(r_\parallel=\dfrac{n_t\cos\theta_i-n_i\cos\theta_t}{n_i\cos\theta_t+n_t\cos\theta_i}\)，\(t_\parallel=\dfrac{2n_i\cos\theta_i}{n_i\cos\theta_t+n_t\cos\theta_i}\)</td></tr>
+      <tr><td>正弦形式</td><td>\(r_\perp=-\dfrac{\sin(\theta_i-\theta_t)}{\sin(\theta_i+\theta_t)}\)，\(r_\parallel=\dfrac{\tan(\theta_i-\theta_t)}{\tan(\theta_i+\theta_t)}\)</td></tr>
+      <tr><td>係數關係</td><td>\(t_\perp-r_\perp=1\)（所有角度）</td></tr>
+      <tr><td>\(R\)、\(T\)</td><td>\(R=r^2\)，\(T=\dfrac{n_t\cos\theta_t}{n_i\cos\theta_i}t^2\)，\(R+T=1\)</td></tr>
+      <tr><td>正向入射</td><td>\(R=\left(\dfrac{n_t-n_i}{n_t+n_i}\right)^2\)，\(T=\dfrac{4n_in_t}{(n_i+n_t)^2}\)</td></tr>
+      <tr><td>Brewster 角</td><td>\(\tan\theta_p=n_t/n_i\)，\(\theta_p+\theta_t=90^\circ\)</td></tr>
+      <tr><td>臨界角</td><td>\(\sin\theta_c=n_t/n_i\)</td></tr>
+      <tr><td>全反射相位</td><td>\(\tan\dfrac{\delta_\perp}{2}=\dfrac{\sqrt{\sin^2\theta_i-n_{ti}^2}}{\cos\theta_i}\)，\(\tan\dfrac{\delta_\parallel}{2}=\dfrac{\sqrt{\sin^2\theta_i-n_{ti}^2}}{n_{ti}^2\cos\theta_i}\)</td></tr>
+      <tr><td>消逝波</td><td>\(E_t\propto e^{-\beta y}\)，\(\beta=k_t\sqrt{\sin^2\theta_i/n_{ti}^2-1}\)</td></tr>
+      <tr><td>金屬</td><td>\(\tilde n=n_R-in_I\)，\(\alpha=4\pi n_I/\lambda_0\)，\(n^2=1-\omega_p^2/\omega^2\)，\(\omega_p^2=\dfrac{Nq_e^2}{\varepsilon_0m_e}\)</td></tr>
+      <tr><td>金屬反射率</td><td>\(R=\dfrac{(n_R-1)^2+n_I^2}{(n_R+1)^2+n_I^2}\)</td></tr>
+      <tr><td>Stokes 關係</td><td>\(r'=-r\)，\(tt'=1-r^2\)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ======================= 特殊角度 ======================= -->
+<section>
+  <h2 id="angles" data-toc="特殊角度總表"><span class="sec-no">SPECIAL ANGLES</span>特殊角度總表（以 n = 1.0 與 1.5 為例）</h2>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>角度</th><th>數值</th><th>外部反射（1.0 → 1.5）</th><th>內部反射（1.5 → 1.0）</th></tr></thead>
+    <tbody>
+      <tr><td>正向入射</td><td>0°</td><td>\(r_\perp=-0.2\)，\(r_\parallel=0.2\)，\(R=4\%\)</td><td>\(r_\perp=0.2\)，\(r_\parallel=-0.2\)，\(R=4\%\)</td></tr>
+      <tr><td>Brewster 角</td><td>\(\tan^{-1}(n_t/n_i)\)</td><td>56.3°；\(R_\parallel=0\)，反射光為 ⊥ 線偏振</td><td>33.7°；同左</td></tr>
+      <tr><td>臨界角</td><td>\(\sin^{-1}(n_t/n_i)\)</td><td>不存在</td><td>41.8°；\(R=1\) 的起點</td></tr>
+      <tr><td>\(\theta_c\) 以上</td><td>—</td><td>—</td><td>\(|r|=1\)，相位連續變化，消逝波</td></tr>
+      <tr><td>掠射</td><td>90°</td><td>\(r\to-1\)，\(R\to1\)</td><td>（已全反射）\(R=1\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>三件值得注意的事：(1) 正向入射時內外部反射的 \(R\) 相同，但 \(r\) 的正負號相反（Stokes 關係 \(r'=-r\)）；(2) 內外部 Brewster 角互餘（56.3° + 33.7° = 90°）；(3) 內部 Brewster 角一定小於臨界角，因為 \(\tan\theta_p'=n_t/n_i=\sin\theta_c\lt\tan\theta_c\)。</p>
+</section>
+
+<!-- ======================= 符號對照表 ======================= -->
+<section>
+  <h2 id="symbols" data-toc="符號對照表"><span class="sec-no">SYMBOLS</span>本章符號對照表</h2>
+  <div class="tbl-wrap"><table class="tbl sym-table">
+    <thead><tr><th>符號</th><th>意義</th></tr></thead>
+    <tbody>
+      <tr><td>\(n_i,\ n_t\)</td><td>入射介質、透射介質的折射率</td></tr>
+      <tr><td>\(n_{ti}\)</td><td>相對折射率 \(n_t/n_i\)</td></tr>
+      <tr><td>\(\theta_i,\ \theta_r,\ \theta_t\)</td><td>入射角、反射角、折射（透射）角，皆由法線量起</td></tr>
+      <tr><td>\(\theta_p,\ \theta_p'\)</td><td>外部、內部 Brewster 角</td></tr>
+      <tr><td>\(\theta_c\)</td><td>臨界角</td></tr>
+      <tr><td>⊥（s、TE）</td><td>電場垂直於入射面的偏振分量</td></tr>
+      <tr><td>∥（p、TM）</td><td>電場平行於入射面的偏振分量</td></tr>
+      <tr><td>\(r,\ t\)</td><td>振幅反射、透射係數（電場振幅比）</td></tr>
+      <tr><td>\(R,\ T\)</td><td>反射率、透射率（功率比）</td></tr>
+      <tr><td>\(\delta_\perp,\ \delta_\parallel,\ \delta\)</td><td>全反射相位移及相對相位差</td></tr>
+      <tr><td>\(\beta,\ y_\delta\)</td><td>消逝波衰減常數、穿透深度</td></tr>
+      <tr><td>\(\tilde n=n_R-in_I\)</td><td>複數折射率</td></tr>
+      <tr><td>\(\omega_p\)</td><td>電漿頻率</td></tr>
+      <tr><td>\(r',\ t'\)</td><td>反方向入射（介質 2 → 1）的係數</td></tr>
+    </tbody>
+  </table></div>
+  <p>最容易混淆的是 \(r\) 與 \(R\)、\(t\) 與 \(T\)：小寫是振幅比，可正可負、可以大於 1；大寫是功率比，介於 0 與 1 之間並且守恆。另外 ⊥、∥ 是相對於<strong>入射面</strong>，不是界面。</p>
+</section>
+
+        <nav class="lesson-foot" aria-label="課程導覽">
+          <a class="btn btn-ghost" href="../index.html">← 全部課程</a>
+          <a class="btn btn-primary" href="ch5.html">下一章：幾何光學 →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 H.H.</span>
+    <span class="footer-mono">BUILT WITH CURIOSITY ✦</span>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/cursor.js"></script>
+  <script defer src="../../vendor/katex/katex.min.js"></script>
+  <script defer src="../../vendor/katex/contrib/auto-render.min.js"></script>
+  <script type="module" src="../../js/course/ch4-figs.js"></script>
+</body>
+</html>

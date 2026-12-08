@@ -644,6 +644,269 @@ main.page {   /* 只限 <main>：PDF.js 的講義頁面也叫 .page，不能被�
 }
 
 /* =========================================================
+   作品頁：大圖卡片格
+   ========================================================= */
+.work-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+}
+.work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface-solid) 70%, transparent);
+  overflow: hidden;
+  isolation: isolate;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .5s var(--spring), box-shadow .3s var(--ease), border-color .3s;
+}
+.work-thumb {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 35% 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%),
+    color-mix(in srgb, var(--surface-solid) 85%, var(--bg));
+}
+.work-thumb img,
+.work-thumb .work-art { display: block; width: 100%; height: 100%; object-fit: cover; }
+.work-thumb img { transition: transform .6s var(--ease); }
+.work-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+.work-kind {
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .16em;
+  color: var(--accent);
+}
+.work-title { margin: 0; font-size: 1.12rem; font-weight: 700; }
+.work-desc { margin: 0; font-size: .88rem; line-height: 1.7; color: var(--text-dim); }
+.work-tags {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.work-tags li {
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  color: var(--text-dim);
+}
+.work-more {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+a.work-card::after { /* 掃光 */
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, var(--sweep), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+a.work-card:active {
+  transform: scale(.98);
+  transition-duration: .08s;
+  box-shadow: 0 0 0 3px var(--glow), 0 0 22px var(--glow);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.work-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px var(--glow), 0 0 16px var(--glow);
+  }
+  a.work-card:hover::after { opacity: 1; animation: sweep .8s var(--ease) forwards; }
+  a.work-card:hover .work-thumb img { transform: scale(1.04); }
+}
+
+/* 示意圖（沒有截圖的作品） */
+.work-art { font-family: var(--font-mono); }
+.work-art .ring-halo { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 7; }
+.work-art .ring-seg { fill: color-mix(in srgb, var(--surface-solid) 80%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+.work-art .ring-seg.is-on { fill: color-mix(in srgb, var(--accent) 55%, transparent); }
+.work-art .ring-core { fill: var(--accent); }
+.work-art .ring-txt { font-size: 15px; letter-spacing: .1em; fill: var(--text); }
+.work-art .ring-core-txt { fill: var(--accent-ink); font-weight: 700; }
+.work-art .hud-frame,
+.work-art .phone { fill: color-mix(in srgb, var(--surface-solid) 85%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+.work-art .phone-notch { fill: var(--line); }
+.work-art .hud-k { font-size: 15px; letter-spacing: .12em; fill: var(--text-dim); }
+.work-art .hud-v { font-size: 17px; fill: var(--text); }
+.work-art .hud-bar { fill: var(--line); }
+.work-art .hud-fill { fill: var(--accent); }
+.work-art .stk-price { font-size: 34px; font-weight: 700; fill: var(--text); }
+.work-art .stk-area { fill: color-mix(in srgb, var(--accent) 22%, transparent); }
+.work-art .stk-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.work-art .stk-ma { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.work-art .tab { fill: var(--line); }
+
+/* =========================================================
+   小工具：3D 檢視頁
+   ========================================================= */
+.lab-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+.lab-view {
+  position: relative;
+  height: min(72vh, 720px);
+  min-height: 360px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+    color-mix(in srgb, var(--surface-solid) 60%, transparent);
+  overflow: hidden;
+  touch-action: none;
+}
+.lab-view canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.lab-view canvas:active { cursor: grabbing; }
+.lab-status,
+.lab-hint {
+  position: absolute;
+  left: 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .04em;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+.lab-status { top: 12px; right: 14px; }
+.lab-hint { bottom: 12px; }
+
+.lab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface-solid) 70%, transparent);
+}
+.lab-big {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+.lab-big span { font-size: .5em; margin-left: 2px; }
+.lab-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .82rem;
+  color: var(--text-dim);
+}
+.lab-legend .sw { width: 12px; height: 12px; border-radius: 3px; margin-left: 8px; }
+.lab-legend .sw:first-child { margin-left: 0; }
+.sw-pos { background: #d91414; }
+.sw-neg { background: #1f4fe0; }
+.sw-x { background: #e5484d; }
+.sw-y { background: #30a46c; }
+.sw-z { background: #3e63dd; }
+
+.lab-qn {
+  display: flex;
+  gap: 10px;
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+}
+.lab-qn legend,
+.lab-range > span {
+  padding: 0;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  color: var(--text-dim);
+}
+.lab-qn label { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); }
+.lab-qn select {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-solid);
+  color: var(--text);
+  font: inherit;
+}
+.lab-range { display: flex; flex-direction: column; margin-top: 6px; }
+.lab-range output { color: var(--text); }
+.lab-range input { width: 100%; accent-color: var(--accent); }
+.lab-note { margin: 0; font-size: .78rem; line-height: 1.6; color: var(--text-dim); }
+
+.lab-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.lab-presets button {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.lab-presets button:hover,
+.lab-presets button:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+
+.lab-formula {
+  margin: -24px 0 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: clamp(.68rem, 1.4vw, .86rem);
+  overflow-x: auto;
+}
+.lab-formula p { margin: 0; white-space: nowrap; }
+
+.lab-about { margin-top: 48px; max-width: 46em; }
+.lab-about h2 {
+  margin: 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 1.2rem;
+}
+.lab-about p { margin: 0 0 10px; font-size: .9rem; line-height: 1.8; color: var(--text-dim); }
+.lab-about code { font-family: var(--font-mono); font-size: .85em; color: var(--accent); }
+
+@media (max-width: 860px) {
+  .lab-stage { grid-template-columns: 1fr; }
+  .lab-view { height: 62vh; }
+}
+
+/* =========================================================
    404：極簡終端機
    ========================================================= */
 [data-theme="dark"]  { --term-err: #ff8fb1; }

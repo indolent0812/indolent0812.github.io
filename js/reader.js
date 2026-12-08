@@ -37,6 +37,9 @@ const DOCS = {
   'qm1':                           { file: 'quantum-lin/qm1.pdf',                       no: 'QM·1', zh: '新量子力學（一）' },
   'qm2':                           { file: 'quantum-lin/qm2.pdf',                       no: 'QM·2', zh: '新量子力學（二）' },
   'qm4':                           { file: 'quantum-lin/qm4.pdf',                       no: 'QM·4', zh: '新量子力學（四）' },
+  'intro-qp':                      { file: 'quantum-intro/intro-quantum-physics.pdf',   no: 'QI·1', zh: '量子力學導論' },
+  'intro-semi':                    { file: 'quantum-intro/intro-semiconductor-physics.pdf', no: 'QI·2', zh: '半導體物理中的量子力學' },
+  'qproj-sol':                     { file: 'quantum-intro/project-solutions.pdf',       no: 'PROJ', zh: '隱藏場與兩個 qubits：解答' },
 };
 
 const $ = (id) => document.getElementById(id);

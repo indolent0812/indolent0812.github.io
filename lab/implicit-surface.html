@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隱函數曲面 3D · 張韓的天地</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="description" content="用 marching tetrahedra 在瀏覽器裡畫出隱函數曲面 F(x, y, z) = 0，可調參數 a、b。">
+
+  <!-- 先決定深/淺色，避免載入時閃一下 -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('hh-theme'); } catch (e) {}
+      var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-sub">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ───────── 導覽列 ───────── -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="H.H. 首頁">
+        <span class="brand-star" aria-hidden="true">✦</span>H.H.
+      </a>
+
+      <button class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="navMenu" aria-label="開啟選單">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主要選單">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-courses">
+              <span class="nav-en">01</span>講義課程<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-courses">
+              <li><a href="../courses/optics/ch4.html"><span class="dd-en">OPTICS</span>近代光學 Ch4 光的傳播</a></li>
+              <li><a href="../courses/optics/ch5.html"><span class="dd-en">OPTICS</span>近代光學 Ch5 幾何光學</a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>Raspberry Pi Pico 入門<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>ESP32 物聯網<span class="dd-tag">SOON</span></a></li>
+              <li><a href="../courses/index.html"><span class="dd-en">ALL</span>全部課程 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-works">
+              <span class="nav-en">02</span>作品<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-works">
+              <li><a href="#"><span class="dd-en">HARDWARE</span>電子作品<span class="dd-tag">SOON</span></a></li>
+              <li><a href="../works/index.html#software"><span class="dd-en">SOFTWARE</span>程式作品<span class="dd-tag">6</span></a></li>
+              <li><a href="../works/index.html"><span class="dd-en">ALL</span>全部作品 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-notes">
+              <span class="nav-en">03</span>筆記<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-notes">
+              <li><a href="../notes/index.html#physics"><span class="dd-en">PHYSICS</span>物理系講義系列<span class="dd-tag">12</span></a></li>
+              <li><a href="../notes/index.html#optics-2"><span class="dd-en">OPTICS</span>近代光學（二）複習手冊<span class="dd-tag">6</span></a></li>
+              <li><a href="../notes/index.html#quantum-lin"><span class="dd-en">QM</span>新量子力學板書筆記<span class="dd-tag">3</span></a></li>
+              <li><a href="../notes/index.html#quantum-intro"><span class="dd-en">QM</span>量子力學課堂筆記與專題<span class="dd-tag">3</span></a></li>
+              <li><a href="../notes/index.html"><span class="dd-en">ALL</span>全部筆記 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-lab" aria-current="page">
+              <span class="nav-en">04</span>小工具<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-lab">
+              <li><a href="../lab/fresnel_sign_convention_r_perp_r_parallel.html"><span class="dd-en">OPTICS</span>菲涅耳反射：r⊥ 與 r∥ 的正負號</a></li>
+              <li><a href="../lab/hydrogen-orbital.html"><span class="dd-en">QM</span>氫原子軌域 3D 等值面</a></li>
+              <li><a href="../lab/implicit-surface.html"><span class="dd-en">MATH</span>隱函數曲面 3D</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-links">
+              <span class="nav-en">05</span>其他網站<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown dropdown-right" id="dd-links">
+              <li><a href="https://teyvat-archive-dj8.pages.dev/" target="_blank" rel="noopener"><span class="dd-en">ARCHIVE</span>提瓦特典藏<span class="dd-ext" aria-label="另開新視窗">↗</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="切換深淺色">
+        <span class="icon-moon" aria-hidden="true">☾</span>
+        <span class="icon-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <header class="page-head">
+      <p class="hero-kicker">// 04 · LAB · MATH</p>
+      <h1 class="page-title">隱函數曲面</h1>
+      <p class="page-lead">畫出 F(x, y, z) = 0 在 [−3, 3]³ 內的部分，顏色依高度 z 由藍到紅。曲面沿 z 軸延伸到無窮遠，所以只截取這個範圍。</p>
+    </header>
+
+    <div class="lab-formula" aria-label="曲面方程式">
+      <p>F = ((a−b)(x³ + xy² + x − xz² − 2yz) − 2(a+b)(x² + y²))²</p>
+      <p>&nbsp;&nbsp;&nbsp;&nbsp;− (2ab − (a+b)(x² + y² + z² + 1) − 2(a−b)(yz − x))² (x² + y²)</p>
+    </div>
+
+    <section class="lab-stage" aria-label="3D 檢視">
+      <div class="lab-view" id="view">
+        <p class="lab-status" id="status" role="status" aria-live="polite"></p>
+        <p class="lab-hint">拖曳旋轉 · 滾輪／雙指縮放 · 右鍵或 Shift＋拖曳平移</p>
+      </div>
+
+      <form class="lab-panel" onsubmit="return false">
+        <label class="lab-range">
+          <span>a = <output id="a-out">2.0</output></span>
+          <input type="range" id="par-a" min="0.1" max="4" step="0.1" value="2">
+        </label>
+        <label class="lab-range">
+          <span>b = <output id="b-out">1.0</output></span>
+          <input type="range" id="par-b" min="0.1" max="4" step="0.1" value="1">
+        </label>
+        <p class="lab-note">放開滑桿後重新計算。</p>
+
+        <label class="lab-range">
+          <span>不透明度 <output id="op-out">1.00</output></span>
+          <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="1">
+        </label>
+        <p class="lab-note">調低可以看到曲面內部的自交結構。</p>
+
+        <div class="lab-legend"><span class="sw sw-x"></span>x<span class="sw sw-y"></span>y<span class="sw sw-z"></span>z</div>
+      </form>
+    </section>
+
+    <section class="lab-about">
+      <h2><span class="section-en">HOW IT WORKS</span>怎麼畫的</h2>
+      <p>在 70³（手機 56³）的立方網格上取樣 F，用 marching tetrahedra 抽出 F = 0 的三角網格，法向量取 ∇F。F 是兩個平方項相減，在自交線上梯度為零，那附近的光影會比較粗糙。原本是 VPython 程式，這裡改寫成 JavaScript 在瀏覽器計算。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 H.H.</span>
+    <span class="footer-mono">BUILT WITH CURIOSITY ✦</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cursor.js"></script>
+  <script type="module" src="../js/lab/implicit-surface.js"></script>
+</body>
+</html>
