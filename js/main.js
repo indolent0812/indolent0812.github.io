@@ -86,9 +86,10 @@
   });
   })();
 
-  // 佔位連結先不跳頁
-  document.querySelectorAll('a[href="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); });
+  // 佔位連結先不跳頁（點擊當下才判斷，之後被程式改掉 href 的連結就能正常用）
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
   });
 
   /* ---------------- 右下角儀表：座標與時間 ---------------- */
