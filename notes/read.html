@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閱讀 · 張韓的天地</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="description" content="H.H. 的講義線上閱讀。">
+
+  <script>
+    (function () {
+      var saved = null, night = null;
+      try { saved = localStorage.getItem('hh-theme'); night = localStorage.getItem('hh-reader-night'); } catch (e) {}
+      var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+      if (night === '1') document.documentElement.classList.add('reader-night');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../vendor/pdfjs/pdf_viewer.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/reader.css">
+</head>
+<body class="reader-body">
+
+  <!-- ───────── 閱讀工具列 ───────── -->
+  <header class="reader-bar">
+    <a class="rb-btn rb-back" href="index.html" aria-label="回筆記">←<span class="rb-label">筆記</span></a>
+    <button class="rb-btn" id="tocToggle" aria-expanded="false" aria-controls="readerToc" aria-label="目錄">☰<span class="rb-label">目錄</span></button>
+
+    <div class="rb-title" title="">
+      <span class="rb-no" id="docNo"></span><span class="rb-name" id="docTitle">載入中…</span>
+    </div>
+
+    <div class="rb-pages">
+      <input id="pageInput" type="text" inputmode="numeric" value="1" aria-label="目前頁數" autocomplete="off">
+      <span class="rb-sep">/</span><span id="pageCount">–</span>
+    </div>
+
+    <div class="rb-zoom" role="group" aria-label="縮放">
+      <button class="rb-btn" id="zoomOut" aria-label="縮小">−</button>
+      <button class="rb-btn rb-zoom-val" id="zoomFit" title="符合寬度">100%</button>
+      <button class="rb-btn" id="zoomIn" aria-label="放大">+</button>
+    </div>
+
+    <button class="rb-btn" id="searchToggle" aria-expanded="false" aria-controls="searchBar" aria-label="搜尋（Ctrl+F）" title="搜尋（Ctrl+F）">⌕</button>
+    <button class="rb-btn" id="nightToggle" aria-pressed="false" aria-label="夜間模式" title="夜間模式：反轉頁面顏色">◐</button>
+    <button class="theme-toggle" id="themeToggle" aria-label="切換深淺色">
+      <span class="icon-moon" aria-hidden="true">☾</span>
+      <span class="icon-sun" aria-hidden="true">☀</span>
+    </button>
+    <a class="rb-btn" id="downloadBtn" href="#" download aria-label="下載 PDF" title="下載 PDF">⤓</a>
+  </header>
+
+  <!-- ───────── 搜尋列 ───────── -->
+  <div class="reader-search" id="searchBar" hidden>
+    <input id="searchInput" type="search" placeholder="搜尋講義內文…" aria-label="搜尋講義內文" autocomplete="off">
+    <span class="rs-count" id="searchCount" aria-live="polite"></span>
+    <button class="rb-btn" id="searchPrev" aria-label="上一個">‹</button>
+    <button class="rb-btn" id="searchNext" aria-label="下一個">›</button>
+    <button class="rb-btn" id="searchClose" aria-label="關閉搜尋">✕</button>
+  </div>
+
+  <div class="reader-main">
+    <!-- 目錄 -->
+    <aside class="reader-toc" id="readerToc" aria-label="目錄">
+      <div class="toc-head"><span class="section-en">CONTENTS</span>目錄</div>
+      <nav class="toc-list" id="tocList"><p class="toc-empty">載入中…</p></nav>
+    </aside>
+    <div class="toc-scrim" id="tocScrim" hidden></div>
+
+    <!-- 講義頁面 -->
+    <div class="reader-stage">
+      <div id="viewerContainer" tabindex="0">
+        <div id="viewer" class="pdfViewer"></div>
+      </div>
+      <div class="reader-loading" id="loading" role="status">
+        <span class="rl-text">載入講義中…</span>
+        <span class="rl-bar"><i id="loadingBar"></i></span>
+      </div>
+      <div class="reader-toast" id="toast" hidden>
+        <span id="toastText"></span>
+        <button class="rb-btn" id="toastAction">從頭開始</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cursor.js"></script>
+  <script type="module" src="../js/reader.js"></script>
+</body>
+</html>

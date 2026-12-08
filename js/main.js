@@ -31,6 +31,9 @@
   var burger = document.getElementById('navBurger');
   var items = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
 
+  // 閱讀頁沒有導覽列，整段跳過
+  if (nav && burger) (function () {
+
   function setOpen(item, open) {
     item.classList.toggle('open', open);
     item.querySelector('.nav-link').setAttribute('aria-expanded', String(open));
@@ -81,6 +84,7 @@
   document.addEventListener('click', function (e) {
     if (!nav.contains(e.target)) setMenu(false);
   });
+  })();
 
   // 佔位連結先不跳頁
   document.querySelectorAll('a[href="#"]').forEach(function (a) {
