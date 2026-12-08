@@ -530,7 +530,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .page-sub .site-nav { background: var(--surface); }
 
-.page {
+main.page {   /* 只限 <main>：PDF.js 的講義頁面也叫 .page，不能被這條影響 */
   max-width: 1280px;
   margin: 0 auto;
   padding: calc(var(--nav-h) + clamp(48px, 9vh, 96px)) clamp(24px, 4vw, 80px) 96px;
