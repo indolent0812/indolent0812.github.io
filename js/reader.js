@@ -108,6 +108,9 @@ async function start(doc) {
     iccUrl: CDN + 'iccs/',
     isEvalSupported: false,
     enableXfa: false,
+    // 只下載正在看的頁面（分段下載），不在背景把整份 PDF 抓完，省手機流量
+    disableStream: true,
+    disableAutoFetch: true,
   });
   task.onProgress = ({ loaded, total }) => {
     if (total) $('loadingBar').style.width = Math.min(100, (loaded / total) * 100) + '%';
