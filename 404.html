@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · 張韓的天地</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta name="robots" content="noindex">
+
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('hh-theme'); } catch (e) {}
+      var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-sub">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ───────── 導覽列（404 可能出現在任何深度，路徑一律用 / 開頭） ───────── -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="/index.html" aria-label="H.H. 首頁">
+        <span class="brand-star" aria-hidden="true">✦</span>H.H.
+      </a>
+
+      <button class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="navMenu" aria-label="開啟選單">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="主要選單">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-courses">
+              <span class="nav-en">01</span>講義課程<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-courses">
+              <li><a href="#"><span class="dd-en">COURSE</span>Raspberry Pi Pico 入門<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">COURSE</span>ESP32 物聯網<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">ALL</span>全部課程 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-works">
+              <span class="nav-en">02</span>作品<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-works">
+              <li><a href="#"><span class="dd-en">HARDWARE</span>電子作品<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">SOFTWARE</span>程式作品<span class="dd-tag">SOON</span></a></li>
+              <li><a href="#"><span class="dd-en">ALL</span>全部作品 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-notes">
+              <span class="nav-en">03</span>筆記<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-notes">
+              <li><a href="/notes/index.html#physics"><span class="dd-en">PHYSICS</span>物理系講義系列<span class="dd-tag">12</span></a></li>
+              <li><a href="/notes/index.html#quantum-lin"><span class="dd-en">QM</span>新量子力學板書筆記<span class="dd-tag">3</span></a></li>
+              <li><a href="/notes/index.html"><span class="dd-en">ALL</span>全部筆記 →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-lab">
+              <span class="nav-en">04</span>小工具<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown" id="dd-lab">
+              <li><a href="/lab/fresnel_sign_convention_r_perp_r_parallel.html"><span class="dd-en">OPTICS</span>菲涅耳反射：r⊥ 與 r∥ 的正負號</a></li>
+              <li><a href="#"><span class="dd-en">TOOL</span>計算小工具<span class="dd-tag">SOON</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" aria-expanded="false" aria-controls="dd-links">
+              <span class="nav-en">05</span>其他網站<span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown dropdown-right" id="dd-links">
+              <li><a href="https://teyvat-archive-dj8.pages.dev/" target="_blank" rel="noopener"><span class="dd-en">ARCHIVE</span>提瓦特典藏<span class="dd-ext" aria-label="另開新視窗">↗</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="切換深淺色">
+        <span class="icon-moon" aria-hidden="true">☾</span>
+        <span class="icon-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page page-404">
+    <section class="term" aria-labelledby="termTitle">
+      <div class="term-bar" aria-hidden="true">
+        <span class="term-dots"><i></i><i></i><i></i></span>
+        <span class="term-name">~/H.H. — zsh</span>
+      </div>
+      <div class="term-body">
+        <h1 class="term-line" id="termTitle"><span class="term-prompt">$</span> cd <span class="term-path" id="termPath">/???</span></h1>
+        <p class="term-line"><span class="term-out">&gt;</span> <span class="term-err">ERROR 404</span>: path not found</p>
+        <p class="term-line"><span class="term-out">&gt;</span> 這個路徑不在星圖上，可能已經搬家或不存在。</p>
+        <p class="term-line"><span class="term-out">&gt;</span> 建議：回到首頁重新導航</p>
+        <p class="term-line"><span class="term-prompt">$</span> <span class="term-caret" aria-hidden="true"></span></p>
+      </div>
+    </section>
+
+    <div class="term-actions">
+      <a class="btn btn-primary" href="/">← 回首頁</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 H.H.</span>
+    <span class="footer-mono">BUILT WITH CURIOSITY ✦</span>
+  </footer>
+
+  <script>
+    (function () {
+      var el = document.getElementById('termPath');
+      var p = location.pathname;
+      try { p = decodeURIComponent(p); } catch (e) {}
+      if (p) el.textContent = p;
+    })();
+  </script>
+  <script src="/js/main.js"></script>
+  <script src="/js/cursor.js"></script>
+</body>
+</html>
