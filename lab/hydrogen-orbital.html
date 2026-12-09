@@ -7,7 +7,7 @@
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
-  <meta name="description" content="在瀏覽器裡旋轉氫原子軌域的等值面：選 n、l、m，紅色是 ψ > 0，藍色是 ψ < 0。">
+  <meta name="description" content="在瀏覽器裡旋轉氫原子軌域的等值面：選 n、l、m，紅色是 ψ > 0，藍色是 ψ < 0；下方畫出歸一化的徑向波函數 R_nl(r) 與 r²R²。">
 
   <!-- 先決定深/淺色，避免載入時閃一下 -->
   <script>
@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="page-sub">
@@ -47,8 +48,6 @@
             <ul class="dropdown" id="dd-courses">
               <li><a href="../courses/optics/ch4.html"><span class="dd-en">OPTICS</span>近代光學 Ch4 光的傳播</a></li>
               <li><a href="../courses/optics/ch5.html"><span class="dd-en">OPTICS</span>近代光學 Ch5 幾何光學</a></li>
-              <li><a href="#"><span class="dd-en">COURSE</span>Raspberry Pi Pico 入門<span class="dd-tag">SOON</span></a></li>
-              <li><a href="#"><span class="dd-en">COURSE</span>ESP32 物聯網<span class="dd-tag">SOON</span></a></li>
               <li><a href="../courses/index.html"><span class="dd-en">ALL</span>全部課程 →</a></li>
             </ul>
           </li>
@@ -144,10 +143,29 @@
       </form>
     </section>
 
+    <section class="lab-radial" aria-labelledby="rp-h">
+      <h2 id="rp-h"><span class="section-en">RADIAL FUNCTION</span><span>徑向波函數 <span id="rp-name">R₄,₃(r) · 4f</span></span></h2>
+      <div class="rp-formula" id="rp-formula"></div>
+      <div class="rp-chart">
+        <svg id="rp-svg" class="rp-svg" role="img" aria-label="徑向波函數 R(r) 對 r 的曲線"></svg>
+        <p class="rp-read" id="rp-read" aria-live="off"></p>
+      </div>
+      <div class="rp-controls">
+        <label class="lab-range rp-z">
+          <span>核電荷 Z <output id="rp-z-out">1</output></span>
+          <input type="range" id="rp-z" min="1" max="10" step="1" value="1">
+        </label>
+        <label class="rp-check"><input type="checkbox" id="rp-p"><span class="rp-sw rp-sw-p"></span>疊加 r²R²（徑向機率密度）</label>
+        <p class="lab-note rp-legend"><span class="rp-sw rp-sw-r"></span>R(r)　<span class="rp-dot"></span>徑向節點</p>
+      </div>
+      <p class="lab-note rp-info" id="rp-info"></p>
+    </section>
+
     <section class="lab-about">
       <h2><span class="section-en">HOW IT WORKS</span>怎麼畫的</h2>
       <p>在立方網格（電腦 80³、手機 60³ 個點）上取樣 ψ，用 marching tetrahedra 把每個小立方體切成 6 個四面體，找出 ψ = ±c 穿過的地方連成三角網格；法向量取 ψ 的梯度方向，讓光影平滑。原本是用 VPython 寫的 Python 程式，這裡改寫成 JavaScript 直接在瀏覽器計算。</p>
       <p>R<sub>nl</sub> 用廣義 Laguerre 多項式、Y<sub>lm</sub> 用連帶 Legendre 函數的遞迴式計算（未歸一化，長度單位為 Bohr 半徑 a₀）。網址加上 <code>?o=320</code> 可以直接打開 3d<sub>z²</sub>。</p>
+      <p>下方的徑向曲線則是歸一化的 R<sub>nl</sub>（∫ r²R² dr = 1），可以調類氫離子的核電荷 Z；Z 只影響這張圖，不影響上面的 3D。公式係數是用整數運算精確化簡出來的，例如 4f 是 1/(768√35)·(Zr/a₀)³；有些表格寫成 1/(96√35)，那是搭配 (Zr/2a₀)³ 的寫法，兩者相同。橫軸範圍固定用 Z = 1 決定，所以把 Z 調大會看到電子雲往原子核收縮。</p>
     </section>
   </main>
 
@@ -158,6 +176,7 @@
 
   <script src="../js/main.js"></script>
   <script src="../js/cursor.js"></script>
+  <script defer src="../vendor/katex/katex.min.js"></script>
   <script type="module" src="../js/lab/hydrogen-orbital.js"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 import { createViewer } from './viewer.js';
 import { sampleGrid, marchingTetrahedra, gradientDir } from './isosurface.js';
 import { makePsi, isoAndExtent, orbitalName } from './orbital-math.js';
+import { createRadialPlot } from './radial-plot.js';
 
 const RED = 0xd91414, BLUE = 0x1f4fe0;   // ψ = +c、ψ = −c
 const N = matchMedia('(max-width: 720px)').matches ? 60 : 80;   // 每軸取樣點數
@@ -11,6 +12,7 @@ const selN = $('qn-n'), selL = $('qn-l'), selM = $('qn-m');
 const iso = $('iso'), isoOut = $('iso-out'), nameOut = $('orbital-name'), status = $('status');
 
 const viewer = createViewer($('view'));
+const radialPlot = createRadialPlot();
 let firstDraw = true;
 
 function fillSelect(sel, values, keep) {
@@ -33,6 +35,7 @@ function draw() {
   sub.textContent = name.slice(2);
   nameOut.replaceChildren(name.slice(0, 2), sub);
   status.textContent = `計算 ${name} 中…`;
+  radialPlot.set(n, l);   // 下方的 R_nl(r) 只跟 n、l 有關
 
   // 讓「計算中」先畫出來再開始算
   requestAnimationFrame(() => setTimeout(() => {

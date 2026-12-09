@@ -81,3 +81,65 @@ export function isoAndExtent(n, l, m, isoFrac) {
   for (let i = 0; i < N; i++) if (rad[i] >= c) last = i;
   return { c, extent: 1.08 * rMax * last / (N - 1) };
 }
+
+/* ───────── 歸一化徑向波函數（下方的 R_nl(r) 曲線用） ───────── */
+
+/** 歸一化 R_nl(r)：r 以 a₀ 為單位、核電荷 Z，滿足 ∫ r² R² dr = 1。 */
+export function radialNorm(r, n, l, Z = 1) {
+  const rho = 2 * Z * r / n;
+  let f = 1;
+  for (let i = n - l; i <= n + l; i++) f *= i;   // (n+l)! / (n−l−1)!
+  const N = Math.sqrt((2 * Z / n) ** 3 / (2 * n * f));
+  return N * rho ** l * Math.exp(-rho / 2) * laguerre(n - l - 1, 2 * l + 1, rho);
+}
+
+const bgcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+const bfact = (k) => { let f = 1n; for (let i = 2n; i <= BigInt(k); i++) f *= i; return f; };
+const bbinom = (a, b) => bfact(a) / (bfact(b) * bfact(a - b));
+
+/**
+ * R_nl 的精確公式（LaTeX），課本寫法：
+ *   R = K (Z/a₀)^{3/2} x^l (整數係數多項式) e^{−x/n}，x = Zr/a₀
+ * 用 BigInt 有理數算，K 化成 p/(q√t) 的形式。
+ */
+export function radialLatex(n, l) {
+  // N = (2/n²)·√[(n−l−1)!/(n+l)!] = (2/n²)·√(AB)/B，AB = s²t（t 無平方因子）
+  const A = bfact(n - l - 1), B = bfact(n + l);
+  let s = 1n, t = A * B;
+  for (const p of [2n, 3n, 5n, 7n, 11n, 13n]) while (t % (p * p) === 0n) { t /= p * p; s *= p; }
+  const bn = BigInt(n);
+  // x^{l+i} 的係數（不含 √t）：N · (−1)^i C(n+l, n−l−1−i)/i! · (2/n)^{l+i}
+  const terms = [];
+  for (let i = 0; i <= n - l - 1; i++) {
+    let num = 2n * s * bbinom(n + l, n - l - 1 - i) * 2n ** BigInt(l + i);
+    let den = bn * bn * B * bfact(i) * bn ** BigInt(l + i);
+    if (i % 2) num = -num;
+    const g = bgcd(num, den);
+    terms.push([num / g, den / g]);
+  }
+  // 提出公因數 K = P/Q，讓多項式係數是互質整數
+  let P = 0n, Q = 1n;
+  for (const [a, b] of terms) { P = bgcd(P, a); Q = Q / bgcd(Q, b) * b; }
+  const poly = terms.map(([a, b]) => a * Q / (b * P));
+
+  let K;
+  if (t === 1n) K = Q === 1n ? `${P}` : `\\frac{${P}}{${Q}}`;
+  else {                                  // P√t/Q = Pt/(Q√t)
+    const g = bgcd(P * t, Q);
+    const num = P * t / g, den = Q / g;
+    K = `\\frac{${num}}{${den === 1n ? '' : den}\\sqrt{${t}}}`;
+  }
+  const X = '\\frac{Zr}{a_0}';
+  const pow = (k) => (k === 1 ? X : `\\left(${X}\\right)^{${k}}`);
+  let polyTex = '';
+  poly.forEach((c, i) => {
+    const neg = c < 0n, a = neg ? -c : c;
+    const coef = i > 0 && a === 1n ? '' : `${a}`;
+    const body = i === 0 ? `${a}` : coef + pow(i);
+    polyTex += (i === 0 ? (neg ? '-' : '') : (neg ? ' - ' : ' + ')) + body;
+  });
+  const xl = l === 0 ? '' : pow(l);
+  const polyPart = poly.length === 1 ? '' : `\\left(${polyTex}\\right)`;
+  const expo = n === 1 ? 'e^{-Zr/a_0}' : `e^{-Zr/(${n}a_0)}`;
+  return `R_{${n},${l}}(r) = ${K}\\left(\\frac{Z}{a_0}\\right)^{3/2}${xl}${polyPart}\\,${expo}`;
+}
