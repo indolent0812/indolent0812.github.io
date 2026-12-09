@@ -106,6 +106,202 @@
     setInterval(tick, 1000);
   }
 
+  /* ---------------- 彩蛋：↑↑↓↓←→←→BA（手機：滑 ↑↑↓↓←→←→ 再點兩下） ---------------- */
+  (function () {
+    var SEQ_KEY = 'UUDDLRLRBA';
+    var SEQ_TOUCH = 'UUDDLRLRTT';
+    var buf = '';
+    var egg = null;
+
+    function push(tok) {
+      buf = (buf + tok).slice(-SEQ_KEY.length);
+      if (buf === SEQ_KEY || buf === SEQ_TOUCH) {
+        buf = '';
+        openEgg();
+      }
+    }
+
+    var ARROWS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R' };
+    document.addEventListener('keydown', function (e) {
+      if (egg || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      var tok = ARROWS[e.key];
+      // 注音輸入法開著時 e.key 會是 Process，改看 e.code
+      if (!tok) {
+        if (e.code === 'KeyB' || /^b$/i.test(e.key)) tok = 'B';
+        else if (e.code === 'KeyA' || /^a$/i.test(e.key)) tok = 'A';
+        else tok = '-';
+      }
+      push(tok);
+    });
+
+    var touch = null;
+    document.addEventListener('touchstart', function (e) {
+      touch = e.touches.length === 1
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }
+        : null; // 兩指縮放不算
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (!touch || egg || e.touches.length) { touch = null; return; }
+      var p = e.changedTouches[0];
+      var dx = p.clientX - touch.x, dy = p.clientY - touch.y;
+      var ax = Math.abs(dx), ay = Math.abs(dy);
+      var tok = '-';
+      if (Math.max(ax, ay) > 40) tok = ax > ay ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'D' : 'U');
+      else if (ax < 10 && ay < 10 && Date.now() - touch.t < 300) tok = 'T';
+      touch = null;
+      push(tok);
+    }, { passive: true });
+
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+    function openEgg() {
+      if (egg) return;
+      var prevFocus = document.activeElement;
+      var d = new Date();
+      var stamp = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+
+      egg = document.createElement('div');
+      egg.className = 'egg';
+      egg.innerHTML =
+        '<canvas class="egg-sky" aria-hidden="true"></canvas>' +
+        '<div class="egg-card" role="dialog" aria-modal="true" aria-labelledby="eggTitle">' +
+          '<h2 class="egg-title" id="eggTitle"><span aria-hidden="true">✦</span> 你觀測到了隱藏態</h2>' +
+          '<p class="egg-ket">|ψ⟩ = |H.H.⟩</p>' +
+          '<p class="egg-text">波函數已塌縮，恭喜。<br>你是第 ∞ 位觀測者</p>' +
+          '<p class="egg-meta">↑↑↓↓←→←→BA · ' + stamp + '</p>' +
+          '<button type="button" class="btn btn-primary egg-close">關閉</button>' +
+        '</div>';
+      document.body.appendChild(egg);
+
+      var card = egg.querySelector('.egg-card');
+      var closeBtn = egg.querySelector('.egg-close');
+      var canvas = egg.querySelector('.egg-sky');
+      var stopSky = reduceMotion.matches ? function () {} : meteorShower(canvas);
+
+      // 下一幀再加 class，才有淡入
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { if (egg) egg.classList.add('show'); });
+      });
+      var cardTimer = setTimeout(function () {
+        if (!egg) return;
+        egg.classList.add('card-in');
+        closeBtn.focus({ preventScroll: true });
+      }, reduceMotion.matches ? 0 : 800);
+
+      function onKey(e) {
+        if (e.key === 'Escape') {
+          e.stopPropagation(); // 不要讓導覽列的 Esc 也動作
+          close();
+        } else if (e.key === 'Tab') {
+          e.preventDefault(); // 焦點留在卡片裡（只有一個按鈕）
+          closeBtn.focus();
+        }
+      }
+      window.addEventListener('keydown', onKey, true);
+      closeBtn.addEventListener('click', close);
+      // 手機最後一下點擊會緊接著補發 click，落在剛出現的遮罩上；開頭 0.5 秒內不理它
+      var openedAt = Date.now();
+      egg.addEventListener('click', function (e) {
+        if (Date.now() - openedAt < 500) return;
+        if (!card.contains(e.target)) close();
+      });
+
+      var el = egg;
+      function close() {
+        if (egg !== el) return;
+        egg = null;
+        clearTimeout(cardTimer);
+        window.removeEventListener('keydown', onKey, true);
+        el.classList.remove('show', 'card-in');
+        setTimeout(function () {
+          stopSky();
+          el.remove();
+        }, reduceMotion.matches ? 0 : 350);
+        if (prevFocus && prevFocus.focus) prevFocus.focus({ preventScroll: true });
+      }
+    }
+
+    /* 流星雨：前 2.5 秒密集，之後零星地下 */
+    function meteorShower(canvas) {
+      var ctx = canvas.getContext('2d');
+      var cs = getComputedStyle(root);
+      var starRGB = cs.getPropertyValue('--star-rgb').trim() || '243, 240, 255';
+      var linkRGB = cs.getPropertyValue('--link-rgb').trim() || '184, 164, 255';
+      var W = 0, H = 0, DPR = 1;
+      var meteors = [];
+      var t0 = 0, last = 0, spawnAcc = 0, raf = 0;
+      var ANG = Math.PI * 0.27; // 往右下方斜落
+      var CX = Math.cos(ANG), CY = Math.sin(ANG);
+
+      function size() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+
+      function spawn() {
+        // 從上緣或左緣進場
+        var fromTop = Math.random() < W / (W + H);
+        var speed = 700 + Math.random() * 900; // px/s
+        meteors.push({
+          x: fromTop ? Math.random() * W * 1.1 - W * 0.2 : -40,
+          y: fromTop ? -40 : Math.random() * H * 0.8,
+          v: speed,
+          len: 80 + Math.random() * 180,
+          w: 0.8 + Math.random() * 1.6,
+          rgb: Math.random() < 0.35 ? linkRGB : starRGB,
+          a: 0.55 + Math.random() * 0.45
+        });
+      }
+
+      function frame(now) {
+        if (!t0) { t0 = now; last = now; }
+        var dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        var age = (now - t0) / 1000;
+        var rate = age < 2.5 ? 26 - age * 6 : 3; // 每秒幾顆
+        spawnAcc += rate * dt;
+        while (spawnAcc >= 1) { spawn(); spawnAcc -= 1; }
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.lineCap = 'round';
+        for (var i = meteors.length - 1; i >= 0; i--) {
+          var m = meteors[i];
+          m.x += CX * m.v * dt;
+          m.y += CY * m.v * dt;
+          var tx = m.x - CX * m.len, ty = m.y - CY * m.len;
+          if (tx > W + 20 || ty > H + 20) { meteors.splice(i, 1); continue; }
+          var g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+          g.addColorStop(0, 'rgba(' + m.rgb + ',' + m.a + ')');
+          g.addColorStop(1, 'rgba(' + m.rgb + ',0)');
+          ctx.strokeStyle = g;
+          ctx.lineWidth = m.w;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(' + starRGB + ',' + Math.min(1, m.a + 0.2) + ')';
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.w * 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        raf = requestAnimationFrame(frame);
+      }
+
+      size();
+      window.addEventListener('resize', size);
+      raf = requestAnimationFrame(frame);
+      return function () {
+        cancelAnimationFrame(raf);
+        window.removeEventListener('resize', size);
+      };
+    }
+  })();
+
   /* ---------------- 星空大圖（只有首頁有） ---------------- */
   var hero = document.getElementById('hero');
   var canvas = document.getElementById('heroCanvas');

@@ -1093,6 +1093,75 @@ a.work-card:active {
 }
 
 /* =========================================================
+   彩蛋：流星雨 + 隱藏卡片
+   ========================================================= */
+.egg {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;              /* 導覽列之上、Lilith 游標之下 */
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--bg) 0%, transparent);
+  transition: background-color .5s var(--ease), backdrop-filter .5s var(--ease);
+}
+.egg.show {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.egg-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.egg-card {
+  position: relative;
+  width: min(360px, 100%);
+  padding: 32px 28px 26px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 1.6);
+  background: var(--surface);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent),
+              0 0 60px var(--glow),
+              0 30px 80px rgba(0, 0, 0, .35);
+  color: var(--text);
+  text-align: center;
+  opacity: 0;
+  transform: scale(.82) translateY(12px);
+  transition: opacity .35s var(--ease), transform .6s var(--spring);
+}
+.egg.card-in .egg-card { opacity: 1; transform: none; }
+.egg-title {
+  margin: 0 0 18px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.egg-title span { color: var(--accent); }
+.egg-ket {
+  margin: 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  color: var(--accent-strong);
+  text-shadow: 0 0 18px var(--glow);
+}
+.egg-text {
+  margin: 0 0 18px;
+  line-height: 1.8;
+}
+.egg-meta {
+  margin: 0 0 22px;
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  color: var(--text-dim);
+}
+
+/* =========================================================
    手機、平板
    ========================================================= */
 @media (max-width: 900px) {
