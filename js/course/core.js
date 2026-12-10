@@ -25,6 +25,41 @@ export function renderMath(node) {
   if (window.renderMathInElement) window.renderMathInElement(node, MATH_OPTS);
 }
 
+/* ---------- 桌機：收起／展開側邊目錄（記住選擇） ---------- */
+const TOC_KEY = 'hh-toc-collapsed';
+function initTocCollapse(toc) {
+  const course = toc.closest('.course');
+  const title = toc.querySelector('.toc-title');
+  if (!course || !title) return;
+
+  const head = document.createElement('div');
+  head.className = 'toc-head';
+  title.before(head);
+  head.appendChild(title);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'toc-collapse';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">' +
+    '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+    '<path d="M9 4.5v15" stroke="currentColor" stroke-width="1.6"/>' +
+    '<path class="chev" d="M15.5 9.5 13 12l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
+  head.appendChild(btn);
+
+  function set(collapsed, save) {
+    course.classList.toggle('toc-collapsed', collapsed);
+    btn.setAttribute('aria-expanded', String(!collapsed));
+    btn.setAttribute('aria-label', collapsed ? '展開目錄' : '收起目錄');
+    btn.title = collapsed ? '展開目錄' : '收起目錄';
+    if (save) { try { localStorage.setItem(TOC_KEY, collapsed ? '1' : '0'); } catch (e) {} }
+  }
+  let saved = null;
+  try { saved = localStorage.getItem(TOC_KEY); } catch (e) {}
+  set(saved === '1', false);
+  btn.addEventListener('click', () => set(!course.classList.contains('toc-collapsed'), true));
+}
+
 /* ---------- 目錄（由 h2/h3 自動產生）＋ scrollspy ---------- */
 function buildToc(lesson) {
   const toc = document.querySelector('.toc');
@@ -55,6 +90,8 @@ function buildToc(lesson) {
     }
     links.push({ h, a, label: (no ? no + ' ' : '') + label });
   }
+
+  initTocCollapse(toc);
 
   const toggle = toc.querySelector('.toc-toggle');
   const cur = toggle && toggle.querySelector('.cur');

@@ -47,8 +47,29 @@ main.page.course-page { max-width: 1360px; }
   scrollbar-width: thin;
 }
 .toc-toggle { display: none; }
-.toc-title {
+.toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   margin: 0 0 10px;
+}
+.toc-collapse {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px; height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s, transform .3s var(--spring);
+}
+.toc-collapse:hover { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.toc-collapse:active { transform: scale(.9); }
+.toc-collapse .chev { transform-box: fill-box; transform-origin: center; transition: transform .3s var(--ease); }
+.toc-title {
+  margin: 0;
   font-family: var(--font-mono);
   font-size: .7rem;
   letter-spacing: .16em;
@@ -71,6 +92,17 @@ main.page.course-page { max-width: 1360px; }
   color: var(--text);
   border-left-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* 收起目錄（只在桌機版面） */
+@media (min-width: 961px) {
+  .course { transition: grid-template-columns .35s var(--ease); }
+  .course.toc-collapsed { grid-template-columns: 30px minmax(0, 1fr); }
+  .course.toc-collapsed .toc { overflow: visible; padding-right: 0; }
+  .course.toc-collapsed .toc-title,
+  .course.toc-collapsed .toc > ol { display: none; }
+  .course.toc-collapsed .toc-collapse .chev { transform: scaleX(-1); }
+  .course.toc-collapsed .lesson { max-width: 1120px; }
 }
 
 /* ---------- 內文 ---------- */
@@ -587,7 +619,7 @@ details.solution > summary::before { border-color: var(--f-orange); }
     background: var(--surface-solid);
     border-bottom: 1px solid var(--line);
   }
-  .toc-title { display: none; }
+  .toc-head { display: none; }
   .toc-toggle {
     display: flex;
     align-items: center;
