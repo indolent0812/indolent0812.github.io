@@ -96,13 +96,17 @@ main.page.course-page { max-width: 1360px; }
 
 /* 收起目錄（只在桌機版面） */
 @media (min-width: 961px) {
-  .course { transition: grid-template-columns .35s var(--ease); }
-  .course.toc-collapsed { grid-template-columns: 30px minmax(0, 1fr); }
+  .course { transition: grid-template-columns .35s var(--ease), padding-right .35s var(--ease); }
+  /* 右邊補上和「按鈕欄＋間距」一樣寬的留白，內文左右對稱 */
+  .course.toc-collapsed {
+    grid-template-columns: 30px minmax(0, 1fr);
+    padding-right: calc(30px + clamp(28px, 4vw, 56px));
+  }
   .course.toc-collapsed .toc { overflow: visible; padding-right: 0; }
   .course.toc-collapsed .toc-title,
   .course.toc-collapsed .toc > ol { display: none; }
   .course.toc-collapsed .toc-collapse .chev { transform: scaleX(-1); }
-  .course.toc-collapsed .lesson { max-width: 1120px; }
+  .course.toc-collapsed .lesson { max-width: 1120px; margin-inline: auto; width: 100%; }
 }
 
 /* ---------- 內文 ---------- */
